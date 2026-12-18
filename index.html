@@ -1414,7 +1414,7 @@ fib:{t:'كذّاب',c:'#2D4FD6',tc:'#fff',min:3,s:'اكتب جواب كذب يق
  r:['يطلع سؤال غريب جوابه حقيقي، وكل واحد يكتب جواب كذب مقنع.','تظهر كل الأجوبة مخلوطة مع الحقيقة، وكل واحد يختار اللي يظنه الصح.','تاخذ 200 إذا لقطت الحقيقة، و100 عن كل واحد انخدع بكذبتك.'],
  start(){X={qs:pool(FIB,4)};H.d={i:0,n:NR(4)};this.q()},
  q(){H.d.q=X.qs[H.d.i];H.d.o=null;H.d.rv=null;go('write',{need:pids(),ms:90000})},
- $write(){const tr=FIB[H.d.q],ok=[tr[1],...tr[2]].map(norm),m=new Map();for(const id of pids()){let x=ans(id);if(typeof x!=='string')continue;x=x.trim().slice(0,40);const k=norm(x);if(!k||ok.includes(k))continue;if(!m.has(k))m.set(k,{t:x,a:[]});m.get(k).a.push(id)}
+ $write(){const tr=FIB[H.d.q],ok=[tr[1],...tr[2]],m=new Map();for(const id of pids()){let x=ans(id);if(typeof x!=='string')continue;x=x.trim().slice(0,40);const k=norm(x);if(!k||anyClose(x,ok))continue;if(!m.has(k))m.set(k,{t:x,a:[]});m.get(k).a.push(id)}
   const o=[...m.values()];for(const dcy of shuffle(tr[3]))if(o.length<3&&!m.has(norm(dcy)))o.push({t:dcy,a:[]});o.push({t:tr[1],a:[],T:1});X.o=shuffle(o);H.d.o=X.o.map(z=>z.t);go('pick',{need:pids(),ms:45000})},
  $pick(){const pk=X.o.map(()=>[]);for(const id of pids()){const x=ans(id);if(Number.isInteger(x)&&X.o[x]&&!X.o[x].a.includes(id))pk[x].push(id)}X.o.forEach((o,i)=>{if(o.T)pk[i].forEach(id=>H.sc[id]+=200);else o.a.forEach(a=>H.sc[a]+=100*pk[i].length)});H.d.rv={a:X.o.map(o=>o.a),pk,t:X.o.findIndex(o=>o.T)};go('show')},
  next(){if(H.d.i<H.d.n-1){H.d.i++;this.q()}else go('final')}
@@ -1489,7 +1489,7 @@ code:{t:'الشفرة',c:'#00A0C6',tc:'#1D1510',min:4,m:1,team:1,s:'كلمة س�
  start(){H.d={};mkTeams();X={w:pool(CODEW,6)};Object.assign(H.d,{i:0,n:NR(6)});this.round()},
  round(){const d=H.d,w=X.w[d.i],k=Math.floor(d.i/2);X.cw=w;d.t=d.i%2;d.g=[d.tA[k%d.tA.length],d.tB[k%d.tB.length]];d.cl=[];d.gs=[];d.res=null;H.sec={};for(const g of d.g)H.sec[g]=enc({w},g);go('ccl',{need:[d.g[d.t]],ms:35000})},
  $ccl(){const d=H.d;let c=ans(d.g[d.t]);c=typeof c==='string'?c.trim().split(/\s+/)[0].slice(0,20):'';if(!c||codeBad(c,CODEW[X.cw]))c='…';d.cl.push([d.t,c]);go('cgs',{need:tmOf(d.t).filter(i=>i!==d.g[d.t]),ms:25000})},
- $cgs(){const d=H.d,cw=CODEW[X.cw],ok=[cw[0],...cw[2]].map(norm);let by=null;for(const id of tmOf(d.t)){if(id===d.g[d.t])continue;const x=ans(id);if(typeof x!=='string'||!x.trim())continue;d.gs.push([d.t,x.trim().slice(0,20)]);if(!by&&ok.includes(norm(x)))by=id}d.gs=d.gs.slice(-6);
+ $cgs(){const d=H.d,cw=CODEW[X.cw],ok=[cw[0],...(cw[2]||[])];let by=null;for(const id of tmOf(d.t)){if(id===d.g[d.t])continue;const x=ans(id);if(typeof x!=='string'||!x.trim())continue;d.gs.push([d.t,x.trim().slice(0,20)]);if(!by&&anyClose(x,ok))by=id}d.gs=d.gs.slice(-6);
   if(by){award(d.t,1,200);d.res={w:X.cw,t:d.t,by};go('cres');return}
   if(d.cl.length>=8){d.res={w:X.cw,t:-1};go('cres');return}
   d.t=1-d.t;go('ccl',{need:[d.g[d.t]],ms:35000})},
@@ -1508,8 +1508,8 @@ hidden:{t:'الجو المستخبي',c:'#26408B',tc:'#fff',min:2,m:1,s:'جمل�
  start(){X={q:pool(HID,5)};H.d={i:0,n:NR(5)};this.q()},
  q(){const d=H.d;d.q=X.q[d.i];d.rv=1;d.w={};d.res=null;X.seen={};d.t0=Date.now();go('hid',{ms:HID[d.q].c.length*15000+20000})},
  more(){const d=H.d;if(d.rv<HID[d.q].c.length){d.rv++;d.t0=Date.now()-(d.rv-1)*15000;commit()}},
- '@hid'(){const d=H.d,h=HID[d.q],L=h.c.length,rv=Math.min(L,1+Math.floor((Date.now()-d.t0)/15000));if(rv>d.rv)d.rv=rv;const ok=[h.a,...(h.al||[])].map(norm);
-  for(const id of pids()){const a=aOf(id);if(!a||!a.x||typeof a.x.g!=='string')continue;if((X.seen[id]||0)>=a.k)continue;X.seen[id]=a.k;if((d.w[id]||0)>=3)continue;if(ok.includes(norm(a.x.g))){const p=Math.max(100,700-100*(d.rv-1));H.sc[id]+=p;d.res={by:id,p};go('hidr');return}d.w[id]=(d.w[id]||0)+1}
+ '@hid'(){const d=H.d,h=HID[d.q],L=h.c.length,rv=Math.min(L,1+Math.floor((Date.now()-d.t0)/15000));if(rv>d.rv)d.rv=rv;const ok=[h.a,...(h.al||[])];
+  for(const id of pids()){const a=aOf(id);if(!a||!a.x||typeof a.x.g!=='string')continue;if((X.seen[id]||0)>=a.k)continue;X.seen[id]=a.k;if((d.w[id]||0)>=3)continue;if(anyClose(a.x.g,ok)){const p=Math.max(100,700-100*(d.rv-1));H.sc[id]+=p;d.res={by:id,p};go('hidr');return}d.w[id]=(d.w[id]||0)+1}
   if(pids().every(id=>(d.w[id]||0)>=3))this.$hid()},
  $hid(){H.d.res={by:null};go('hidr')},
  next(){if(H.d.i<H.d.n-1){H.d.i++;this.q()}else go('final')}
@@ -1518,9 +1518,9 @@ tele:{t:'التخاطر',c:'#D94F70',tc:'#fff',min:2,m:1,s:'معي ولا ضدي
  r:['كل سؤال تتقسمون فيه أزواج، ويطلع لكم وضع اللعب.','«تشابهوا»: اكتبوا نفس الجواب بدون ما تتفقون. «اختلفوا»: كل واحد يكتب جواب صحيح، بس مختلف عن شريكه.','كل ما فهمت مخ شريكك أكثر، أخذت نقاط أكثر.'],
  start(){X={m:pool(TM,4),d:pool(TD,4)};H.d={i:0,n:NR(8)};this.q()},
  q(){const d=H.d,md=d.i%2?'d':'m',ids=shuffle(pids()),gp=[];for(let k=0;k<ids.length;k+=2)gp.push(ids.slice(k,k+2));if(gp.length>1&&gp[gp.length-1].length===1)gp[gp.length-2].push(gp.pop()[0]);d.md=md;d.q=md==='m'?X.m[d.i>>1]:X.d[d.i>>1];d.gp=gp;d.res=null;go('tk',{need:pids(),ms:30000})},
- $tk(){const d=H.d,a={},pt={};for(const id of pids()){const x=ans(id);a[id]=typeof x==='string'?x.trim().slice(0,30):''}const valid=d.md==='d'?new Set(TD[d.q][1].map(norm)):null;
-  for(const g of d.gp)for(const id of g){let p=0;for(const o of g){if(o===id||!a[id]||!a[o])continue;const x=norm(a[id]),y=norm(a[o]);if(d.md==='m'?x===y:(x!==y&&valid.has(x)&&valid.has(y)))p+=150}pt[id]=p;H.sc[id]+=p}
-  d.res={a,pt,v:valid?Object.fromEntries(pids().map(id=>[id,valid.has(norm(a[id]))?1:0])):null};go('tkr')},
+ $tk(){const d=H.d,a={},pt={};for(const id of pids()){const x=ans(id);a[id]=typeof x==='string'?x.trim().slice(0,30):''}const VL=d.md==='d'?TD[d.q][1]:null,isV=x=>!!VL&&anyClose(x,VL),valid={has:isV};
+  for(const g of d.gp)for(const id of g){let p=0;for(const o of g){if(o===id||!a[id]||!a[o])continue;const x=a[id],y=a[o];if(d.md==='m'?close(x,y):(!close(x,y)&&isV(x)&&isV(y)))p+=150}pt[id]=p;H.sc[id]+=p}
+  d.res={a,pt,v:VL?Object.fromEntries(pids().map(id=>[id,isV(a[id])?1:0])):null};go('tkr')},
  next(){if(H.d.i<H.d.n-1){H.d.i++;this.q()}else go('final')}
 },
 coins:{t:'وزّع يا ذيبان',c:'#B8860B',tc:'#fff',min:2,m:1,s:'سبع خيارات وعشرة قروش. وزّعها على كيفك.',art:ART.coins,
@@ -1914,6 +1914,16 @@ function fzScore(g,v){const G=norm(g),V=norm(v);if(!G||!V)return 99;if(G===V)ret
  {const lo=Math.min(a.length,b.length),hi=Math.max(a.length,b.length);if(lo>=4&&lo/hi>=.5&&(a.includes(b)||b.includes(a)))return 1.5}
  const gw=String(g).split(/\s+/).filter(w=>!fzStop.has(norm(w))).map(fzW).filter(w=>w.length>=2),vw=String(v).split(/\s+/).filter(w=>!fzStop.has(norm(w))).map(fzW).filter(w=>w.length>=2);
  for(const x of gw)for(const y of vw){if(x===y&&x.length>=3)return 2;const e=lev(x,y);if(Math.max(x.length,y.length)>=5&&e<=1)return 2.5}return 99}
+
+/* تسامح عام لكل الأجوبة المكتوبة */
+const fzWords=x=>String(x||'').split(/\s+/).filter(w=>w&&!fzStop.has(norm(w))).map(fzW).filter(w=>w.length>=2);
+function close(g,v){if(g==null||v==null)return false;const a=norm(g),b=norm(v);if(!a||!b)return false;if(a===b)return true;
+ const vw=fzWords(v),gw=fzWords(g);
+ if(vw.length<=2&&gw.length<=3&&fzScore(g,v)<3)return true;
+ if(Math.min(a.length,b.length)>=6&&lev(a,b)<=Math.floor(Math.max(a.length,b.length)*.3))return true;
+ if(vw.length>=2){const hit=vw.filter(y=>gw.some(x=>x===y||lev(x,y)<=fzTol(Math.max(x.length,y.length)))).length;if(hit/vw.length>=.75&&gw.length<=vw.length+2)return true}
+ return false}
+const anyClose=(g,list)=>list.some(v=>close(g,v));
 function feudMatch(g,F){let best=-1,bs=3;F.forEach(([t,,al],j)=>{for(const v of [t,...al]){const sc=fzScore(g,v);if(sc<bs){bs=sc;best=j}}});return best}
 const XSVG='<svg viewBox="0 0 100 100"><path class="xm" d="M24 24L76 76M76 24L24 76"/></svg>',OSVG='<svg viewBox="0 0 100 100"><circle class="om" cx="50" cy="50" r="28"/></svg>';
 const HANDS={r:{t:'حجرة',s:`<svg viewBox="0 0 100 100"><g stroke="#1D1510" stroke-width="4" stroke-linejoin="round"><path d="M20 46Q20 26 38 26H66Q84 26 84 46V64Q84 84 62 84H40Q20 84 20 64Z" fill="#F2C9A0"/><path d="M38 26V44M52 26V44M66 26V44M20 50Q34 48 38 58" fill="none"/></g></svg>`},p:{t:'ورقة',s:`<svg viewBox="0 0 100 100"><g stroke="#1D1510" stroke-width="4" stroke-linejoin="round"><path d="M26 54V22Q26 14 33 14Q40 14 40 22V44V14Q40 6 47 6Q54 6 54 14V44V16Q54 8 61 8Q68 8 68 16V48V26Q68 18 75 18Q82 18 82 26V64Q82 92 54 92H48Q30 92 22 74L12 54Q8 46 16 44Q22 42 26 54Z" fill="#F2C9A0"/></g></svg>`},s:{t:'مقص',s:`<svg viewBox="0 0 100 100"><g stroke="#1D1510" stroke-width="4" stroke-linejoin="round"><path d="M30 56L18 18Q16 8 25 7Q33 6 35 15L46 48L52 12Q54 3 62 4Q71 6 69 15L62 52" fill="#F2C9A0"/><path d="M28 54H72Q86 54 86 70Q86 94 60 94H46Q26 94 26 74Z" fill="#F2C9A0"/><path d="M44 66H70M44 78H68" fill="none"/></g></svg>`}};
@@ -2092,9 +2102,9 @@ document.addEventListener('click',e=>{
  if(t.hasAttribute('data-peek')){t.classList.toggle('on');snd('tap')}
 });
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.form;
- if(f==='lie'){const v=($('#lie').value||'').trim().slice(0,40),q=FIB[S.d.q],er=$('#lieerr');if(!v){er.textContent='اكتب شي أول';return}if([q[1],...q[2]].map(norm).includes(norm(v))){er.textContent='هذا الجواب الصحيح! اكتب كذبة بداله';vib(60);return}lastLie=v;answer(v)}
+ if(f==='lie'){const v=($('#lie').value||'').trim().slice(0,40),q=FIB[S.d.q],er=$('#lieerr');if(!v){er.textContent='اكتب شي أول';return}if(anyClose(v,[q[1],...q[2]])){er.textContent='هذا الجواب الصحيح (أو قريب منه)! اكتب كذبة بداله';vib(60);return}lastLie=v;answer(v)}
  if(f==='clue'){const v=($('#clue').value||'').trim().slice(0,40);if(!v)return toast('اكتب تلميح');answer(v)}
- if(f==='scr'){const st=scrSt(),z=SCR[S.d.q],v=$('#sca').value.trim();if(!v)return;if([z[1],...z[2]].map(norm).includes(norm(v))){st.ok=1;answer({ok:1,h:st.o.length});confetti(25)}else{st.t--;const tr=$('#sct');if(tr){tr.innerHTML='<i></i>'.repeat(st.t)+'<i class="x"></i>'.repeat(3-st.t);tr.classList.remove('shake');void tr.offsetWidth;tr.classList.add('shake')}$('#sca').value='';$('#scerr').textContent=st.t?'غلط! باقي لك '+st.t:'';vib(80);if(!st.t)answer({ok:0,h:st.o.length})}}
+ if(f==='scr'){const st=scrSt(),z=SCR[S.d.q],v=$('#sca').value.trim();if(!v)return;if(anyClose(v,[z[1],...z[2]])){st.ok=1;answer({ok:1,h:st.o.length});confetti(25)}else{st.t--;const tr=$('#sct');if(tr){tr.innerHTML='<i></i>'.repeat(st.t)+'<i class="x"></i>'.repeat(3-st.t);tr.classList.remove('shake');void tr.offsetWidth;tr.classList.add('shake')}$('#sca').value='';$('#scerr').textContent=st.t?'غلط! باقي لك '+st.t:'';vib(80);if(!st.t)answer({ok:0,h:st.o.length})}}
  if(f==='clue1'){const v=$('#c1').value.trim(),s=sec();if(!v)return;if(/\s/.test(v)){$('#c1e').textContent='كلمة وحدة بس!';return}if(s&&codeBad(v,CODEW[s.w])){$('#c1e').textContent='هذي ممنوعة أو قريبة من الكلمة';return}answer(v)}
  if(f==='cg'){const v=$('#cgi').value.trim();if(v)answer(v)}
  if(f==='hid'){const v=$('#hg').value.trim();if(!v)return;if(((S.d.w||{})[ME.pid]||0)>=3)return toast('خلصت محاولاتك');act({g:v});$('#hg').value=''}
