@@ -1988,7 +1988,8 @@ function fzScore(g,v){const G=norm(g),V=norm(v);if(!G||!V)return 99;if(G===V)ret
 
 /* تسامح عام لكل الأجوبة المكتوبة */
 const fzWords=x=>String(x||'').split(/\s+/).filter(w=>w&&!fzStop.has(norm(w))).map(fzW).filter(w=>w.length>=2);
-function close(g,v){if(g==null||v==null)return false;const a=norm(g),b=norm(v);if(!a||!b)return false;if(a===b)return true;
+const wc=x=>String(x||'').trim().split(/\s+/).filter(Boolean).reduce((n,w)=>n+(/^(ما|لا|يا|وش)[\u0600-\u06FF]{3,}$/.test(w)?2:1),0);
+function close(g,v){if(g==null||v==null)return false;const a=norm(g),b=norm(v);if(!a||!b)return false;if(a===b)return true;{const need=wc(v);if(need>=2&&wc(g)<need)return false}
  const vw=fzWords(v),gw=fzWords(g);
  if(vw.length<=2&&gw.length<=3&&fzScore(g,v)<3)return true;
  if(vw.length===1&&gw.length===1&&sameRoot(g,v))return true;
