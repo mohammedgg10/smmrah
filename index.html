@@ -669,6 +669,29 @@ button,.btn,.chip,[data-a],[data-h]{-webkit-tap-highlight-color:transparent}
 .memb{font-size:clamp(34px,11vw,54px);line-height:1;font-family:inherit}
 .memo .qo{min-height:96px}
 </style>
+<style>
+/* ---------- الجرس وتوب 10 ---------- */
+.bellq .qt{font-size:clamp(22px,6vw,30px)}
+.buzz{appearance:none;display:grid;place-items:center;width:min(78vw,300px);aspect-ratio:1;margin:14px auto;border-radius:50%;border:5px solid var(--ink);background:radial-gradient(circle at 35% 30%,#ff7b6b,#D62828 55%,#9b1515);box-shadow:0 14px 0 #1D1510,0 18px 30px rgba(0,0,0,.25);cursor:pointer;transition:transform .08s,box-shadow .08s;touch-action:manipulation;-webkit-user-select:none;user-select:none;animation:bzpulse 1.4s ease-in-out infinite}
+.stage>.buzz{flex:none}
+.buzz span{font-family:Lalezar;font-size:clamp(26px,8vw,38px);color:#fff;text-shadow:0 3px 0 #1D1510;transform:rotate(-6deg)}
+.buzz:active,.buzz.hit{transform:translateY(12px);box-shadow:0 2px 0 #1D1510;animation:none}
+@keyframes bzpulse{50%{transform:scale(1.03)}}
+.ring .who{animation:shake .5s ease-in-out 2}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.bwrong{background:#E5432D;color:#fff;border:2px solid var(--ink);border-radius:14px;padding:6px 10px;font-weight:700;display:flex;align-items:center;gap:6px;justify-content:center;animation:pop .4s both}.bwrong .avn small{color:#fff}
+.topq .qt{font-size:clamp(20px,5.6vw,28px)}
+.tlist{display:grid;gap:6px;margin:10px 0}
+.ti{display:flex;align-items:center;gap:8px;background:#264653;color:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px 10px;min-height:44px;transition:all .4s}
+.ti i{font-style:normal;font-family:Lalezar;font-size:20px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#F7B32B;color:var(--ink);border:2px solid var(--ink);flex:none}
+.ti span{flex:1;font-weight:800;font-size:16px}.ti span.q{opacity:.4;letter-spacing:6px}
+.ti b{font-family:Lalezar;font-size:16px;background:rgba(255,255,255,.15);border-radius:8px;padding:0 8px}
+.ti.open{background:var(--paper);color:var(--ink);animation:flipin .5s cubic-bezier(.2,1.5,.4,1) both}.ti.open b{background:#F7B32B}
+.ti.miss{background:#e9e0cf;opacity:.8}
+.ti .avn small{display:none}.ti .avn svg{width:26px;height:26px}
+@keyframes flipin{from{transform:rotateX(90deg)}to{transform:none}}
+.tfeed{text-align:center;font-size:13px;margin:4px 0;min-height:4px}.tfeed s{opacity:.6;margin:0 4px}
+</style>
 
 <script>
 {
@@ -2099,7 +2122,7 @@ const DO={
  tomenu(t){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='متأكد؟';setTimeout(()=>{t.dataset.sure='';t.textContent='القائمة'},2500);return}host('menu')}
 };
 
-Object.assign(DO,{rtap(t){if(!S||RX.r===S.r||!inGame())return;const go=+t.dataset.go,tt=hnow();RX={r:S.r,t:tt};act({t:tt});t.classList.add('done');vib(tt<go?200:20);t.innerHTML=tt<go?'<b class="d">بدري!</b><span>ضغطت قبل الإشارة</span>':`<b class="d">${Math.round(tt-go)}</b><span>ملي ثانية · ننتظر البقية</span>`;snd(tt<go?'swoosh':'tap')},dist(){if(DS.r===S.r)answer(DS.a.slice())},dclr(){if(!S||DR.r!==S.r)return;DR.L='';DR.c++;const cv=document.querySelector('canvas.dcv[data-draw]');if(cv)dPaint(cv,'');snd('swoosh')},dundo(){if(!S||DR.r!==S.r||!DR.L)return;const i=DR.L.lastIndexOf('|');DR.L=i<0?'':DR.L.slice(0,i);DR.c++;const cv=document.querySelector('canvas.dcv[data-draw]');if(cv)dPaint(cv,DR.L);snd('tap')},nadj(t){const i=$('#numi');if(!i)return;const v=numOf(i.value);if(v==null)return;let n=v*(1+(+t.dataset.f));n=Math.abs(n)>=100?Math.round(n):Math.round(n*100)/100;i.value=n;snd('tap')},dpass(){act('pass')},bcp(){bcSet(1)},bcm(){bcSet(-1)}});
+Object.assign(DO,{rtap(t){if(!S||RX.r===S.r||!inGame())return;const go=+t.dataset.go,tt=hnow();RX={r:S.r,t:tt};act({t:tt});t.classList.add('done');vib(tt<go?200:20);t.innerHTML=tt<go?'<b class="d">بدري!</b><span>ضغطت قبل الإشارة</span>':`<b class="d">${Math.round(tt-go)}</b><span>ملي ثانية · ننتظر البقية</span>`;snd(tt<go?'swoosh':'tap')},dist(){if(DS.r===S.r)answer(DS.a.slice())},buzz(t){if(!S||BZ.r===S.r)return;BZ={r:S.r};t.classList.add('hit');snd('win');vib([30,40,60]);act({b:1,t:hnow()})},dclr(){if(!S||DR.r!==S.r)return;DR.L='';DR.c++;const cv=document.querySelector('canvas.dcv[data-draw]');if(cv)dPaint(cv,'');snd('swoosh')},dundo(){if(!S||DR.r!==S.r||!DR.L)return;const i=DR.L.lastIndexOf('|');DR.L=i<0?'':DR.L.slice(0,i);DR.c++;const cv=document.querySelector('canvas.dcv[data-draw]');if(cv)dPaint(cv,DR.L);snd('tap')},nadj(t){const i=$('#numi');if(!i)return;const v=numOf(i.value);if(v==null)return;let n=v*(1+(+t.dataset.f));n=Math.abs(n)>=100?Math.round(n):Math.round(n*100)/100;i.value=n;snd('tap')},dpass(){act('pass')},bcp(){bcSet(1)},bcm(){bcSet(-1)}});
 let BW={r:-1,m:0},DW={r:-1,w:0};
 function bcSet(k){if(BC.r!==S.r)BC={r:S.r,c:S.d.cnt||0};BC.c=Math.max(0,BC.c+k);const e=$('#bcn');if(e)e.textContent=BC.c;act({c:BC.c});if(k>0)snd('tap')}
 /* ---------- واجهة: أدوات مشتركة ---------- */
@@ -2615,6 +2638,91 @@ setInterval(()=>{if(!S||S.g!=='draw'||S.ph!=='dr'||ME.pid!==S.d.a||DR.r!==S.r)re
  if((S.d.c||0)!==DR.c)o=0;else if(DR.L.length>srv.length&&DR.L.startsWith(srv))o=srv.length;else if(!DR.L.startsWith(srv)){DR.c++;o=0}
  if(o==null)return;if(o===DR.lo&&now-DR.last<450)return;DR.lo=o;DR.last=now;actQ({c:DR.c,o,d:DR.L.slice(o,o+300)})},200);
 
+
+/* ---------- الجرس وتوب 10 ---------- */
+/* توب 10: [العنوان، ملاحظة، [[الاسم، ...بدائل] × 10 مرتبة من 1 إلى 10]] */
+const TOP=[
+['أكثر 10 دول سكاناً','تقديرات الأمم المتحدة 2024',[['الهند','هند'],['الصين','صين'],['أمريكا','الولايات المتحدة','امريكا','أمريكيا'],['إندونيسيا','اندونيسيا'],['باكستان'],['نيجيريا'],['البرازيل','برازيل'],['بنغلاديش','بنجلاديش'],['روسيا'],['إثيوبيا','اثيوبيا','الحبشة']]],
+['أكبر 10 دول في العالم مساحة','',[['روسيا'],['كندا'],['أمريكا','الولايات المتحدة','امريكا'],['الصين'],['البرازيل'],['أستراليا','استراليا'],['الهند'],['الأرجنتين','الارجنتين'],['كازاخستان','كازخستان'],['الجزائر']]],
+['أطول 10 أنهار في العالم','حسب أشهر القياسات',[['النيل','نهر النيل'],['الأمازون','امازون','نهر الأمازون'],['اليانغتسي','يانغتسي','يانجتسي'],['المسيسيبي','ميسيسيبي','المسيسبي'],['ينيسي','يينيسي'],['النهر الأصفر','هوانغ هي'],['أوب','اوب','أوب إرتيش'],['بارانا','البارانا'],['الكونغو','نهر الكونغو'],['آمور','امور']]],
+['أعلى 10 جبال في العالم','',[['إيفرست','ايفرست','افرست'],['كي 2','K2','كي تو','كي2'],['كانغشينجونغا','كانشينجونغا','كانجشينجونجا'],['لوتسي','لهوتسي'],['ماكالو'],['تشو أويو','تشو اويو'],['داولاغيري','دولاغيري'],['ماناسلو'],['نانغا باربت','نانجا باربات'],['أنابورنا','انابورنا']]],
+['أكبر 10 دول عربية مساحة','',[['الجزائر'],['السعودية','المملكة'],['السودان'],['ليبيا'],['موريتانيا'],['مصر'],['الصومال'],['اليمن'],['المغرب'],['العراق']]],
+['أطول 10 سور في القرآن بعدد الآيات','',[['البقرة'],['الشعراء'],['الأعراف','الاعراف'],['آل عمران','ال عمران'],['الصافات'],['النساء'],['الأنعام','الانعام'],['طه'],['التوبة','براءة'],['النحل']]],
+['أول 10 سور في المصحف بالترتيب','',[['الفاتحة'],['البقرة'],['آل عمران','ال عمران'],['النساء'],['المائدة'],['الأنعام','الانعام'],['الأعراف','الاعراف'],['الأنفال','الانفال'],['التوبة','براءة'],['يونس']]],
+['آخر 10 سور في المصحف (من الأخير)','رقم 1 = آخر سورة',[['الناس'],['الفلق'],['الإخلاص','الاخلاص'],['المسد','تبت'],['النصر'],['الكافرون'],['الكوثر'],['الماعون'],['قريش'],['الفيل']]],
+['أعلى 10 مباني في العالم','المكتملة حتى 2024',[['برج خليفة','خليفة'],['ميرديكا 118','ميرديكا','مرديكا'],['برج شانغهاي','شانغهاي'],['أبراج البيت','برج الساعة','ساعة مكة','ابراج البيت'],['بينغ آن','بينج ان'],['لوتي','برج لوتي','لوتي وورلد'],['مركز التجارة العالمي','وان ورلد ترايد','برج الحرية'],['غوانزو','قوانزو','غوانزو سي تي اف'],['تيانجين','تيانجين سي تي اف'],['سيتيك','برج سيتيك','تشاينا زون']]],
+['أول 10 عناصر في الجدول الدوري','بالترتيب',[['الهيدروجين','هيدروجين'],['الهيليوم','هيليوم'],['الليثيوم','ليثيوم'],['البيريليوم','بيريليوم','البريليوم'],['البورون','بورون'],['الكربون','كربون'],['النيتروجين','نيتروجين'],['الأكسجين','اكسجين','أوكسجين'],['الفلور','فلور'],['النيون','نيون']]],
+['أكبر 10 بحيرات في العالم مساحة','',[['بحر قزوين','قزوين'],['سوبيريور','البحيرة العليا'],['فيكتوريا'],['هورون'],['ميشيغان','ميشيجان'],['تنجانيقا','تنغانيقا'],['بايكال','بيكال'],['الدب العظيم','البحيرة الكبرى للدب'],['ملاوي','مالاوي'],['العبيد العظمى','البحيرة الكبرى للعبيد']]],
+['أكبر 10 جزر في العالم','',[['جرينلاند','غرينلاند'],['غينيا الجديدة','غينيا'],['بورنيو'],['مدغشقر'],['بافن','جزيرة بافن'],['سومطرة'],['هونشو'],['فيكتوريا','جزيرة فيكتوريا'],['بريطانيا العظمى','بريطانيا'],['إليسمير','اليسمير']]],
+['أكثر 10 دول زيارة سياحية','حسب أرقام 2019',[['فرنسا'],['إسبانيا','اسبانيا'],['أمريكا','الولايات المتحدة','امريكا'],['الصين'],['إيطاليا','ايطاليا'],['تركيا'],['المكسيك'],['تايلاند'],['ألمانيا','المانيا'],['بريطانيا','المملكة المتحدة','انجلترا']]],
+['أول 10 أشهر هجرية بالترتيب','',[['محرم'],['صفر'],['ربيع الأول','ربيع الاول'],['ربيع الآخر','ربيع الثاني','ربيع الاخر'],['جمادى الأولى','جمادى الاولى'],['جمادى الآخرة','جمادى الثانية','جمادى الاخرة'],['رجب'],['شعبان'],['رمضان'],['شوال']]],
+['أكبر 10 دول أفريقية مساحة','',[['الجزائر'],['الكونغو الديمقراطية','الكونغو'],['السودان'],['ليبيا'],['تشاد'],['النيجر'],['أنغولا','انغولا'],['مالي'],['جنوب أفريقيا','جنوب افريقيا'],['إثيوبيا','اثيوبيا']]],
+['أكبر 10 دول في أمريكا الجنوبية مساحة','',[['البرازيل'],['الأرجنتين','الارجنتين'],['بيرو'],['كولومبيا'],['بوليفيا'],['فنزويلا'],['تشيلي'],['باراغواي','باراجواي'],['الإكوادور','الاكوادور'],['غيانا']]],
+['أول 10 أعداد أولية','',[['2','٢','اثنين'],['3','٣','ثلاثة'],['5','٥','خمسة'],['7','٧','سبعة'],['11','١١'],['13','١٣'],['17','١٧'],['19','١٩'],['23','٢٣'],['29','٢٩']]],
+['أكثر 10 عناصر في القشرة الأرضية','حسب الكتلة',[['الأكسجين','اكسجين'],['السيليكون','سيليكون'],['الألومنيوم','الالمنيوم','ألمنيوم'],['الحديد','حديد'],['الكالسيوم','كالسيوم'],['الصوديوم','صوديوم'],['المغنيسيوم','مغنيسيوم'],['البوتاسيوم','بوتاسيوم'],['التيتانيوم','تيتانيوم'],['الهيدروجين','هيدروجين']]],
+['أكثر 10 عناصر في جسم الإنسان','حسب الكتلة',[['الأكسجين','اكسجين'],['الكربون','كربون'],['الهيدروجين','هيدروجين'],['النيتروجين','نيتروجين'],['الكالسيوم','كالسيوم'],['الفوسفور','فوسفور'],['البوتاسيوم','بوتاسيوم'],['الكبريت','كبريت'],['الصوديوم','صوديوم'],['الكلور','كلور']]],
+['أول 10 حروف في الأبجدية العربية (الترتيب الهجائي)','',[['أ','ألف','الف'],['ب','باء'],['ت','تاء'],['ث','ثاء'],['ج','جيم'],['ح','حاء'],['خ','خاء'],['د','دال'],['ذ','ذال'],['ر','راء']]],
+['أول 10 أعداد مربعة','',[['1'],['4'],['9'],['16'],['25'],['36'],['49'],['64'],['81'],['100']]],
+['أول 10 أشهر ميلادية بالترتيب','',[['يناير','كانون الثاني'],['فبراير','شباط'],['مارس','آذار'],['أبريل','ابريل','نيسان'],['مايو','أيار'],['يونيو','حزيران'],['يوليو','تموز'],['أغسطس','اغسطس','آب'],['سبتمبر','أيلول'],['أكتوبر','اكتوبر','تشرين الأول']]],
+['أكبر 10 كواكب وأقمار في المجموعة الشمسية','حسب القطر',[['المشتري'],['زحل'],['أورانوس','اورانوس'],['نبتون'],['الأرض','الارض'],['الزهرة'],['المريخ'],['غانيميد','جانيميد'],['تيتان'],['عطارد']]]
+,['أكبر 10 دول آسيوية مساحة (بدون روسيا)','',[['الصين'],['الهند'],['كازاخستان','كازخستان'],['السعودية','المملكة'],['إندونيسيا','اندونيسيا'],['إيران','ايران'],['منغوليا'],['باكستان'],['تركيا'],['ميانمار','بورما']]]
+,['أكبر 10 دول أوروبية مساحة (بدون روسيا)','',[['أوكرانيا','اوكرانيا'],['فرنسا'],['إسبانيا','اسبانيا'],['السويد'],['النرويج'],['ألمانيا','المانيا'],['فنلندا'],['بولندا'],['إيطاليا','ايطاليا'],['بريطانيا','المملكة المتحدة']]]
+,['أكثر 10 دول فيها مواقع تراث عالمي لليونسكو','حتى 2024',[['إيطاليا','ايطاليا'],['الصين'],['ألمانيا','المانيا'],['فرنسا'],['إسبانيا','اسبانيا'],['الهند'],['المكسيك'],['بريطانيا','المملكة المتحدة'],['روسيا'],['إيران','ايران']]]
+
+];
+
+Object.assign(ART,{
+bell:`<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#1D1510" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="60" cy="98" rx="46" ry="12" fill="#1D1510"/><path d="M20 92Q20 50 60 48Q100 50 100 92Z" fill="#E5432D"/><path d="M34 70Q40 58 52 56" fill="none" stroke="#FFF8EA" stroke-width="5"/><rect x="54" y="34" width="12" height="14" rx="3" fill="#F7B32B"/><path d="M28 30L18 20M92 30L102 20M60 22V8" stroke="#1D1510" stroke-width="5"/></g></svg>`,
+top10:`<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#1D1510" stroke-width="4" stroke-linejoin="round"><rect x="16" y="10" width="88" height="100" rx="10" fill="#FFF8EA"/><g fill="#F7B32B"><rect x="26" y="22" width="68" height="14" rx="4"/></g><g fill="#e9e0cf"><rect x="26" y="44" width="56" height="12" rx="4"/><rect x="26" y="64" width="46" height="12" rx="4"/><rect x="26" y="84" width="36" height="12" rx="4"/></g></g><text x="96" y="104" font-family="Lalezar" font-size="30" text-anchor="middle" fill="#E5432D" stroke="#1D1510" stroke-width="1.5">10</text></svg>`
+});
+
+function buzList(n){const L=[];const nq=Math.ceil(n*.5),nf=Math.ceil(n*.3),nd=Math.max(1,n-nq-nf);
+ for(const i of pool(QUIZ,nq*2)){const q=QUIZ[i];if(/هذي|التالي|من هذه/.test(q[0]))continue;if(L.filter(x=>x.s==='q').length>=nq)break;L.push({s:'q',q:q[0],a:[q[1][0]],o:q[1].slice()})}
+ for(const i of pool(FIB,nf)){const f=FIB[i];L.push({s:'f',q:f[0],a:[f[1],...f[2]],o:null})}
+ for(let k=0;k<nd;k++){const c=fresh(DUEL,idx(DUEL),1)[0],D=DUEL[c],j=fresh(D.p,idx(D.p),1)[0];L.push({s:'d',k:D.t,q:`${D.p[j][0]}… ${D.q}`,a:[D.p[j][1]],o:null})}
+ return shuffle(L).slice(0,n)}
+
+Object.assign(GAMES,{
+bell:{t:'الجرس',c:'#D62828',tc:'#fff',min:2,s:'أسئلة ورا بعض… وأسرع واحد يضرب الجرس يجاوب.',art:ART.bell,
+ r:['يطلع سؤال للكل، وفي جوال كل واحد جرس كبير.','أسرع واحد يضرب الجرس ياخذ حق الجواب، ومعه 10 ثواني: يختار من خيارات أو يكتب الجواب.','صح؟ +300. غلط؟ −100 ويتقفل عليك الجرس في هالسؤال، والباقين يقدرون يضربونه.'],
+ start(){const n=NR(12);X={L:buzList(n)};H.d={i:0,n:Math.min(n,X.L.length)};this.q()},
+ q(){const d=H.d,it=X.L[d.i];X.it=it;d.qt=it.q;d.k=it.k||'';d.ty=it.o?'o':'t';d.lock=[];d.by=null;d.wr=null;d.res=null;if(it.o){const p=shuffle([0,1,2,3]);X.c=p.indexOf(0);d.o=p.map(k=>it.o[k])}else d.o=null;go('bz',{ms:20000})},
+ '@bz'(){const d=H.d;let best=null,bt=Infinity;for(const id of pids()){if(d.lock.includes(id))continue;const a=aOf(id);if(a&&a.x&&a.x.b===1){const t=+a.x.t||0;if(t<bt){bt=t;best=id}}}if(best){d.by=best;d.rem=Math.max(3000,H.end-Date.now());go('bza',{need:[best],ms:10000})}},
+ $bz(){this.reveal(null)},
+ $bza(){const d=H.d,x=ans(d.by),it=X.it;let ok=false,said='';if(it.o){if(x&&Number.isInteger(x.c)){ok=x.c===X.c;said=d.o[x.c]||''}}else if(x&&typeof x.g==='string'){said=x.g.trim().slice(0,30);ok=anyClose(said,it.a)}
+  if(ok){H.sc[d.by]+=300;return this.reveal(d.by)}H.sc[d.by]-=100;d.lock.push(d.by);d.wr=[d.by,said||'ما جاوب'];const left=pids().filter(i=>!d.lock.includes(i));if(!left.length||d.rem<2500)return this.reveal(null);d.by=null;go('bz',{ms:d.rem})},
+ reveal(w){const d=H.d;d.res={w,a:X.it.a[0],lock:d.lock.slice()};go('bzr')},
+ next(){if(H.d.i<H.d.n-1){H.d.i++;this.q()}else go('final')}
+},
+top10:{t:'توب 10',c:'#264653',tc:'#fff',min:2,s:'قائمة توب 10… خمّنها قبل الباقين.',art:ART.top10,
+ r:['تطلع لكم قائمة توب 10، مثل «أكثر 10 دول سكاناً».','كل واحد يكتب تخميناته من جواله. أول واحد يكشف جواب ياخذ نقاطه، والجواب ينكشف عند الكل.','نقاط كل جواب نفس رقمه: رقم 10 يعطيك 10 نقاط، ورقم 1 يعطيك نقطة. يعني الصعب أغلى!'],
+ start(){X={q:pool(TOP,4)};H.d={i:0,n:NR(4)};this.q()},
+ q(){const d=H.d;d.q=X.q[d.i%X.q.length];d.rv=[];d.last=null;d.feed=[];X.seen={};go('tp',{ms:90000})},
+ '@tp'(){const d=H.d,L=TOP[d.q][2];let ch=false;for(const id of pids()){const a=aOf(id);if(!a||!a.x||typeof a.x.g!=='string'||a.k<=(X.seen[id]||0))continue;X.seen[id]=a.k;const g=a.x.g.trim().slice(0,30);if(!g)continue;
+   let j=-1;L.forEach((al,k)=>{if(j<0&&al.some(v=>/^\d+$/.test(v)?numOf(g)===+v:close(g,v)))j=k});
+   if(j>=0&&!d.rv.some(r=>r[0]===j)){d.rv.push([j,id]);H.sc[id]+=j+1;d.last=[id,a.k,1,j]}else if(j>=0)d.last=[id,a.k,2,j];else{d.last=[id,a.k,0,-1];d.feed.push([id,g.slice(0,20)]);d.feed=d.feed.slice(-4)}ch=true}
+  if(d.rv.length===L.length)return this.$tp();if(ch)commit()},
+ $tp(){go('tpr')},
+ next(){if(H.d.i<H.d.n-1){H.d.i++;this.q()}else go('final')}
+}
+});
+GAMES.bell.qc=1;
+
+let TPF={r:-1,k:0},BZ={r:-1};
+Object.assign(VS,{
+bell:{
+ bz:()=>{const d=S.d,me=ME.pid,lk=(d.lock||[]).includes(me);return `${top()}${tmr()}<div class="card q bellq"><small>${rlab()}${d.k?' · '+esc(d.k):''}${d.ty==='o'?' · فيه خيارات':' · تكتب الجواب'}</small><p class="d qt">${esc(d.qt)}</p></div>${d.wr?`<p class="hint bwrong">${avN(d.wr[0])} قال «${esc(d.wr[1])}»… غلط! (−100)</p>`:''}${inGame()?(lk?`<div class="card sent"><b class="d">تقفل عليك الجرس</b><p>غلطت في هالسؤال. خلّ الباقين يحاولون…</p></div>`:`<button class="buzz" data-do="buzz"><span>اضرب الجرس!</span></button>`):''}${hb([['skip','تخطّ السؤال','k']],'الأسرع ياخذ حق الجواب')}`},
+ bza:()=>{const d=S.d,me=ME.pid;if(me===d.by){return `${top()}${tmr()}<div class="card q bellq"><small>🔔 أنت ضربت الجرس! جاوب بسرعة</small><p class="d qt">${esc(d.qt)}</p></div>${my()===undefined?(d.ty==='o'?`<div class="qz">${d.o.map((o,i)=>`<button class="qo" style="background:${QCOL[i]}" data-q="${i}">${QSH[i]}${esc(o)}</button>`).join('')}</div>`:`<form data-form="bzg"><div class="joinrow"><input id="bzg" class="inp" maxlength="30" placeholder="جوابك" autocomplete="off" autofocus><button class="btn r">جاوب</button></div></form>`):answered('نشوف…')}`}
+  return `${top()}${tmr()}<div class="card q bellq"><p class="d qt">${esc(d.qt)}</p></div><div class="reveal ring"><div class="who">${avBig(d.by)}<span class="stamp">🔔</span></div><h2 class="d">${esc(nm(d.by))} ضرب الجرس!</h2><p>يجاوب الحين…</p></div>`},
+ bzr:()=>{const d=S.d,r=d.res;return `${top()}<div class="card q bellq"><p class="d qt">${esc(d.qt)}</p><em class="ans-ok">${esc(r.a)}</em></div>${r.w?`<div class="reveal"><div class="who">${avBig(r.w)}<span class="stamp">صح</span></div><h2 class="d">${esc(nm(r.w))} جابها! +300</h2></div>`:`<p class="hint">ما أحد جابها هالمرة</p>`}${r.lock.length?`<p class="hint">غلطوا (−100): ${r.lock.map(id=>esc(nm(id))).join('، ')}</p>`:''}${board(1)}${nextBar('السؤال الجاي')}`}
+},
+top10:{
+ tp:()=>{const d=S.d,T=TOP[d.q],me=ME.pid,l=d.last;if(l&&l[0]===me&&!(TPF.r===S.r&&TPF.k>=l[1])){TPF={r:S.r,k:l[1]};if(l[2]===1){snd('win');confetti(14);toast(`صح! رقم ${l[3]+1} = +${l[3]+1}`)}else if(l[2]===2)toast('انكشفت قبل!');else{vib(80);toast('مو في القائمة')}}
+  return `${top()}${tmr()}<div class="card q topq"><small>${rlab()}${T[1]?' · '+esc(T[1]):''}</small><p class="d qt">${esc(T[0])}</p></div><div class="tlist" data-live="tl">${T[2].map((al,j)=>{const r=d.rv.find(v=>v[0]===j);return `<div class="ti ${r?'open':''}"><i>${j+1}</i>${r?`<span>${esc(al[0])}</span>${avN(r[1])}`:'<span class="q">؟</span>'}<b>+${j+1}</b></div>`}).join('')}</div><p class="tfeed" data-live="tf">${(d.feed||[]).map(([id,g])=>`<s>${esc(nm(id))}: ${esc(g)}</s>`).join(' ')}</p>${inGame()?`<form data-form="tpg"><div class="joinrow"><input id="tpg" class="inp" maxlength="30" placeholder="اكتب تخمين" autocomplete="off"><button class="btn k">خمّن</button></div></form>`:''}${hb([['skip','اكشف القائمة','k']],'رقم 10 أغلى من رقم 1')}`},
+ tpr:()=>{const d=S.d,T=TOP[d.q],gn={};d.rv.forEach(([j,id])=>{gn[id]=(gn[id]||0)+j+1});return `${top()}<div class="card q topq"><p class="d qt">${esc(T[0])}</p></div><div class="tlist">${T[2].map((al,j)=>{const r=d.rv.find(v=>v[0]===j);return `<div class="ti open ${r?'':'miss'}" style="animation-delay:${j*.08}s"><i>${j+1}</i><span>${esc(al[0])}</span>${r?avN(r[1]):''}<b>+${j+1}</b></div>`}).join('')}</div><div class="card">${Object.entries(gn).sort((a,b)=>b[1]-a[1]).map(([id,p])=>`<div class="row">${avS(id)}<span>${esc(nm(id))}</span><b class="plus">+${p}</b></div>`).join('')||'<p class="hint">ما أحد كشف شي!</p>'}</div>${board(1)}${nextBar('القائمة الجاية')}`}
+}
+});
+
 const ghost=()=>`${top()}<div class="card ghost">${avBig(ME.pid,'dead')}<h2 class="d" style="font-size:32px">أنت خارج اللعبة</h2><p>تابع بصمت ولا تكشف شي!</p></div>${doneRow()}${skipBar()}`;
 
 const gsec=(t,sub,m)=>`<div class="sec-h"><b>${t}</b>${sub?`<span>${sub}</span>`:''}</div><div class="games">${Object.entries(GAMES).filter(([,g])=>(g.m||0)===m).map(([k,g])=>`<button class="gc" style="--gc:${g.c};--gct:${g.tc}" ${isHost?`data-h="play:${k}"`:'disabled'}>${g.art}<b>${g.t}</b><small>${g.s}</small><i class="cnt">${g.min}+${g.team?' · فرق':''}</i></button>`).join('')}</div>`;
@@ -2632,6 +2740,7 @@ ${board()}${isHost?'':'<div class="bar slim"><span class="wait">المضيف ي�
 const LBL={intro:'',menu:'وش نلعب؟',final:'الحصيلة',pick:'اختاروا',see:'شوف سالفتك',ask:'وقت الأسئلة',vote:'التصويت',guess:'فرصة أخيرة',end:'الكشف',role:'دورك',night:'الليل',dawn:'الصباح',dvote:'المحاكمة',dusk:'الحكم',over:'انتهت',write:'اكذب صح',show:'الكشف',clue:'التلميح',q:'سؤال',ans:'الجواب'};
 
 Object.assign(LBL,{dr:'ارسم!',drr:'الرسمة',bt:'الرهان',bq:'السؤال',btr:'النتيجة',pr:'خمّن السعر',prr:'السعر',mj:'صوّت',mjr:'الأكثرية',mm:'احفظ!',ma:'تذكّر',mmr:'الجواب'});
+Object.assign(LBL,{bz:'الجرس',bza:'🔔',bzr:'الجواب',tp:'توب 10',tpr:'القائمة'});
 Object.assign(LBL,{fd:'فاميلي فيود',fdr:'اللوحة',xo:'إكس أو',xor:'النتيجة',rp:'حجرة ورقة مقص',rpr:'الكشف',rpe:'الفايز',rx:'استعد',rxr:'الأسرع'});
 Object.assign(LBL,{Tset:'البطولة',Tpick:'دور الاختيار',Tres:'ترتيب البطولة',Tend:'البطل'});
 Object.assign(LBL,{duel:'نزال!',dres:'الفايز',scr:'اقشط',scrr:'الجواب',bid:'المزاد',bdo:'ورّه!',bres:'النتيجة',ccl:'الشفرة',cgs:'خمّنوا',cres:'الكشف',osc:'اشرح!',ores:'الحصيلة',hid:'الجو المستخبي',hidr:'الكشف',tk:'تخاطر',tkr:'الكشف',wz:'وزّع',wzr:'الكشف',n1:'جاوب',n2:'عون أو فرعون؟',nr:'الأقرب',rd:'اقرأني',rdr:'الكشف',mrisk:'مخاطرة؟',mact:'مثّل!',msteal:'سرقة؟',mres:'النتيجة'});
@@ -2712,6 +2821,8 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.datas
  if(f==='hid'){const v=$('#hg').value.trim();if(!v)return;if(((S.d.w||{})[ME.pid]||0)>=3)return toast('خلصت محاولاتك');act({g:v});$('#hg').value=''}
  if(f==='ms'){const v=($('#msi').value||'').trim();if(v)answer({g:v})}
  if(f==='drg'){const i=$('#drg'),v=i.value.trim();if(!v)return;act({g:v});i.value='';i.focus()}
+ if(f==='bzg'){const v=($('#bzg').value||'').trim();if(v)answer({g:v})}
+ if(f==='tpg'){const i=$('#tpg'),v=i.value.trim();if(!v)return;act({g:v});i.value='';i.focus()}
  if(f==='dg'){const i=$('#dgi'),v=i.value.trim();if(!v)return;act({g:v});i.value='';i.focus()}
  if(f==='bw'){const i=$('#bwi'),v=i.value.trim();if(!v)return;act({w:v});i.value='';i.focus()}
  if(f==='fd'){const i=$('#fdi'),v=i.value.trim();if(!v)return;act({g:v});i.value='';i.focus()}
