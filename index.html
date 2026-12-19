@@ -8,7 +8,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="سمرة">
-<meta name="theme-color" content="#F7B32B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>سمرة</title>
 <meta name="claude:search" content="سمرة مجموعة ألعاب جماعية عربية تُلعب في المتصفح، وكل لاعب يشارك من جواله برمز غرفة. تضم برا السالفة والمافيا وكذّاب وتحدي السرعة، وفقرات مكرك مثل تحت الضغط واقشط واخسر وورّط خويك والشفرة والتخاطر وعون أو فرعون. تصميمها ملصقات مطبوعة بلون الزعفران مع دلّة مرسومة وشخصيات ملوّنة وانتقالات متحركة. تشبه جاكبوكس وكاهوت وألعاب الحفلات.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -147,6 +149,17 @@ body[data-mode=night] .err{color:#ff8a76}
 .marq span:nth-child(odd){transform:rotate(-2deg)}.marq span:nth-child(even){transform:rotate(2deg)}
 @keyframes marq{to{transform:translateX(50%)}}
 .how{font-size:14px;line-height:1.7;opacity:.9;margin-top:18px}
+.inst{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;background:var(--ink);color:var(--paper);border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--red);text-align:start;font:inherit;cursor:pointer;width:100%;text-decoration:none;animation:instin .5s .4s both cubic-bezier(.3,1.6,.5,1)}
+.inst:active{transform:translateY(4px);box-shadow:0 1px 0 var(--red)}
+.inst img{width:48px;height:48px;border-radius:12px;border:2px solid var(--paper);flex:none}
+.inst b{display:block;font:22px/1.1 Lalezar,sans-serif}.inst small{opacity:.75;font-size:12.5px;line-height:1.4;display:block}
+.inst i{margin-inline-start:auto;font-style:normal;font:20px Lalezar,sans-serif;background:var(--sun);color:var(--ink);border-radius:12px;padding:6px 12px}
+@keyframes instin{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.isteps{display:grid;gap:10px;margin:6px 0 14px;padding:0;list-style:none;counter-reset:s}
+.isteps li{counter-increment:s;position:relative;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px 54px 12px 12px;font-size:15px;line-height:1.9;min-height:56px}
+.isteps li::before{content:counter(s);position:absolute;inset-inline-start:11px;top:12px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--sun);border:2px solid var(--ink);font:18px Lalezar,sans-serif}
+.isteps .ic{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:8px;background:var(--paper);border:2px solid var(--ink);font-weight:700}
+html.app .marq{display:none}
 .wait-scr{text-align:center;padding-top:16vh}
 .wait-scr svg{width:200px;height:auto}
 .spin{display:inline-block;width:48px;height:48px;border:5px solid var(--ink);border-top-color:var(--red);border-radius:50%;animation:sp 1s linear infinite;margin:20px}
@@ -2312,6 +2325,27 @@ function onState(s){if(!s||typeof s!=='object'||!Array.isArray(s.pl))return;if(!
 let CKS=[];
 function fail(msg){clearSess();try{net&&net.close&&net.close()}catch(e){}net=null;S=null;H=null;isHost=false;UI.mode='home';UI.err=msg;force=true;render()}
 
+/* ---------- التطبيق: تنزيل، شاشة كاملة، والشاشة ما تطفي أثناء اللعب ---------- */
+const APP={ev:null,wl:null,
+ site:'https://mohammedgg10.github.io/smmrah/',
+ is(){return matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true},
+ ios(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)},
+ hosted(){return /github\.io$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)},
+ async install(){
+  if(this.ev){const e=this.ev;this.ev=null;e.prompt();try{const r=await e.userChoice;if(r&&r.outcome==='accepted'){toast('تمام! بتلقاها في شاشة جوالك 🎉');snd&&snd('win')}}catch(_){}render();return}
+  if(!this.hosted()){sheet(`<h3 class="d">نزّلها كتطبيق</h3><p>التنزيل يشتغل من موقع اللعبة. افتحه وبيطلع لك زر التنزيل.</p><a class="btn r w" href="${this.site}" target="_blank" rel="noopener">افتح موقع سمرة ↗</a>`);return}
+  const ios=this.ios(),sf=ios&&!/crios|fxios|edgios/i.test(navigator.userAgent);
+  sheet(`<h3 class="d">نزّل سمرة على جوالك</h3><p class="hint" style="margin-top:0">تفتح بشاشة كاملة مثل أي تطبيق، وبدون شريط المتصفح.</p><ol class="isteps">${ios?(sf?`<li>اضغط زر المشاركة <span class="ic">⬆︎</span> تحت الشاشة</li><li>انزل واختر <b>«إضافة إلى الشاشة الرئيسية»</b></li><li>اضغط <b>«إضافة»</b>، وافتحها من أيقونتها</li>`:`<li>افتح الرابط في <b>سفاري</b>، لأن آيفون ما يسمح بالتنزيل إلا منه</li><li>اضغط زر المشاركة <span class="ic">⬆︎</span></li><li>اختر <b>«إضافة إلى الشاشة الرئيسية»</b></li>`):`<li>اضغط قائمة المتصفح <span class="ic">⋮</span> فوق</li><li>اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b></li><li>وافق، وافتحها من أيقونتها</li>`}</ol>`)},
+ wake(){if(!('wakeLock' in navigator))return;
+  if(S&&document.visibilityState==='visible'){if(!this.wl&&!this.wq){this.wq=1;navigator.wakeLock.request('screen').then(l=>{this.wl=l;l.addEventListener('release',()=>{this.wl=null})}).catch(()=>{}).finally(()=>{this.wq=0})}}
+  else if(this.wl&&!S){this.wl.release().catch(()=>{});this.wl=null}}
+};
+function instCard(){if(APP.is())return '';const ready=!!APP.ev;return `<button class="inst" data-do="install"><img src="icons/icon-192.png" alt="" onerror="this.remove()"><span><b>نزّلها كتطبيق</b><small>${ready?'تفتح بشاشة كاملة من أيقونة في جوالك':'أيقونة في شاشتك، وتفتح بشاشة كاملة بدون المتصفح'}</small></span><i>${ready?'تنزيل':'كيف؟'}</i></button>`}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();APP.ev=e;try{if(!S)render()}catch(_){}});
+addEventListener('appinstalled',()=>{APP.ev=null;try{render()}catch(_){}});
+document.addEventListener('visibilitychange',()=>APP.wake());
+if(APP.is())document.documentElement.classList.add('app');
+if('serviceWorker' in navigator&&APP.hosted()&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 const DO={
  async create(){if(!ME.n)return toast('اكتب اسمك أول');UI.err='';UI.mode='wait';UI.wmsg='نجهّز المجلس…';force=true;render();
   for(let i=0;i<3;i++){const code=genCode();try{net=await transport(code,true);CODE=code;isHost=true;newHost(code);saveSess();syncPlayers();try{location.hash=code}catch(e){}commit();return}catch(e){if(!(e&&e.type==='unavailable-id'))return fail(msgFor(e))}}fail('صار خطأ، جرّب مرة ثانية')},
@@ -2327,7 +2361,8 @@ const DO={
 };
 
 Object.assign(DO,{rtap(t){if(!S||RX.r===S.r||!inGame())return;const go=+t.dataset.go,tt=hnow();RX={r:S.r,t:tt};act({t:tt});t.classList.add('done');vib(tt<go?200:20);t.innerHTML=tt<go?'<b class="d">بدري!</b><span>ضغطت قبل الإشارة</span>':`<b class="d">${Math.round(tt-go)}</b><span>ملي ثانية · ننتظر البقية</span>`;snd(tt<go?'swoosh':'tap')},dist(){if(DS.r===S.r)answer(DS.a.slice())},
-cfg(){const g=S&&S.g?GAMES[S.g]:null;sheet(`<h3 class="d">الإعدادات</h3>${g?`<button class="btn w" data-do="rules">📖 شرح «${esc(g.t)}»</button>`:''}<button class="btn w" data-do="mute">${MUTE?'🔇 الصوت والاهتزاز: مقفلة':'🔊 الصوت والاهتزاز: شغّالة'}</button><p class="hint">رمز الغرفة: <b dir="ltr">${esc(S?S.code:'')}</b></p>`)},
+cfg(){const g=S&&S.g?GAMES[S.g]:null;sheet(`<h3 class="d">الإعدادات</h3>${g?`<button class="btn w" data-do="rules">📖 شرح «${esc(g.t)}»</button>`:''}<button class="btn w" data-do="mute">${MUTE?'🔇 الصوت والاهتزاز: مقفلة':'🔊 الصوت والاهتزاز: شغّالة'}</button>${APP.is()?'':`<button class="btn w" data-do="install">📲 نزّلها كتطبيق</button>`}<p class="hint">رمز الغرفة: <b dir="ltr">${esc(S?S.code:'')}</b></p>`)},
+install(){APP.install()},
 rules(){const g=S&&S.g?GAMES[S.g]:null;if(!g)return closeSheet();sheet(`<div class="art sm">${g.art}</div><h3 class="d">${esc(g.t)}</h3><ol class="rl-list">${g.r.map(x=>`<li>${x}</li>`).join('')}</ol>`)},
 mute(){MUTE=!MUTE;ls.set('samra.mute',MUTE?'1':'0');DO.cfg();if(!MUTE){snd('tap');vib(20)}},
 shclose(){closeSheet()},
@@ -3218,12 +3253,12 @@ function homeV(){const code=(location.hash.slice(1)||'').toUpperCase().replace(/
 <div class="joinrow"><input id="code" class="inp" maxlength="4" placeholder="ABCD" value="${esc(code)}" autocomplete="off" autocapitalize="characters" dir="ltr" aria-label="رمز الغرفة"><button class="btn k" data-do="join">ادخل</button></div>
 <p class="err">${esc(UI.err)}</p>
 <div class="marq" aria-hidden="true"><div>${[0,1].map(()=>Object.values(GAMES).map(g=>`<span style="--c:${g.c==='#1D1510'?'#E5432D':g.c}">${g.t}</span>`).join('')).join('')}</div></div>
-<p class="how">واحد يفتح المجلس من جواله ويعطي الباقين الرمز، وكل واحد يدخله من جواله. يكفي 3 أشخاص، وكل ما زادوا صارت أحلى.</p>`}
+<p class="how">واحد يفتح المجلس من جواله ويعطي الباقين الرمز، وكل واحد يدخله من جواله. يكفي 3 أشخاص، وكل ما زادوا صارت أحلى.</p>${instCard()}`}
 const waitV=()=>`<div class="wait-scr">${HERO}<div><span class="spin"></span></div><p class="d" style="font-size:30px">${esc(UI.wmsg)}</p><button class="btn k" data-do="cancel">إلغاء</button></div>`;
 
 /* ---------- الرسم على الشاشة ---------- */
 let lastKey='',lastPh='',force=false,shownAt=Date.now(),pending=null;
-function render(){try{trackScores()}catch(e){}
+function render(){try{trackScores()}catch(e){}try{APP.wake()}catch(e){}
  if(!S||UI.mode!=='game'){document.body.classList.remove('fit','kb');try{paintFab()}catch(e){}return paint('home:'+UI.mode,UI.mode==='wait'?waitV():homeV(),'')}
  const g=S.g?GAMES[S.g]:null,bs=document.body.style;bs.setProperty('--g',g?(g.c==='#1D1510'?'#E5432D':g.c):'#E5432D');bs.setProperty('--gt',g&&g.c!=='#1D1510'?g.tc:'#fff');
  document.body.classList.toggle('fit',!FITX.has(S.ph));setVH();

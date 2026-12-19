@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "سمرة — ألعاب الجَمعات",
+  "short_name": "سمرة",
+  "description": "ألعاب جماعية عربية، كل واحد يلعب من جواله برمز المجلس.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "portrait",
+  "background_color": "#F7B32B",
+  "theme_color": "#F7B32B",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
