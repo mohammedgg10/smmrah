@@ -677,8 +677,8 @@ button,.btn,.chip,[data-a],[data-h]{-webkit-tap-highlight-color:transparent}
 .buzz span{font-family:Lalezar;font-size:clamp(26px,8vw,38px);color:#fff;text-shadow:0 3px 0 #1D1510;transform:rotate(-6deg)}
 .buzz:active,.buzz.hit{transform:translateY(12px);box-shadow:0 2px 0 #1D1510;animation:none}
 @keyframes bzpulse{50%{transform:scale(1.03)}}
-.ring .who{animation:shake .5s ease-in-out 2}
-@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.ring .who{animation:bellshake .5s ease-in-out 2}
+@keyframes bellshake{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
 .bwrong{background:#E5432D;color:#fff;border:2px solid var(--ink);border-radius:14px;padding:6px 10px;font-weight:700;display:flex;align-items:center;gap:6px;justify-content:center;animation:pop .4s both}.bwrong .avn small{color:#fff}
 .topq .qt{font-size:clamp(20px,5.6vw,28px)}
 .tlist{display:grid;gap:6px;margin:10px 0}
@@ -688,12 +688,13 @@ button,.btn,.chip,[data-a],[data-h]{-webkit-tap-highlight-color:transparent}
 .ti b{font-family:Lalezar;font-size:16px;background:rgba(255,255,255,.15);border-radius:8px;padding:0 8px}
 .ti.open{background:var(--paper);color:var(--ink);animation:flipin .5s cubic-bezier(.2,1.5,.4,1) both}.ti.open b{background:#F7B32B}
 .ti.miss{background:#e9e0cf;opacity:.8}
-.ti .avn small{display:none}.ti .avn svg{width:26px;height:26px}
+.ti .avn small{display:none}.ti .avn svg{width:24px;height:24px;display:block}.ti .avn{flex:none}.ti{overflow:hidden}.ti i{width:26px;height:26px;font-size:16px}.ti span{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 @keyframes flipin{from{transform:rotateX(90deg)}to{transform:none}}
 .tfeed{text-align:center;font-size:13px;margin:4px 0;min-height:4px}.tfeed s{opacity:.6;margin:0 4px}
 </style>
 <style>
 /* ---------- ملاءمة الشاشة: كل شي يبان بدون سحب ---------- */
+body.fit{overflow:hidden;height:var(--vh,100dvh)}html:has(body.fit){overflow:hidden}
 body.fit #app{height:var(--vh,100dvh);min-height:0;overflow:hidden}
 body.fit .stage{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:clip;gap:10px;padding-bottom:4px;scrollbar-width:none;overscroll-behavior:contain}
 body.fit .stage::-webkit-scrollbar{display:none}
@@ -705,7 +706,7 @@ body.fit .board{font-size:14px}body.fit .board .row{padding:3px 8px;gap:8px}body
 body.fit .done-row{gap:4px 6px}body.fit .done-row .dot{width:30px;height:30px}
 body.fit .stage>.hints,body.fit .stage>.fboard,body.fit .stage>.tlist,body.fit .stage>.hands,body.fit .stage>.majo,body.fit .stage>.qz{flex:1 1 0;min-height:0}
 body.fit .hints{grid-auto-rows:minmax(44px,1fr)}body.fit .fboard{grid-auto-rows:minmax(38px,1fr)}body.fit .ft,body.fit .fti{min-height:38px}
-body.fit .tlist{grid-auto-rows:minmax(30px,1fr);align-content:stretch}body.fit .ti{min-height:30px;padding:2px 10px}
+body.fit .stage>.tlist{flex:0 0 auto}body.fit .tlist{grid-auto-rows:auto;gap:5px}body.fit .ti{min-height:34px;padding:2px 10px}
 body.fit .qz{grid-auto-rows:minmax(54px,1fr)}body.fit .qo{min-height:54px}
 body.fit .stage>.dcw{flex:1 1 0;min-height:120px;display:flex;justify-content:center;align-items:flex-start;margin-top:0}
 body.fit .dcw .dcv{height:100%;width:auto;max-width:100%;max-height:100%}
@@ -714,6 +715,7 @@ body.fit .stage>.mgrid{flex:0 1 auto;max-width:min(440px,calc((var(--vh,100dvh) 
 .stage:has(>.majo)>.q,.stage:has(>.qz)>.q,.stage:has(>.betb)>.q,.stage:has(>.mgrid)>.q,.stage:has(>.tlist)>.q,.stage:has(>.fboard)>.q,.stage:has(>.hints)>.q,.stage:has(>.dcw)>.q,.stage:has(>.hclues)>.q{flex:0 0 auto}
 body.fit .majo{grid-auto-rows:minmax(44px,1fr)}body.fit .majo .qo{min-height:44px;padding:6px 10px}
 body.fit .stage>.dist{flex:1 1 0;min-height:0;display:grid;grid-auto-rows:minmax(30px,1fr);gap:5px;margin:0}body.fit .dist .dr{min-height:0}body.fit .dist .dopt,body.fit .dist .dm{min-height:30px;padding-block:2px;box-shadow:0 2px 0 var(--ink)}body.fit .stage:has(>.dist)>.q{flex:0 0 auto}body.fit .stage>.left{margin:0}
+.stage.lists>.q,.stage.lists>.card.q{flex:0 0 auto!important;min-height:0!important}
 body.fit .stage>form{margin-top:auto}body.fit .stage>form~.bar{margin-top:0}
 body.kb .stage>.q,body.kb .stage>.card{flex:0 0 auto!important;min-height:0!important}
 /* الكيبورد مفتوح: نثبّت الصفحة على الجزء الظاهر ونخفي الزوائد */
@@ -725,7 +727,7 @@ body.kb .stage .qt{font-size:clamp(16px,min(4.6vw,3.6vh),24px);line-height:1.3}
 body.kb .stage>.q small,body.kb .done-row,body.kb .stage>.hint:not(.judge),body.kb .pic,body.kb .board,body.kb .tbar,body.kb .ready,body.kb .bar,body.kb .pemo,body.kb .partner,body.kb .mode span,body.kb .predw,body.kb .dtools{display:none!important}
 body.kb .tm{height:20px}body.kb .tm b{font-size:12px}
 body.kb .mode{padding:4px 10px}body.kb .mode b{font-size:20px}
-body.kb .tlist{gap:3px}body.kb .ti{min-height:22px;padding:1px 8px}body.kb .ti i{width:22px;height:22px;font-size:14px}body.kb .ti span{font-size:13px}body.kb .ti b{font-size:12px}body.kb .tlist{grid-auto-rows:minmax(22px,1fr)}
+body.kb .tlist{gap:3px}body.kb .ti{min-height:22px;padding:1px 8px}body.kb .ti i{width:22px;height:22px;font-size:14px}body.kb .ti span{font-size:13px}body.kb .ti b{font-size:12px}body.kb .tlist{grid-auto-rows:auto}
 body.kb .fboard{gap:4px;padding:6px;grid-auto-rows:minmax(28px,1fr)}body.kb .ft,body.kb .fti{min-height:28px}body.kb .ftf i{width:26px;height:26px;font-size:16px}body.kb .ftb span{font-size:12px}body.kb .ftb b{font-size:15px}
 body.kb .strikes i{width:28px;height:28px;font-size:18px}
 body.kb .hints{gap:6px;grid-auto-rows:minmax(30px,1fr)}body.kb .hn{min-height:30px;font-size:12px;padding:4px;border-width:2px}
@@ -2052,7 +2054,7 @@ const HA={
  tn(n){if(H.T&&!H.T.on){H.T.n=Math.max(1,Math.min(20,+n||5));commit()}},
  tstart(){syncPlayers();if(H.pl.length<2)return toast('البطولة تحتاج لاعبين على الأقل');const ids=pids();for(const id of ids)H.sc[id]=0;H.T={on:1,n:(H.T&&H.T.n)||5,k:0,ord:shuffle(ids),hist:[],last:null};TOURH.pick()},
  tnext(){if(!H.T||!H.T.on)return;if(H.T.k>=H.T.n){H.g=null;go('Tend')}else TOURH.pick()},
- skip(){if(H.need)resolve()},
+ skip(){if(H.need||H.end)resolve()},
  qc(k){if(QC.some(q=>q[0]===k)){H.qc=k;commit()}}
 };
 function host(cmd){if(!isHost||!H)return;const p=cmd.split(':');snd('tap');if(p[0]==='g'){const G=GAMES[H.g];if(G&&typeof G[p[1]]==='function')G[p[1]](p[2]!=null?+p[2]:undefined)}else if(HA[p[0]])HA[p[0]](p[1])}
@@ -2157,6 +2159,7 @@ function setVH(){const h=Math.round(VV?VV.height:window.innerHeight),t=Math.roun
 if(VV){VV.addEventListener('resize',setVH);VV.addEventListener('scroll',setVH)}window.addEventListener('resize',setVH);
 document.addEventListener('focusin',()=>{setTimeout(setVH,60);setTimeout(setVH,350)});document.addEventListener('focusout',()=>setTimeout(setVH,120));
 setVH();
+try{document.getElementById('app').addEventListener('scroll',e=>{if(document.body.classList.contains('fit')&&e.target.scrollTop)e.target.scrollTop=0});window.addEventListener('scroll',()=>{if(document.body.classList.contains('fit')&&window.scrollY&&!document.body.classList.contains('kb'))window.scrollTo(0,0)})}catch(e){}
 let WL=null;async function wake(){try{if(navigator.wakeLock&&!WL&&document.visibilityState==='visible'){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null})}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(S&&document.visibilityState==='visible'){wake();kickNet();if(isHost&&H)commit()}});
 let sessT=0;function saveSess(){if(!CODE)return;sessT=Date.now();ls.set('samra.sess',JSON.stringify({c:CODE,p:ME.pid,h:isHost?1:0,t:sessT}))}
@@ -2776,7 +2779,7 @@ bell:{
 top10:{
  tp:()=>{const d=S.d,T=TOP[d.q],me=ME.pid,l=d.last;if(l&&l[0]===me&&!(TPF.r===S.r&&TPF.k>=l[1])){TPF={r:S.r,k:l[1]};if(l[2]===1){snd('win');confetti(14);toast(`صح! رقم ${l[3]+1} = +${l[3]+1}`)}else if(l[2]===2)toast('انكشفت قبل!');else{vib(80);toast('مو في القائمة')}}
   return `${top()}${tmr()}<div class="card q topq"><small>${rlab()}${T[1]?' · '+esc(T[1]):''}</small><p class="d qt">${esc(T[0])}</p></div><div class="tlist" data-live="tl">${T[2].map((al,j)=>{const r=d.rv.find(v=>v[0]===j);return `<div class="ti ${r?'open':''}"><i>${j+1}</i>${r?`<span>${esc(al[0])}</span>${avN(r[1])}`:'<span class="q">؟</span>'}<b>+${j+1}</b></div>`}).join('')}</div><p class="tfeed" data-live="tf">${(d.feed||[]).map(([id,g])=>`<s>${esc(nm(id))}: ${esc(g)}</s>`).join(' ')}</p>${inGame()?`<form data-form="tpg"><div class="joinrow"><input id="tpg" class="inp" maxlength="30" placeholder="اكتب تخمين" autocomplete="off"><button class="btn k">خمّن</button></div></form>`:''}${hb([['skip','اكشف القائمة','k']],'رقم 10 أغلى من رقم 1')}`},
- tpr:()=>{const d=S.d,T=TOP[d.q],gn={};d.rv.forEach(([j,id])=>{gn[id]=(gn[id]||0)+j+1});return `${top()}<div class="card q topq"><p class="d qt">${esc(T[0])}</p></div><div class="tlist">${T[2].map((al,j)=>{const r=d.rv.find(v=>v[0]===j);return `<div class="ti open ${r?'':'miss'}" style="animation-delay:${j*.08}s"><i>${j+1}</i><span>${esc(al[0])}</span>${r?avN(r[1]):''}<b>+${j+1}</b></div>`}).join('')}</div><div class="card">${Object.entries(gn).sort((a,b)=>b[1]-a[1]).map(([id,p])=>`<div class="row">${avS(id)}<span>${esc(nm(id))}</span><b class="plus">+${p}</b></div>`).join('')||'<p class="hint">ما أحد كشف شي!</p>'}</div>${board(1)}${nextBar('القائمة الجاية')}`}
+ tpr:()=>{const d=S.d,T=TOP[d.q],gn={};d.rv.forEach(([j,id])=>{gn[id]=(gn[id]||0)+j+1});return `${top()}<div class="card q topq"><p class="d qt">${esc(T[0])}</p></div><div class="tlist">${T[2].map((al,j)=>{const r=d.rv.find(v=>v[0]===j);return `<div class="ti open ${r?'':'miss'}" style="animation-delay:${j*.08}s"><i>${j+1}</i><span>${esc(al[0])}</span>${r?avN(r[1]):''}<b>+${j+1}</b></div>`}).join('')}</div>${board(1)}${nextBar('القائمة الجاية')}`}
 }
 });
 
@@ -2822,7 +2825,7 @@ function render(){try{trackScores()}catch(e){}
  document.body.classList.toggle('fit',!FITX.has(S.ph));setVH();
  document.body.dataset.mode=S.g==='mafia'&&(S.ph==='night'||S.ph==='role')?'night':'';
  let html;try{html=TV[S.ph]?TV[S.ph]():S.ph==='menu'?V.menu():S.ph==='intro'?V.intro():S.ph==='final'?V.final():!inGame()?V.spec():VS[S.g][S.ph]()}catch(e){console.error(e);html=`${S.code?top():''}<div class="card center"><p>لحظة… نزامن مع المضيف</p></div>`}
- {const a=html.indexOf('<!--H-->'),b=html.indexOf('<!--T-->');if(a===0&&b>0)html=`<header class="hdr">${html.slice(8,b)}</header><section class="stage">${html.slice(b+8)}</section>`}
+ {const a=html.indexOf('<!--H-->'),b=html.indexOf('<!--T-->');if(a===0&&b>0){const body=html.slice(b+8);html=`<header class="hdr">${html.slice(8,b)}</header><section class="stage${/class="(tlist|fboard|hints|majo|qz|betb|mgrid|dist|hclues|dcw|hands|xob|clash)/.test(body)?' lists':''}">${body}</section>`}}
  html+=`<div data-live="lost">${UI.lost?LOSTH():''}</div>`;
  const lb=S.ph==='intro'?g.t:S.ph==='night'?'الليلة '+S.d.n:LBL[S.ph]||'';
  paint([S.g,S.ph,S.r].join(':'),html,lb);try{drawHook()}catch(e){}
