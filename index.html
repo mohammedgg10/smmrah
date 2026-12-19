@@ -614,7 +614,7 @@ button,.btn,.chip,[data-a],[data-h]{-webkit-tap-highlight-color:transparent}
 .rxp b{font-size:clamp(56px,18vw,96px);line-height:1}
 .rxp span{font-weight:700;font-size:18px}
 .rxp:not(.go):not(.done) b{animation:pulse 1.2s ease-in-out infinite}
-.rxp.go{background:#06A77D}
+.rxp.go{background:#06A77D!important}.rxp.fake{color:#fff}.rxp.fake b{animation:none}.rxp{transition:none}
 .rxp.go b{animation:stamp .25s cubic-bezier(.2,1.7,.4,1) both}
 .rxp.done{background:var(--ink);color:var(--sun)}
 .rxp:active{transform:translateY(6px);box-shadow:0 2px 0 var(--ink)}
@@ -2237,7 +2237,8 @@ document.addEventListener('visibilitychange',()=>{if(S&&document.visibilityState
 let sessT=0;function saveSess(){if(!CODE)return;sessT=Date.now();ls.set('samra.sess',JSON.stringify({c:CODE,p:ME.pid,h:isHost?1:0,t:sessT}))}
 function clearSess(){ss.set('samra.code','');ls.set('samra.sess','');ls.set('samra.host','')}
 let hostSaveT=null;function saveHost(){if(hostSaveT)return;hostSaveT=setTimeout(()=>{hostSaveT=null;if(isHost&&H)try{ls.set('samra.host',JSON.stringify({H,X,o:order,rr:resolvedR,u:USED,t:Date.now()}))}catch(e){}},600)}
-function onState(s){if(!s||typeof s!=='object'||!Array.isArray(s.pl))return;if(!isHost&&Array.isArray(s.ban)&&s.ban.includes(ME.pid)){fail('المضيف طلّعك من الغرفة');return}try{showFx(s.fx)}catch(e){}if(CODE&&s.code&&s.code!==CODE)return;if(!isHost){clockOff=Date.now()-(+s.now||Date.now());if(S&&s.v<S.v)return;if(S&&s.v===S.v){if(Date.now()-sessT>20000)saveSess();return}}const first=!S;S=s;if(first){UI.mode='game';snd('join');wake();guardBack();if(!isHost)ss.set('samra.code',String(s.code||''))}if(first||Date.now()-sessT>20000)saveSess();render()}
+function onState(s){if(!s||typeof s!=='object'||!Array.isArray(s.pl))return;if(!isHost&&Array.isArray(s.ban)&&s.ban.includes(ME.pid)){fail('المضيف طلّعك من الغرفة');return}try{showFx(s.fx)}catch(e){}if(CODE&&s.code&&s.code!==CODE)return;if(!isHost){{const o=Date.now()-(+s.now||Date.now());CKS.push([Date.now(),o]);while(CKS.length>30||(CKS.length&&Date.now()-CKS[0][0]>60000))CKS.shift();clockOff=Math.min(...CKS.map(x=>x[1]))}if(S&&s.v<S.v)return;if(S&&s.v===S.v){if(Date.now()-sessT>20000)saveSess();return}}const first=!S;S=s;if(first){UI.mode='game';snd('join');wake();guardBack();if(!isHost)ss.set('samra.code',String(s.code||''))}if(first||Date.now()-sessT>20000)saveSess();render()}
+let CKS=[];
 function fail(msg){clearSess();try{net&&net.close&&net.close()}catch(e){}net=null;S=null;H=null;isHost=false;UI.mode='home';UI.err=msg;force=true;render()}
 
 const DO={
@@ -2558,15 +2559,15 @@ rps:{t:'حجرة ورقة مقص',c:'#F4A261',tc:'#1D1510',min:2,m:2,duel:1,s:'�
  next(){if(H.d.i<H.d.n-1){H.d.i++;this.round()}else go('final')}
 },
 reaction:{t:'أسرع إصبع',c:'#06A77D',tc:'#fff',min:2,m:2,s:'لا تضغط لين تخضر الشاشة… وبعدها طير.',art:ART.reaction,
- r:['الشاشة تكون حمراء، وفجأة تخضر في وقت عشوائي.','أول ما تخضر اضغط بأسرع ما تقدر. الأسرع ياخذ 300، والثاني 200، والثالث 100.','إذا ضغطت قبل ما تخضر، تخسر الجولة وينقص منك 50.'],
+ r:['الشاشة تكون حمراء، وفجأة تخضر في وقت عشوائي يتغير كل جولة.','انتبه للخدعة! أحياناً تتلوّن الشاشة بلون ثاني (أصفر، أزرق، بنفسجي…) قبل الأخضر. اضغط على الأخضر بس.','الأسرع ياخذ 300، والثاني 200، والثالث 100. واللي يضغط بدري أو على لون غلط ينقص منه 50.'],
  start(){X={};H.d={i:0,n:NR(5)};this.round()},
- round(){const d=H.d;d.go=Date.now()+2500+rnd(4500);d.tp={};d.res=null;X.seen={};go('rx')},
- '@rx'(){const d=H.d,now=Date.now(),ids=pids();for(const id of ids){if(id in d.tp)continue;const a=aOf(id);if(a&&a.x&&typeof a.x.t==='number')d.tp[id]=Math.round(a.x.t-d.go)}if(now>d.go+4000||ids.every(id=>id in d.tp)){const ok=ids.filter(id=>d.tp[id]>=0).sort((x,y)=>d.tp[x]-d.tp[y]),g={};ok.forEach((id,k)=>{g[id]=[300,200,100][k]||0;H.sc[id]+=g[id]});for(const id of ids)if(id in d.tp&&d.tp[id]<0){g[id]=-50;H.sc[id]-=50}d.res={ok,g};go('rxr')}},
+ round(){const d=H.d,now=Date.now(),wait=[1800+rnd(1500),3000+rnd(3000),5000+rnd(4500),2200+rnd(7000)][rnd(4)];d.go=now+wait;d.fk=[];const C=['#F7B32B','#2D4FD6','#6A3FD1','#F28C28','#C2185B','#1982C4'];let t=now+900+rnd(700);const nf=wait>2600?1+rnd(3):rnd(2);for(let k=0;k<nf;k++){const len=450+rnd(500);if(t+len>d.go-500)break;d.fk.push([t,t+len,C[rnd(C.length)],rnd(3)]);t+=len+400+rnd(1300)}d.tp={};d.how={};d.res=null;X.seen={};go('rx')},
+ '@rx'(){const d=H.d,now=Date.now(),ids=pids();for(const id of ids){if(id in d.tp)continue;const a=aOf(id);if(!a||!a.x)continue;if(a.x.fs){d.tp[id]=-1;d.how[id]=a.x.dc?'dc':'early'}else if(typeof a.x.rt==='number'&&a.x.rt>=0&&a.x.rt<6000)d.tp[id]=Math.max(1,Math.round(a.x.rt))}if(now>d.go+4000||ids.every(id=>id in d.tp)){const ok=ids.filter(id=>d.tp[id]>=0).sort((x,y)=>d.tp[x]-d.tp[y]),g={};ok.forEach((id,k)=>{g[id]=[300,200,100][k]||0;H.sc[id]+=g[id]});for(const id of ids)if(id in d.tp&&d.tp[id]<0){g[id]=-50;H.sc[id]-=50}d.res={ok,g};go('rxr')}},
  next(){if(H.d.i<H.d.n-1){H.d.i++;this.round()}else go('final')}
 }
 });
 
-let LF={r:-1,k:0},RX={r:-1,t:0};
+let LF={r:-1,k:0},RX={r:-1,t:0,html:''};
 function feudFx(){const l=S.d.last;if(!l||l[0]!==ME.pid)return;if(LF.r===S.r&&LF.k>=l[1])return;LF={r:S.r,k:l[1]};if(l[2]===0){bigX();vib(200)}else if(l[2]===1){snd('win');confetti(18);vib(30)}else toast('سبقك أحد عليها!')}
 function bigX(){const e=document.createElement('div');e.className='bigx';e.textContent='✕';document.body.appendChild(e);setTimeout(()=>e.remove(),900);snd('swoosh')}
 const predUI=()=>{const d=S.d,me=ME.pid;if(!inGame()||me===d.a||me===d.b)return '';if(d.pr&&d.pr[me])return `<p class="hint pred">توقعت: <b>${esc(nm(d.pr[me]))}</b></p>`;const open=S.ph==='xo'?d.bd.filter(Boolean).length<3:S.ph==='rp'&&d.th===0;return open?`<div class="predw"><p class="hint">مين بيفوز؟ توقّع واكسب 100</p><div class="predb">${[d.a,d.b].map(id=>`<button class="pp" data-pr="${esc(id)}">${avSvg(avOf(id))}<span>${esc(nm(id))}</span></button>`).join('')}</div></div>`:''};
@@ -2587,8 +2588,8 @@ rps:{
  rpe:()=>{const d=S.d,w=d.res.w;return `${top()}<div class="reveal"><div class="who">${avBig(w)}<span class="stamp">فاز</span></div><h2 class="d">${esc(nm(w))} كسب النزال ${d.w[w]}-${d.w[w===d.a?d.b:d.a]}</h2><p>+300${Object.keys(d.pr).length?` · اللي توقعوا صح: ${Object.entries(d.pr).filter(([,p])=>p===w).map(([id])=>esc(nm(id))).join('، ')||'ولا أحد'}`:''}</p></div>${board(1)}${nextBar('النزال الجاي')}`}
 },
 reaction:{
- rx:()=>{const d=S.d,done=RX.r===S.r;return `${top()}<p class="hint">${rlab()} · اضغط أول ما تخضر الشاشة</p>${inGame()?`<button class="rxp ${done?'done':''}" data-do="rtap" data-go="${d.go}">${done?(RX.t<d.go?'<b class="d">بدري!</b><span>ضغطت قبل الإشارة</span>':`<b class="d">${Math.round(RX.t-d.go)}</b><span>ملي ثانية · ننتظر البقية</span>`):'<b class="d">استعد…</b><span>لا تضغط قبل ما تخضر!</span>'}</button>`:''}${doneRow()}`},
- rxr:()=>{const d=S.d,r=d.res,ids=S.pl.map(p=>p[0]),mx=Math.max(1,...r.ok.map(id=>d.tp[id]));return `${top()}<h2 class="d h2 center">النتيجة</h2><div class="bars">${r.ok.map((id,k)=>`<div class="br"><span class="av">${avSvg(avOf(id),'')}${k===0?CROWN:''}</span><div class="tr"><div class="fl" style="width:${100-d.tp[id]/mx*70}%;animation-delay:${k*.12}s"></div><span>${esc(nm(id))}<b>${d.tp[id]} ms</b></span></div></div>`).join('')}${ids.filter(id=>!r.ok.includes(id)).map(id=>`<div class="br"><span class="av">${avSvg(avOf(id),'')}</span><div class="tr miss"><span>${esc(nm(id))}<b>${id in d.tp?'بدري! −50':'ما ضغط'}</b></span></div></div>`).join('')}</div>${board(1)}${nextBar('الجولة الجاية')}`}
+ rx:()=>{const d=S.d,done=RX.r===S.r;return `${top()}<p class="hint">${rlab()} · اضغط أول ما تخضر الشاشة</p>${inGame()?`<button class="rxp ${done?'done':''}" data-rx="1" data-go="${d.go}" data-fk='${JSON.stringify(d.fk||[])}'>${done?RX.html:'<b class="d">استعد…</b><span>اضغط على الأخضر بس!</span>'}</button>`:''}${doneRow()}`},
+ rxr:()=>{const d=S.d,r=d.res,ids=S.pl.map(p=>p[0]),mx=Math.max(1,...r.ok.map(id=>d.tp[id]));return `${top()}<h2 class="d h2 center">النتيجة</h2><div class="bars">${r.ok.map((id,k)=>`<div class="br"><span class="av">${avSvg(avOf(id),'')}${k===0?CROWN:''}</span><div class="tr"><div class="fl" style="width:${100-d.tp[id]/mx*70}%;animation-delay:${k*.12}s"></div><span>${esc(nm(id))}<b>${d.tp[id]} ms</b></span></div></div>`).join('')}${ids.filter(id=>!r.ok.includes(id)).map(id=>`<div class="br"><span class="av">${avSvg(avOf(id),'')}</span><div class="tr miss"><span>${esc(nm(id))}<b>${id in d.tp?(d.how&&d.how[id]==='dc'?'انخدع باللون! −50':'بدري! −50'):'ما ضغط'}</b></span></div></div>`).join('')}</div>${board(1)}${nextBar('الجولة الجاية')}`}
 }
 });
 
@@ -2773,6 +2774,18 @@ function drawHook(){if(!S||S.g!=='draw')return;const cv=document.querySelector('
    cv.addEventListener('pointermove',e=>{if(!cur)return;e.preventDefault();const p=pt(e);if(Math.hypot(p[0]-lp[0],p[1]-lp[1])*DMAX<1.3)return;if(DR.L.length>=DCAP-2){cur=false;toast('خلصت مساحة الرسم');return}lp=p;DR.L+=enc2(p);dPaint(cv,DR.L);const c=$('#dcap');if(c)c.textContent=Math.round(DR.L.length/DCAP*100)+'٪'});
    const end=()=>{cur=false};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);cv.addEventListener('pointerleave',end)}}
  else{const s=S.d.img||'';if(dSize(cv)||cv._s!==s){dPaint(cv,s);cv._s=s}}}
+
+/* أسرع إصبع: حلقة رسم دقيقة وضغط فوري */
+let RXS={r:-1};
+function rxHook(){const el=document.querySelector('.rxp[data-rx]');if(!el||!S||S.ph!=='rx'){RXS.r=-2;return}if(el._on)return;el._on=1;
+ if(RXS.r!==S.r)RXS={r:S.r,shown:0,state:'wait',done:RX.r===S.r};const go=+el.dataset.go;let fk=[];try{fk=JSON.parse(el.dataset.fk||'[]')}catch(e){}
+ const setS=(st,col,html)=>{if(RXS.state===st&&el._col===col)return;RXS.state=st;el._col=col;el.classList.toggle('go',st==='go');el.classList.toggle('fake',st==='fake');el.style.background=col||'';if(!RXS.done)el.innerHTML=html};
+ const loop=ts=>{if(!el.isConnected||RXS.done)return;const t=hnow();if(t>=go){if(RXS.state!=='go'){setS('go','','<b class="d">اضغط!</b><span>الحين!</span>');RXS.shown=performance.now()+8;requestAnimationFrame(t2=>{RXS.shown=t2});vib(30)}}else{const f=fk.find(x=>t>=x[0]&&t<x[1]);if(f)setS('fake',f[2],['<b class="d">اضغط!</b><span>الحين!</span>','<b class="d">⚡</b><span>…؟</span>','<b class="d">الحين؟</b><span>متأكد؟</span>'][f[3]||0]);else setS('wait','','<b class="d">استعد…</b><span>اضغط على الأخضر بس!</span>')}requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ el.addEventListener('pointerdown',e=>{e.preventDefault();if(RXS.done||!inGame()||RX.r===S.r)return;const pn=performance.now(),pt=e.timeStamp&&Math.abs(pn-e.timeStamp)<3000?e.timeStamp:pn;RXS.done=true;
+  if(RXS.state==='go'){const rt=Math.max(1,Math.round(pt-RXS.shown));RX={r:S.r,html:`<b class="d">${rt}</b><span>ملي ثانية · ننتظر البقية</span>`};actQ({rt});vib(20);snd('tap')}
+  else{const dc=RXS.state==='fake';RX={r:S.r,html:`<b class="d">${dc?'انخدعت!':'بدري!'}</b><span>${dc?'هذا مو الأخضر':'ضغطت قبل الإشارة'} · −50</span>`};actQ({fs:1,dc:dc?1:0});vib(200);snd('swoosh')}
+  el.classList.add('done');el.style.background='';el.innerHTML=RX.html},{passive:false})}
+
 function actQ(x){if(!S||!inGame())return;myA={r:S.r,x,k:++mySeq};if(isHost)tick();else if(net)net.send(myA)}
 setInterval(()=>{if(!S||S.g!=='draw'||S.ph!=='dr'||ME.pid!==S.d.a||DR.r!==S.r)return;const srv=S.d.img||'',now=Date.now();let o=null;
  if((S.d.c||0)!==DR.c)o=0;else if(DR.L.length>srv.length&&DR.L.startsWith(srv))o=srv.length;else if(!DR.L.startsWith(srv)){DR.c++;o=0}
@@ -2955,7 +2968,7 @@ Object.assign(LBL,{bz:'الجرس',bza:'🔔',bzr:'الجواب',tp:'توب 10',
 Object.assign(LBL,{fd:'فاميلي فيود',fdr:'اللوحة',xo:'إكس أو',xor:'النتيجة',rp:'حجرة ورقة مقص',rpr:'الكشف',rpe:'الفايز',rx:'استعد',rxr:'الأسرع'});
 Object.assign(LBL,{Tset:'البطولة',Tpick:'دور الاختيار',Tres:'ترتيب البطولة',Tend:'البطل'});
 Object.assign(LBL,{duel:'نزال!',dres:'الفايز',scr:'اقشط',scrr:'الجواب',bid:'المزاد',bdo:'ورّه!',bres:'النتيجة',ccl:'الشفرة',cgs:'خمّنوا',cres:'الكشف',osc:'اشرح!',ores:'الحصيلة',hid:'الجو المستخبي',hidr:'الكشف',tk:'تخاطر',tkr:'الكشف',wz:'وزّع',wzr:'الكشف',n1:'جاوب',n2:'عون أو فرعون؟',nr:'الأقرب',rd:'اقرأني',rdr:'الكشف',mrisk:'مخاطرة؟',mact:'مثّل!',msteal:'سرقة؟',mres:'النتيجة'});
-function clocks(){if(!S)return;document.querySelectorAll('[data-go]:not(.done):not(.go)').forEach(el=>{if(hnow()>=+el.dataset.go){el.classList.add('go');el.innerHTML='<b class="d">اضغط!</b><span>الحين الحين!</span>';vib(40)}});document.querySelectorAll('[data-clk]').forEach(el=>{const rem=Math.max(0,+el.dataset.clk-hnow());el.textContent=(rem/1000).toFixed(1);el.classList.toggle('low',rem<8000)});document.querySelectorAll('[data-until]').forEach(el=>{const f=hnow()<+el.dataset.until;if(el.disabled!==f){el.disabled=f;el.textContent=f?'متجمّد…':'باس'}})}
+function clocks(){if(!S)return;document.querySelectorAll('[data-clk]').forEach(el=>{const rem=Math.max(0,+el.dataset.clk-hnow());el.textContent=(rem/1000).toFixed(1);el.classList.toggle('low',rem<8000)});document.querySelectorAll('[data-until]').forEach(el=>{const f=hnow()<+el.dataset.until;if(el.disabled!==f){el.disabled=f;el.textContent=f?'متجمّد…':'باس'}})}
 /* ---------- الشاشة الرئيسية ---------- */
 function homeV(){const code=(location.hash.slice(1)||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);return `<section class="hero">${HERO}<h1 class="d brand">سمرة</h1><p class="tag">ألعاب الجَمعات المشهورة، وكل واحد يلعب من جواله</p></section>
 <div class="card"><label class="lbl" for="nm">اسمك</label><input id="nm" class="inp" maxlength="14" placeholder="وش نناديك؟" value="${esc(ME.n)}" autocomplete="off">
@@ -2979,7 +2992,7 @@ function render(){try{trackScores()}catch(e){}
  {const a=html.indexOf('<!--H-->'),b=html.indexOf('<!--T-->');if(a===0&&b>0){const body=html.slice(b+8);html=`<header class="hdr">${html.slice(8,b)}</header><section class="stage${/class="(tlist|fboard|hints|majo|qz|betb|mgrid|dist|hclues|dcw|hands|xob|clash|f7rows|f7res)/.test(body)?' lists':''}">${body}</section>`}}
  html+=`<div data-live="lost">${UI.lost?LOSTH():''}</div>`;
  const lb=S.ph==='intro'?g.t:S.ph==='night'?'الليلة '+S.d.n:LBL[S.ph]||'';
- paint([S.g,S.ph,S.r].join(':'),html,lb);try{drawHook()}catch(e){}try{paintFab()}catch(e){}
+ paint([S.g,S.ph,S.r].join(':'),html,lb);try{drawHook()}catch(e){}try{rxHook()}catch(e){}try{paintFab()}catch(e){}
 }
 function paint(key,html,label){
  const app=$('#app'),ph=key.split(':').slice(0,2).join(':');
@@ -2994,7 +3007,7 @@ function paint(key,html,label){
  }
 }
 function curtain(label){const c=$('#cur');c.querySelector('b').textContent=label;c.classList.remove('go');void c.offsetWidth;c.classList.add('go');snd('swoosh')}
-function mount(){try{drawHook()}catch(e){}
+function mount(){try{drawHook()}catch(e){}try{rxHook()}catch(e){}
  if(S&&['end','over','final','Tend'].includes(S.ph))confetti(S.ph==='final'||S.ph==='Tend'?90:40);
  if(S&&S.ph==='show'&&S.g==='fib'){const rv=S.d.rv;if(rv&&rv.pk[rv.t].includes(ME.pid))setTimeout(()=>confetti(30),S.d.o.length*450)}
  const svg=$('#dialI');if(svg){waveV=50;const p=v=>{const a=Math.PI*v/100;return[150+112*Math.cos(a),150-112*Math.sin(a)]};const set=v=>{waveV=Math.round(v);const[x,y]=p(waveV);$('#ndl').setAttribute('d',`M150 150L${x.toFixed(1)} ${y.toFixed(1)}`);const k=$('#ndlk');k.setAttribute('cx',x.toFixed(1));k.setAttribute('cy',y.toFixed(1))};
