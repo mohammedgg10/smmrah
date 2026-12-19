@@ -849,12 +849,14 @@ body.fit .stage>.f7rows,body.fit .stage>.f7res{flex:0 0 auto}
 .cupw.ask .cupn:not(:disabled){animation:arctip .8s ease-in-out infinite alternate;background:#FFD23F;cursor:pointer}.cupn:disabled{opacity:.55}.cupn.sel{opacity:1;background:var(--ink);color:#FFD23F}
 .cupn.ok{background:#3E8E41;color:#fff}.cupn em{display:flex;flex-wrap:wrap;justify-content:center;min-height:18px}.cupn em svg{width:20px;height:20px;margin:-2px}
 .rvw{flex:1 1 auto;min-height:0;display:grid;place-content:center;justify-items:center;gap:10px;background:#1B998B;color:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:0 6px 0 var(--ink);padding:16px;text-align:center}
-.rvspk{position:relative;width:130px;height:130px;border-radius:50%;background:#FFD23F;border:4px solid var(--ink);display:grid;place-items:center}.rvspk svg{width:92px}
-.rvw.beat .rvspk{animation:rvbeat .5s cubic-bezier(.3,1.8,.5,1)}@keyframes rvbeat{30%{transform:scale(1.14)}}
-.rvw.beat .rw1{animation:rvw .6s}.rvw.beat .rw2{animation:rvw .6s .1s}@keyframes rvw{0%{opacity:.2}50%{opacity:1}}
-.rvfl{position:absolute;inset:0;display:grid;place-items:center;font-size:70px;color:var(--ink);background:#FFD23F;border-radius:50%;opacity:0}.rvfl.on{animation:rvfl .9s both}@keyframes rvfl{10%,60%{opacity:1}100%{opacity:0}}
+.rvstage{position:relative;width:150px;height:150px;border-radius:28px;background:#FFF8EA;border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink);display:grid;place-items:center;overflow:hidden}
+.rvq{font-size:64px;color:rgba(29,21,16,.12)}
+.rvfl{position:absolute;inset:0;display:grid;place-items:center;font-size:96px;line-height:1;color:var(--ink);background:#FFD23F;opacity:0}
+.rvw.beat .rvfl{animation:rvfl .75s ease-out both}@keyframes rvfl{0%{opacity:0;transform:scale(.6)}12%{opacity:1;transform:scale(1.08)}22%,55%{opacity:1;transform:none}75%,100%{opacity:0;transform:scale(.95)}}
+.rvw.beat .rvstage{animation:rvbeat .45s cubic-bezier(.3,1.8,.5,1)}@keyframes rvbeat{30%{transform:scale(1.06)}}
+.rvw.end .rvstage{animation:arctip 1s ease-in-out infinite alternate}
 .rvst{margin:0;font-weight:800;font-size:17px}.rvdots{display:flex;gap:8px;direction:rtl}.rvdots i{width:16px;height:16px;border-radius:50%;border:3px solid var(--ink);background:rgba(255,255,255,.3);transition:background .2s,transform .2s}.rvdots i.on{background:#FFD23F;transform:scale(1.15)}
-.rvdir{opacity:.85;font-weight:700}.rvw.end .rvspk{animation:arctip 1s ease-in-out infinite alternate}
+.rvdir{opacity:.85;font-weight:700}
 .rvsol{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.rvsol:empty{display:none}.rvsol span{display:inline-flex;align-items:center;gap:4px;background:var(--paper);border:2px solid var(--ink);border-radius:99px;padding:2px 8px 2px 4px;font-weight:800;font-size:13px;animation:pop .4s both}.rvsol svg{width:22px;height:22px}.rvsol b{color:#3E8E41}
 .rvrev{display:grid;justify-items:center;gap:6px;text-align:center}.rvrev small{font-weight:800;opacity:.75}.rvls{display:flex;gap:6px;direction:rtl}.rvls b{width:46px;height:54px;display:grid;place-items:center;font-size:32px;background:#1B998B;color:#fff;border:3px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 var(--ink);animation:pop .45s cubic-bezier(.2,1.8,.4,1) both}.rvrev span{font-size:34px}
 /* ---------- حروف وألوف ---------- */
@@ -4240,10 +4242,10 @@ const RVW=`حيوان|جمل,حصان,غزال,زرافة,ثعلب,عصفور,د
 عام|مدرسة,مستشفى,طيارة,سيارة,قطار,جوال,حاسوب,كتاب,قلم,ساعة,نظارة,شمسية,بالون,هدية,مطر,قمر,نجمة,بحر,صحراء,جبل,شجرة,وردة,كورة,ملعب,سباحة,رياضة,مسجد,سوق,مطعم,فندق`;
 const RVL=RVW.split('\n').flatMap(l=>{const[c,ws]=l.split('|');return ws.split(',').map(w=>({w,c}))});
 const rvLetters=w=>[...w.replace(/\s/g,'')];
-GAMES.rev={t:'كلمات معكوسة',c:'#1B998B',tc:'#fff',min:2,m:3,s:'الحروف تنقال بالصوت من آخر الكلمة لأولها… مين يعرفها أول؟',art:ART.rev,
- r:['كلمة تنقال حرف حرف بالصوت، من آخر حرف لأول حرف. الحروف ما تطلع على الشاشة!','أول ما تعرف الكلمة اكتبها. كل ما جاوبت بحروف أقل، نقاطك أكثر (لين 300). وعندك 3 محاولات.','شغّلوا الصوت! والكلمة تنكشف آخر الجولة.'],
+GAMES.rev={t:'كلمات معكوسة',c:'#1B998B',tc:'#fff',min:2,m:3,s:'حروف تومض وتختفي من آخر الكلمة لأولها… مين يعرفها أول؟',art:ART.rev,
+ r:['تطلع حروف الكلمة وحدة وحدة، من آخر حرف لأول حرف. كل حرف يومض لحظة ويختفي!','أول ما تعرف الكلمة اكتبها. كل ما جاوبت بحروف أقل، نقاطك أكثر (لين 300). وعندك 3 محاولات.','ركّزوا زين… الحرف ما يرجع. والكلمة تنكشف آخر الجولة.'],
  start(){X={L:fresh(RVL,RVL.map((_,i)=>i),Math.min(RVL.length,8))};H.d={i:0,n:NR(5)};this.round()},
- round(){const d=H.d,it=RVL[X.L[d.i%X.L.length]],L=rvLetters(it.w);X.it=it;X.k={};d.len=L.length;d.cat=it.c;d.iv=1800;d.t0=Date.now()+3500;d.sol={};d.wr={};d.res=null;H.sec={};for(const id of pids())H.sec[id]=enc({l:L.slice().reverse()},id);go('rv',{ms:3500+L.length*1800+14000})},
+ round(){const d=H.d,it=RVL[X.L[d.i%X.L.length]],L=rvLetters(it.w);X.it=it;X.k={};d.len=L.length;d.cat=it.c;d.iv=1500;d.t0=Date.now()+3500;d.sol={};d.wr={};d.res=null;H.sec={};for(const id of pids())H.sec[id]=enc({l:L.slice().reverse()},id);go('rv',{ms:3500+L.length*1800+14000})},
  '@rv'(){const d=H.d,ids=pids();let ch=false;const now=Date.now();for(const id of ids){if(d.sol[id]||(d.wr[id]||0)>=3)continue;const a=aOf(id);if(!a||!a.x||a.k<=(X.k[id]||0))continue;X.k[id]=a.k;const g=String(a.x.g||'').trim().slice(0,30);if(!g)continue;
    if(norm(g)===norm(X.it.w)||(X.it.w.length>=5&&close(g,X.it.w)&&lev(norm(g),norm(X.it.w))<=1)){const n=Math.max(1,Math.min(d.len,Math.floor((now-d.t0)/d.iv)+1));const p=Math.max(40,Math.round(300*(d.len-n+1)/d.len));d.sol[id]={n,p,o:Object.keys(d.sol).length};H.sc[id]+=p;ch=true}else{d.wr[id]=(d.wr[id]||0)+1;ch=true}}
   if(ids.every(id=>d.sol[id]||(d.wr[id]||0)>=3))return this.$rv();if(ch)commit()},
@@ -4251,19 +4253,15 @@ GAMES.rev={t:'كلمات معكوسة',c:'#1B998B',tc:'#fff',min:2,m:3,s:'الح
  next(){if(H.d.i<H.d.n-1){H.d.i++;this.round()}else go('final')}
 };
 VS.rev={
- rv:()=>{const d=S.d,me=ME.pid,s=d.sol&&d.sol[me],w=(d.wr&&d.wr[me])||0;return `${top()}<div class="skhead"><small>الكلمة ${d.i+1} من ${d.n} · ${esc(d.cat)}</small><span class="skdone">${d.len} حروف</span></div><div class="rvw" data-t0="${d.t0}" data-iv="${d.iv}" data-len="${d.len}"><div class="rvspk"><svg viewBox="0 0 120 120"><path d="M22 46h20l26-22v72L42 74H22z" fill="#FFF8EA" stroke="#1D1510" stroke-width="5" stroke-linejoin="round"/><path class="rw1" d="M80 44q10 16 0 32" fill="none" stroke="#1D1510" stroke-width="6" stroke-linecap="round"/><path class="rw2" d="M90 34q18 26 0 52" fill="none" stroke="#1D1510" stroke-width="6" stroke-linecap="round"/></svg><b class="rvfl d"></b></div><p class="rvst">استعد…</p><div class="rvdots">${Array.from({length:d.len},(_,i)=>`<i data-i="${i}"></i>`).join('')}</div><small class="rvdir">← من آخر الكلمة لأولها</small></div>
+ rv:()=>{const d=S.d,me=ME.pid,s=d.sol&&d.sol[me],w=(d.wr&&d.wr[me])||0;return `${top()}<div class="skhead"><small>الكلمة ${d.i+1} من ${d.n} · ${esc(d.cat)}</small><span class="skdone">${d.len} حروف</span></div><div class="rvw" data-t0="${d.t0}" data-iv="${d.iv}" data-len="${d.len}"><div class="rvstage"><b class="rvfl d"></b><span class="rvq d">؟</span></div><p class="rvst">استعد…</p><div class="rvdots">${Array.from({length:d.len},(_,i)=>`<i data-i="${i}"></i>`).join('')}</div><small class="rvdir">← من آخر الكلمة لأولها</small></div>
 <div data-live="rvin">${inGame()?(s?`<div class="card sent"><b class="d">صح! +${s.p}</b><p>عرفتها بعد ${s.n} ${s.n===1?'حرف':'حروف'}</p></div>`:w>=3?`<div class="card sent"><b class="d">خلصت محاولاتك</b><p>انتظر لين تنكشف…</p></div>`:`<form data-form="rvg"><div class="joinrow"><input id="rvg" class="inp" maxlength="30" placeholder="وش الكلمة؟" autocomplete="off"><button class="btn r">جرّب</button></div><p class="hint">${w?`غلط ${w} من 3`:'عندك 3 محاولات'}</p></form>`):''}</div>
-<div class="rvsol" data-live="rvs">${Object.entries(d.sol||{}).sort((a,b)=>a[1].o-b[1].o).map(([id,v])=>`<span>${avS(id)}${esc(nm(id))} <b>+${v.p}</b></span>`).join('')}</div>${tmr()}${hb([['skip','اكشف الكلمة','k']],'اسمع زين…')}`},
+<div class="rvsol" data-live="rvs">${Object.entries(d.sol||{}).sort((a,b)=>a[1].o-b[1].o).map(([id,v])=>`<span>${avS(id)}${esc(nm(id))} <b>+${v.p}</b></span>`).join('')}</div>${tmr()}${hb([['skip','اكشف الكلمة','k']],'لا ترمش!')}`},
  rvr:()=>{const d=S.d,r=d.res,L=rvLetters(r.w),ids=S.pl.map(p=>p[0]).sort((a,b)=>((d.sol[b]||{}).p||0)-((d.sol[a]||{}).p||0));return `${top()}<div class="rvrev"><small>الكلمة كانت</small><div class="rvls">${L.map((c,i)=>`<b class="d" style="animation-delay:${i*.12}s">${c}</b>`).join('')}</div><span class="d">${esc(r.w)}</span></div><div class="card skres">${ids.map((id,k)=>{const s=d.sol[id];return `<div class="row" style="animation-delay:${k*.06}s">${avS(id)}<span>${esc(nm(id))}</span><small class="skv">${s?`بعد ${s.n} ${s.n===1?'حرف':'حروف'}`:((d.wr[id]||0)?'غلط':'ما جاوب')}</small>${s?`<b class="plus">+${s.p}</b>`:'<b>0</b>'}</div>`}).join('')}</div>${board(1)}${nextBar('الكلمة الجاية')}`}
 };
-let TTSV=null;try{speechSynthesis.addEventListener('voiceschanged',()=>{TTSV=null})}catch(e){}
-function ttsVoice(){if(TTSV)return TTSV;try{const vs=speechSynthesis.getVoices();if(!vs.length)return null;TTSV=vs.find(v=>/^ar[-_]SA/i.test(v.lang))||vs.find(v=>/^ar/i.test(v.lang))||false}catch(e){TTSV=false}return TTSV}
-function say(t){try{if(MUTE||!('speechSynthesis' in window))return false;const v=ttsVoice();if(v===false)return false;const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';if(v)u.voice=v;u.rate=.85;u.volume=1;speechSynthesis.cancel();speechSynthesis.speak(u);return true}catch(e){return false}}
-document.addEventListener('pointerdown',()=>{try{if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}},{once:true,capture:true});
 function rvHook(){const el=document.querySelector('.rvw[data-t0]');if(!el||el._on||!S)return;el._on=1;const t0=+el.dataset.t0,iv=+el.dataset.iv,len=+el.dataset.len,s=sec()||{},L=s.l||[],stT=el.querySelector('.rvst'),fl=el.querySelector('.rvfl'),dots=[...el.querySelectorAll('.rvdots i')];let last=-1;
- const it=setInterval(()=>{if(!el.isConnected)return clearInterval(it);const t=hnow()-t0;if(t<0){stT.textContent=`يبدأ بعد ${Math.ceil(-t/1000)}… ارفع الصوت 🔊`;return}const k=Math.floor(t/iv);
-  if(k!==last&&k<len){last=k;dots.forEach((d,i)=>d.classList.toggle('on',i<=k));el.classList.remove('beat');void el.offsetWidth;el.classList.add('beat');const ok=say(RVN[L[k]]||L[k]||'');stT.textContent=`الحرف ${k+1} من ${len}`;if(!ok){fl.textContent=L[k]||'';fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');stT.textContent=`الحرف ${k+1} من ${len} · جهازك ما فيه صوت عربي، نعرضه لحظة`}}
-  if(k>=len&&last<len){last=len;stT.textContent='خلصت الحروف! وش الكلمة؟';el.classList.add('end');clearInterval(it)}},60)}
+ const it=setInterval(()=>{if(!el.isConnected)return clearInterval(it);const t=hnow()-t0;if(t<0){stT.textContent=`يبدأ بعد ${Math.ceil(-t/1000)}… ركّز على المربع`;return}const k=Math.floor(t/iv);
+  if(k!==last&&k<len){last=k;dots.forEach((d,i)=>d.classList.toggle('on',i<=k));fl.textContent=L[k]||'';el.classList.remove('beat');void el.offsetWidth;el.classList.add('beat');snd('tap');stT.textContent=`الحرف ${k+1} من ${len}`}
+  if(k>=len&&last<len){last=len;stT.textContent='خلصت الحروف! وش الكلمة؟';el.classList.add('end');clearInterval(it)}},40)}
 
 Object.assign(LBL,{oqw:'سؤالك',oqv:'التصويت',oqr:'الغريب',cnt:'',cnr:'النتيجة',cup:'',cur:'النتيجة',rv:'',rvr:'النتيجة'});
 function g4Hooks(){cntHook();cupHook();rvHook()}
