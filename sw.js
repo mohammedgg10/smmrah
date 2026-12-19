@@ -1,5 +1,5 @@
 /* سمرة — يشغّل اللعبة كتطبيق ويخليها تفتح بسرعة حتى لو النت ضعيف */
-const V='samra-v10';
+const V='samra-v11';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png','./icons/favicon-48.png'];
 const LIBS=/^https:\/\/(unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
