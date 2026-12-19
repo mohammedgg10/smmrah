@@ -692,6 +692,53 @@ button,.btn,.chip,[data-a],[data-h]{-webkit-tap-highlight-color:transparent}
 @keyframes flipin{from{transform:rotateX(90deg)}to{transform:none}}
 .tfeed{text-align:center;font-size:13px;margin:4px 0;min-height:4px}.tfeed s{opacity:.6;margin:0 4px}
 </style>
+<style>
+/* ---------- ملاءمة الشاشة: كل شي يبان بدون سحب ---------- */
+body.fit #app{height:var(--vh,100dvh);min-height:0;overflow:hidden}
+body.fit .stage{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:clip;gap:10px;padding-bottom:4px;scrollbar-width:none;overscroll-behavior:contain}
+body.fit .stage::-webkit-scrollbar{display:none}
+body.fit .stage .qt{font-size:clamp(19px,min(8vw,4.4vh),40px)}
+body.fit .stage>.q{padding:14px 14px;flex-shrink:1}
+body.fit .stage>.card{flex-shrink:1}
+body.fit .bar{position:sticky;bottom:0;margin-top:auto}
+body.fit .board{font-size:14px}body.fit .board .row{padding:3px 8px;gap:8px}body.fit .board h3{margin:0 0 2px;font-size:18px}
+body.fit .done-row{gap:4px 6px}body.fit .done-row .dot{width:30px;height:30px}
+body.fit .stage>.hints,body.fit .stage>.fboard,body.fit .stage>.tlist,body.fit .stage>.hands,body.fit .stage>.majo,body.fit .stage>.qz{flex:1 1 0;min-height:0}
+body.fit .hints{grid-auto-rows:minmax(44px,1fr)}body.fit .fboard{grid-auto-rows:minmax(38px,1fr)}body.fit .ft,body.fit .fti{min-height:38px}
+body.fit .tlist{grid-auto-rows:minmax(30px,1fr);align-content:stretch}body.fit .ti{min-height:30px;padding:2px 10px}
+body.fit .qz{grid-auto-rows:minmax(54px,1fr)}body.fit .qo{min-height:54px}
+body.fit .stage>.dcw{flex:1 1 0;min-height:120px;display:flex;justify-content:center;align-items:flex-start;margin-top:0}
+body.fit .dcw .dcv{height:100%;width:auto;max-width:100%;max-height:100%}
+body.fit .dcw{flex-direction:column;align-items:center}body.fit .dcw .dcv{flex:1 1 0;min-height:0}
+body.fit .stage>.mgrid{flex:0 1 auto;max-width:min(440px,calc((var(--vh,100dvh) - 260px)*.95))}
+.stage:has(>.majo)>.q,.stage:has(>.qz)>.q,.stage:has(>.betb)>.q,.stage:has(>.mgrid)>.q,.stage:has(>.tlist)>.q,.stage:has(>.fboard)>.q,.stage:has(>.hints)>.q,.stage:has(>.dcw)>.q,.stage:has(>.hclues)>.q{flex:0 0 auto}
+body.fit .majo{grid-auto-rows:minmax(44px,1fr)}body.fit .majo .qo{min-height:44px;padding:6px 10px}
+body.fit .stage>.dist{flex:1 1 0;min-height:0;display:grid;grid-auto-rows:minmax(30px,1fr);gap:5px;margin:0}body.fit .dist .dr{min-height:0}body.fit .dist .dopt,body.fit .dist .dm{min-height:30px;padding-block:2px;box-shadow:0 2px 0 var(--ink)}body.fit .stage:has(>.dist)>.q{flex:0 0 auto}body.fit .stage>.left{margin:0}
+body.fit .stage>form{margin-top:auto}body.fit .stage>form~.bar{margin-top:0}
+body.kb .stage>.q,body.kb .stage>.card{flex:0 0 auto!important;min-height:0!important}
+/* الكيبورد مفتوح: نثبّت الصفحة على الجزء الظاهر ونخفي الزوائد */
+body.kb #app{position:fixed;top:var(--vvt,0px);left:0;right:0;height:var(--vh);padding-top:8px;padding-bottom:6px;z-index:5}
+body.kb .hdr{display:none}
+body.kb .stage{gap:6px}
+body.kb .stage>.q{padding:8px 12px;border-radius:16px;box-shadow:0 3px 0 var(--ink)}
+body.kb .stage .qt{font-size:clamp(16px,min(4.6vw,3.6vh),24px);line-height:1.3}
+body.kb .stage>.q small,body.kb .done-row,body.kb .stage>.hint:not(.judge),body.kb .pic,body.kb .board,body.kb .tbar,body.kb .ready,body.kb .bar,body.kb .pemo,body.kb .partner,body.kb .mode span,body.kb .predw,body.kb .dtools{display:none!important}
+body.kb .tm{height:20px}body.kb .tm b{font-size:12px}
+body.kb .mode{padding:4px 10px}body.kb .mode b{font-size:20px}
+body.kb .tlist{gap:3px}body.kb .ti{min-height:22px;padding:1px 8px}body.kb .ti i{width:22px;height:22px;font-size:14px}body.kb .ti span{font-size:13px}body.kb .ti b{font-size:12px}body.kb .tlist{grid-auto-rows:minmax(22px,1fr)}
+body.kb .fboard{gap:4px;padding:6px;grid-auto-rows:minmax(28px,1fr)}body.kb .ft,body.kb .fti{min-height:28px}body.kb .ftf i{width:26px;height:26px;font-size:16px}body.kb .ftb span{font-size:12px}body.kb .ftb b{font-size:15px}
+body.kb .strikes i{width:28px;height:28px;font-size:18px}
+body.kb .hints{gap:6px;grid-auto-rows:minmax(30px,1fr)}body.kb .hn{min-height:30px;font-size:12px;padding:4px;border-width:2px}
+body.kb .hclues{gap:4px}body.kb .hc{padding:4px 8px;font-size:13px}body.kb .slots span{width:22px;height:22px}
+body.kb .pts,body.kb .bidn span{display:none}body.kb .bidn b{font-size:34px}
+body.kb .dfeed{margin:2px 0}body.kb .dfeed span{font-size:11px;padding:0 6px}
+body.kb .dtop{padding:4px 8px}body.kb .dhint b{font-size:18px}body.kb .dhint small{display:none}
+body.kb .inp{min-height:46px;font-size:17px}body.kb .joinrow .btn,body.kb form .btn{min-height:46px}
+body.kb .clues span{font-size:12px}body.kb .wrongs{font-size:11px;margin:0}
+body.kb .card.secret{padding:6px 10px}body.kb .card.secret p.d{font-size:24px!important;margin:0!important}
+body.kb .tfeed{display:none}
+body.kb form .err{margin:2px 0;min-height:0}
+</style>
 
 <script>
 {
@@ -2097,9 +2144,19 @@ const kickNet=()=>{try{net&&net.kick&&net.kick()}catch(e){}};
 window.addEventListener('online',()=>{if(S){toast('رجع النت');kickNet()}});
 window.addEventListener('offline',()=>{if(S)toast('انقطع النت عندك…')});
 window.addEventListener('pageshow',e=>{if(e.persisted)kickNet()});
-document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.matches&&t.matches('input.inp')&&window.matchMedia&&window.matchMedia('(pointer:coarse)').matches)setTimeout(()=>{try{t.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}},320)});
+document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.matches&&t.matches('input.inp')&&!document.body.classList.contains('fit')&&window.matchMedia&&window.matchMedia('(pointer:coarse)').matches)setTimeout(()=>{try{t.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}},320)});
 function paintLost(){const el=document.querySelector('[data-live="lost"]');if(el)el.innerHTML=UI.lost?LOSTH():'';document.body.classList.toggle('offline',!!UI.lost)}
 const LOSTH=()=>`<div class="lost"><span class="sp"></span><span>${isHost?'نحاول نرجّع الاتصال…':'انقطع الاتصال بالمضيف… نرجع تلقائياً'}</span></div>`;
+
+/* ملاءمة الشاشة والكيبورد */
+const VV=window.visualViewport;
+const FITX=new Set(['menu','intro','final','Tset','Tend','Tres','spec']);
+function setVH(){const h=Math.round(VV?VV.height:window.innerHeight),t=Math.round(VV?VV.offsetTop:0),ae=document.activeElement,typing=!!(ae&&ae.matches&&ae.matches('input.inp'));
+ const de=document.documentElement.style;de.setProperty('--vh',h+'px');de.setProperty('--vvt',t+'px');
+ const kb=typing&&(h<window.innerHeight*0.8||(window.screen&&h<window.screen.height*0.62)||h<640);document.body.classList.toggle('kb',!!(kb&&document.body.classList.contains('fit')))}
+if(VV){VV.addEventListener('resize',setVH);VV.addEventListener('scroll',setVH)}window.addEventListener('resize',setVH);
+document.addEventListener('focusin',()=>{setTimeout(setVH,60);setTimeout(setVH,350)});document.addEventListener('focusout',()=>setTimeout(setVH,120));
+setVH();
 let WL=null;async function wake(){try{if(navigator.wakeLock&&!WL&&document.visibilityState==='visible'){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null})}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(S&&document.visibilityState==='visible'){wake();kickNet();if(isHost&&H)commit()}});
 let sessT=0;function saveSess(){if(!CODE)return;sessT=Date.now();ls.set('samra.sess',JSON.stringify({c:CODE,p:ME.pid,h:isHost?1:0,t:sessT}))}
@@ -2760,8 +2817,9 @@ const waitV=()=>`<div class="wait-scr">${HERO}<div><span class="spin"></span></d
 /* ---------- الرسم على الشاشة ---------- */
 let lastKey='',lastPh='',force=false,shownAt=Date.now(),pending=null;
 function render(){try{trackScores()}catch(e){}
- if(!S||UI.mode!=='game')return paint('home:'+UI.mode,UI.mode==='wait'?waitV():homeV(),'');
+ if(!S||UI.mode!=='game'){document.body.classList.remove('fit','kb');return paint('home:'+UI.mode,UI.mode==='wait'?waitV():homeV(),'')}
  const g=S.g?GAMES[S.g]:null,bs=document.body.style;bs.setProperty('--g',g?(g.c==='#1D1510'?'#E5432D':g.c):'#E5432D');bs.setProperty('--gt',g&&g.c!=='#1D1510'?g.tc:'#fff');
+ document.body.classList.toggle('fit',!FITX.has(S.ph));setVH();
  document.body.dataset.mode=S.g==='mafia'&&(S.ph==='night'||S.ph==='role')?'night':'';
  let html;try{html=TV[S.ph]?TV[S.ph]():S.ph==='menu'?V.menu():S.ph==='intro'?V.intro():S.ph==='final'?V.final():!inGame()?V.spec():VS[S.g][S.ph]()}catch(e){console.error(e);html=`${S.code?top():''}<div class="card center"><p>لحظة… نزامن مع المضيف</p></div>`}
  {const a=html.indexOf('<!--H-->'),b=html.indexOf('<!--T-->');if(a===0&&b>0)html=`<header class="hdr">${html.slice(8,b)}</header><section class="stage">${html.slice(b+8)}</section>`}
