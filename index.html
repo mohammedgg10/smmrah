@@ -2328,7 +2328,7 @@ function fail(msg){clearSess();try{net&&net.close&&net.close()}catch(e){}net=nul
 /* ---------- التطبيق: تنزيل، شاشة كاملة، والشاشة ما تطفي أثناء اللعب ---------- */
 const APP={ev:null,wl:null,
  site:'https://mohammedgg10.github.io/smmrah/',
- is(){return matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true},
+ is(){const m=q=>{try{return !!(window.matchMedia&&matchMedia(q).matches)}catch(_){return false}};return m('(display-mode: fullscreen)')||m('(display-mode: standalone)')||navigator.standalone===true},
  ios(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)},
  hosted(){return /github\.io$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)},
  async install(){
