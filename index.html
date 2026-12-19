@@ -950,6 +950,73 @@ body.fit .stage>.f7rows,body.fit .stage>.f7res{flex:0 0 auto}
 .ti span.q.hn{opacity:.85;letter-spacing:0;color:#F7B32B;font-size:16px}
 </style>
 <style>
+/* ---------- دفعة لعبتين ١ ---------- */
+.tmbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
+.tmb{border:3px solid var(--ink);border-top:8px solid var(--tc);border-radius:16px;background:var(--paper);color:var(--ink);padding:4px 9px;display:grid;grid-template-columns:1fr auto;align-items:center;box-shadow:0 4px 0 var(--ink);transition:transform .25s}
+.tmb b{font-size:12px;grid-column:1}.tmb span{display:flex;grid-column:1;min-height:20px}.tmb span svg{width:20px;height:20px;margin-inline-end:-5px}.tmb em{grid-column:2;grid-row:1/3;font-style:normal;font-size:28px;color:var(--tc)}
+.tmb.on{background:var(--tc);color:#fff;transform:translateY(-2px)}.tmb.on em{color:#fff}
+.c6b{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;flex:1 1 auto;min-height:0}
+.c6c{display:grid;grid-template-rows:auto repeat(6,1fr);gap:4px;min-height:0}
+.c6c>b{font-size:10.5px;line-height:1.15;text-align:center;background:var(--ink);color:#FFF8EA;border-radius:8px;padding:4px 2px;min-height:30px;display:grid;place-items:center}
+.c6v{appearance:none;border:2.5px solid var(--ink);border-radius:10px;background:var(--vc);color:#fff;font:17px Lalezar,sans-serif;box-shadow:0 3px 0 var(--ink);min-height:34px;background-image:linear-gradient(180deg,rgba(255,255,255,.25),transparent 50%);cursor:pointer;animation:pop .4s both}
+.c6v.ro{cursor:default}.c6v.cur{outline:3px solid #FFD23F;animation:hxcur 1s ease-in-out infinite}
+.c6x{border:2.5px solid var(--ink);border-radius:10px;background:var(--tc);opacity:.55;display:grid;place-items:center;color:#fff;font-weight:900;min-height:34px}
+.c6b.sm .c6c>b{font-size:8.5px;min-height:20px;padding:2px}.c6b.sm .c6v,.c6b.sm .c6x{min-height:16px;font-size:11px;border-width:2px;box-shadow:none}
+.tqmini{flex:0 1 auto;min-height:0;max-height:24vh;overflow:hidden;opacity:.9}
+.tqq{border-color:var(--vc)!important}.tqh{display:flex;justify-content:space-between;align-items:center}.tqv{background:var(--vc);color:#fff;border:2.5px solid var(--ink);border-radius:10px;padding:0 10px;font-size:20px}
+.tqhint{margin:6px 0 0;font-weight:800;color:#6A3FD1}
+.tqst{text-align:center;font-weight:900;background:var(--tc);color:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px 10px;box-shadow:0 4px 0 var(--ink);flex:none}
+.lfs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;flex:none}.lf{appearance:none;font:inherit;font-weight:800;font-size:13px;border:2.5px solid var(--ink);border-radius:99px;background:#FFD23F;color:var(--ink);padding:5px 12px;box-shadow:0 3px 0 var(--ink);cursor:pointer}.lf.used{opacity:.35;text-decoration:line-through}
+.t6b{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr;gap:4px;flex:1 1 auto;min-height:0;aspect-ratio:1;max-height:100%;margin:0 auto;width:min(100%,calc(var(--vh,100dvh) - 330px))}
+.t6v{appearance:none;border:2.5px solid var(--ink);border-radius:10px;background:var(--vc);color:#fff;display:grid;place-content:center;gap:0;padding:2px;box-shadow:0 3px 0 var(--ink);cursor:pointer;background-image:linear-gradient(180deg,rgba(255,255,255,.22),transparent 50%);animation:pop .4s both;min-width:0}
+.t6v b{font-size:9px;line-height:1.1;font-weight:800}.t6v small{font:13px Lalezar,sans-serif}.t6v.cur{outline:3px solid #FFD23F}
+.t6x{border:2.5px solid var(--ink);border-radius:10px;background:var(--tc);display:grid;place-items:center;color:#FFD23F;font-size:18px;animation:hxflip .6s both}.t6x.tri{box-shadow:0 0 0 3px #FFD23F inset,0 0 12px #FFD23F}
+.t6b.sm{width:min(60%,200px)}.t6b.sm .t6v b{display:none}.t6b.sm .t6v small{font-size:9px}.t6b.sm>*{border-width:1.5px;box-shadow:none;border-radius:5px}
+.plate{flex:1 1 auto;min-height:0;display:grid;place-items:center}
+.plr{position:relative;width:min(84vw,330px,calc(var(--vh,100dvh) - 330px));aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#F7C77A,#C98B4F 55%,#8B5A2B);border:5px solid var(--ink);box-shadow:0 8px 0 var(--ink),inset 0 0 0 14px rgba(255,255,255,.18),inset 0 0 40px rgba(0,0,0,.35)}
+.date{appearance:none;position:absolute;left:50%;top:50%;width:17%;aspect-ratio:.68;margin:-12.5% 0 0 -8.5%;border:3px solid var(--ink);border-radius:50%/40%;background:radial-gradient(ellipse at 35% 30%,#a8662f,#5c2e12 70%);transform:rotate(var(--a)) translateY(-150%) rotate(calc(var(--a)*-1));cursor:pointer;display:grid;place-items:center;transition:transform .3s;animation:pop .45s both;animation-delay:calc(var(--i)*.04s);padding:0}
+.date i{font-style:normal;font-size:15px;color:#FFE7B3}.date:disabled{cursor:default}
+.date.sel{box-shadow:0 0 0 4px #FFD23F,0 0 18px #FFD23F}
+.date.rv.pz{background:radial-gradient(ellipse at 35% 30%,#c58bff,#4b1080 70%);box-shadow:0 0 18px #c58bff;animation:tpz .8s ease-in-out infinite alternate}.date.rv.pz::after{content:'☠';position:absolute;top:-14px;font-size:18px}
+@keyframes tpz{to{filter:brightness(1.3)}}
+.date em{position:absolute;bottom:-14px;display:flex;font-style:normal}.date em svg{width:18px;height:18px;margin:-3px}
+.nrA{font-size:44px;margin:4px 0 0;color:#B88A00}.nrA small{font-size:18px;color:var(--ink)}
+.nrline{position:relative;height:84px;margin:6px 10px;flex:none}.nrax{position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;border-radius:9px;background:var(--paper);border:2px solid var(--ink)}
+.nrgold{position:absolute;left:var(--x);top:6px;bottom:6px;width:6px;margin-left:-3px;background:#FFD23F;border:2px solid var(--ink);border-radius:4px;box-shadow:0 0 12px #FFD23F;animation:pop .6s both}
+.nrp{position:absolute;left:var(--x);top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;animation:nrin .7s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(.3s + var(--k)*.12s)}.nrp svg{width:100%;height:100%}
+@keyframes nrin{from{left:50%;opacity:0;transform:translateY(-30px)}}
+.inl{display:flex;align-items:center;justify-content:center;gap:12px;flex:none}.inl small{font-weight:800}.inl b{font-size:56px;width:78px;height:78px;display:grid;place-items:center;background:var(--ink);color:#FFD23F;border-radius:20px;transform:rotate(-4deg);box-shadow:0 5px 0 #3E8E41}.inl.sm b{font-size:34px;width:52px;height:52px}
+.instop{text-align:center;font-weight:900;color:#fff;background:#E5432D;border:3px solid var(--ink);border-radius:14px;padding:6px;animation:ptmhot .5s ease-in-out infinite;margin:0}
+.inform{display:grid;gap:7px}.infl{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:8px}.infl span{font:18px Lalezar,sans-serif;text-align:center;background:var(--paper);border:2.5px solid var(--ink);border-radius:12px;padding:6px 0}.infl .inp{min-height:46px;font-size:17px}
+.inbs{min-height:54px;font-size:24px}
+.intab{display:grid;gap:6px;flex:1 1 auto;min-height:0;overflow-y:auto}.inrow{display:grid;grid-template-columns:56px 1fr;gap:6px;align-items:start}.inrow>b{font:16px Lalezar,sans-serif;background:var(--ink);color:#FFF8EA;border-radius:10px;text-align:center;padding:4px 0}
+.inrow>div{display:flex;flex-wrap:wrap;gap:5px}.inc{appearance:none;font:inherit;display:inline-flex;align-items:center;gap:4px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:2px 9px 2px 4px;font-size:13px;font-weight:800;cursor:pointer}.inc svg{width:20px;height:20px}.inc em{font-style:normal;font-size:11px;color:#E5432D}
+.inc.em{opacity:.45}.inc.bad{background:#ffd9d2;text-decoration:line-through}.inc.rj{background:#E5432D;color:#fff}.inc:disabled{cursor:default}
+.inc.st-u em{color:#3E8E41}.inc.st-d em{color:#B88A00}.inc.st-r,.inc.st-w{background:#ffd9d2}
+.pcard{position:relative;width:96px;aspect-ratio:.7;border:3px solid var(--ink);border-radius:12px;background:#FFF8EA;color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 0 var(--ink);background-image:linear-gradient(160deg,#fff,#efe4cc)}
+.pcard.red{color:#C1121F}.pcard i{font-style:normal;font-size:46px;line-height:1}.pcard b{position:absolute;top:4px;inset-inline-start:8px;font:22px Lalezar,sans-serif}.pcard b.bt{top:auto;bottom:4px;inset-inline-start:auto;inset-inline-end:8px;transform:rotate(180deg)}
+.pcard.big{width:min(34vw,130px)}.pcard.big i{font-size:60px}.pcard.big b{font-size:28px}
+.pcard.back{background:repeating-linear-gradient(45deg,#9B2226 0 8px,#7a1a1d 8px 16px)}.pcard.back i{width:60%;height:70%;border:3px solid #F2C14E;border-radius:8px}
+.pcard.ghost{animation:hlg 1.2s ease-in-out infinite alternate}@keyframes hlg{to{transform:translateY(-6px) rotate(2deg)}}
+.pcard.mini{width:34px;border-width:2px;box-shadow:0 2px 0 var(--ink)}.pcard.mini i{font-size:16px}.pcard.mini b{font-size:11px;top:0;inset-inline-start:3px}.pcard.mini b.bt{display:none}
+.pcard.flipin{animation:hlflip .7s cubic-bezier(.3,1.4,.5,1) both}@keyframes hlflip{from{transform:rotateY(90deg) scale(.8)}}
+.hltab{display:flex;justify-content:center;align-items:center;gap:18px;flex:1 1 auto;min-height:0}.hlvs{font-size:44px;color:#FFD23F;-webkit-text-stroke:2px var(--ink);paint-order:stroke}
+.hlh{display:flex;justify-content:center;gap:4px;flex:none;min-height:20px}
+.hlb{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:none}.btn.hl{min-height:72px;font-size:28px;color:#fff}.btn.hl.up{background:#3E8E41}.btn.hl.dn{background:#E5432D}
+.hlres{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.hlres span{display:grid;justify-items:center;background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);border-radius:12px;padding:3px 8px}.hlres span.out{opacity:.4;filter:grayscale(1)}.hlres svg{width:30px;height:30px}
+.whw{position:relative;width:min(78vw,300px,calc(var(--vh,100dvh) - 360px));margin:0 auto;flex:none}.whw.big{width:min(86vw,340px,calc(var(--vh,100dvh) - 260px))}
+.whs{display:block;width:100%;filter:drop-shadow(0 8px 0 rgba(29,21,16,.85))}
+.whp{position:absolute;top:-10px;left:50%;width:30px;height:36px;margin-left:-15px;background:#FFF8EA;border:3px solid var(--ink);clip-path:polygon(0 0,100% 0,50% 100%);z-index:2}
+.whr{transform-origin:50% 50%}
+.whb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:none}.whc{appearance:none;min-height:58px;font-size:30px;color:#fff;background:var(--c);border:3px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink);cursor:pointer;text-shadow:0 2px 0 var(--ink)}
+.whpk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.whpk span{display:inline-flex;align-items:center;gap:2px;background:var(--c);border:2.5px solid var(--ink);border-radius:99px;padding:2px 8px 2px 3px;color:#fff}.whpk svg{width:24px;height:24px}
+.hgw{display:grid;gap:12px;flex:1 1 auto;min-height:0;align-content:center}
+.hglives{display:flex;justify-content:center;gap:6px;font-size:26px}.hglives i{font-style:normal;color:#E5432D;text-shadow:0 2px 0 var(--ink);transition:transform .3s}.hglives i.br{color:rgba(255,255,255,.25);transform:scale(.8) rotate(-15deg);text-shadow:none}
+.hgword{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;direction:rtl}.hgword b{width:40px;height:50px;display:grid;place-items:center;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:10px;font:30px Lalezar,sans-serif;box-shadow:0 4px 0 var(--ink)}.hgword b.on{background:#FFD23F;animation:pop .4s both}
+.hgmsg{text-align:center;font-size:30px;margin:0}
+.hgk{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;direction:rtl}.hgkey{appearance:none;min-height:42px;font:20px Lalezar,sans-serif;background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);border-radius:10px;box-shadow:0 3px 0 var(--ink);cursor:pointer;padding:0}
+.hgkey.hit{background:#3E8E41;color:#fff}.hgkey.miss{background:#5a5a5a;color:#bbb;box-shadow:none;transform:translateY(2px)}
+.hgpr{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;flex:none}.hgpr span{display:inline-flex;align-items:center;gap:4px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:2px 8px 2px 3px;font-size:11px}.hgpr svg{width:22px;height:22px}.hgpr i{width:40px;height:7px;border-radius:9px;background:linear-gradient(90deg,#3E8E41 var(--p),#ddd var(--p))}.hgpr em{font-style:normal;color:#E5432D}
 /* ---------- ألعاب الصور ---------- */
 .imload{flex:1;display:grid;place-content:center;justify-items:center;gap:14px}.imsp{width:64px;height:64px;border-radius:50%;border:7px solid rgba(29,21,16,.15);border-top-color:var(--ink);animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .imw{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:8px;justify-content:center}
@@ -2757,6 +2824,10 @@ function avRefresh(){document.querySelectorAll('[data-live="avp"]').forEach(el=>
 function avScroll(force){document.querySelectorAll('.avs').forEach(s=>{const b=s.querySelector('.avb.sel');if(!b||s.scrollWidth<=s.clientWidth+2)return;const k=b.dataset.av;if(!force&&s.dataset.sk===k)return;s.dataset.sk=k;const r=b.getBoundingClientRect(),q=s.getBoundingClientRect();s.scrollLeft+=(r.left+r.width/2)-(q.left+q.width/2)})}
 function avSet(v){if(v===ME.av)return;ME.av=v;ME.avT=Date.now();ls.set('samra.av2',v);snd('tap');vib(10);avRefresh();if(S&&S.ph==='menu'){if(isHost&&H){syncPlayers();commit()}else if(net)net.send(myA)}}
 const DO={
+tqp(t){if(!S||S.ph!=='tqp')return;snd('tap');act({p:+t.dataset.i})},
+lf(t){act({lf:t.dataset.lf});t.disabled=true},
+inrj(t){act({rj:[t.dataset.o,+t.dataset.f]});t.classList.toggle('rj')},
+hgk(t){hgKey(t.dataset.k)},
 hxp(t){if(!S||S.ph!=='hxp')return;const i=+t.dataset.i;snd('tap');vib(12);t.classList.add('chosen');act({p:i})},
 avme(){if(!S||S.ph!=='menu')return toast('تقدر تغيّر شخصيتك من المجلس قبل ما تبدأ اللعبة');sheet(`<h3 class="d">شخصيتك</h3><div data-live="avp">${avPick()}</div>`)},
  async create(){if(!ME.n)return toast('اكتب اسمك أول');UI.err='';UI.mode='wait';UI.wmsg='نجهّز المجلس…';force=true;render();
@@ -4552,7 +4623,194 @@ function rvHook(){const el=document.querySelector('.rvw[data-t0]');if(!el||el._o
   if(k>=len&&last<len){last=len;stT.textContent='خلصت الحروف! وش الكلمة؟';el.classList.add('end');clearInterval(it)}},40)}
 
 Object.assign(LBL,{oqw:'سؤالك',oqv:'التصويت',oqr:'الغريب',cnt:'',cnr:'النتيجة',cup:'',cur:'النتيجة',rv:'',rvr:'النتيجة'});
-function g4Hooks(){cntHook();cupHook();rvHook();imHook()}
+function g4Hooks(){cntHook();cupHook();rvHook();imHook();wheelHook()}
+
+/* ================= دفعة لعبتين ١: ألعاب الجمعات ================= */
+const svgA=(inner,bg)=>`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="${bg}" stroke="#1D1510" stroke-width="4"/><g stroke="#1D1510" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${inner}</g></svg>`;
+Object.assign(ART,{
+ cats6:svgA(`${[0,1,2].map(c=>[0,1].map(r=>`<rect x="${26+c*24}" y="${38+r*24}" width="20" height="20" rx="4" fill="${['#3E8E41','#F7B32B','#E5432D'][r+c&1?1:r?2:0]}"/>`).join('')).join('')}<rect x="24" y="24" width="72" height="10" rx="4" fill="#FFF8EA"/>`,'#2D4FD6'),
+ tri6:svgA(`${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${27+c*23}" y="${27+r*23}" width="20" height="20" rx="4" fill="${(r===c)?'#E5432D':'#FFF8EA'}"/>`).join('')).join('')}<path d="M37 37L83 83" stroke="#FFD23F" stroke-width="6"/>`,'#138A8A'),
+ tamr:svgA(`<ellipse cx="60" cy="72" rx="40" ry="16" fill="#C98B4F"/><ellipse cx="60" cy="68" rx="32" ry="10" fill="#E0A84F"/>${[[44,60],[60,56],[76,60],[52,66],[68,66]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="10" transform="rotate(${i*25-50} ${x} ${y})" fill="${i===2?'#7B2CBF':'#6B3A1A'}"/>`).join('')}<path d="M74 40l4 8M82 38l-2 9" stroke="#7B2CBF"/>`,'#F28C28'),
+ near:svgA(`<path d="M20 70h80" /><path d="M60 50v40" stroke="#FFD23F" stroke-width="6"/><circle cx="40" cy="70" r="7" fill="#2D4FD6"/><circle cx="72" cy="70" r="7" fill="#E5432D"/><text x="60" y="44" text-anchor="middle" font-family="Lalezar" font-size="22" fill="#FFF8EA" stroke="none">؟</text>`,'#1D3557'),
+ inh:svgA(`<rect x="28" y="26" width="64" height="70" rx="6" fill="#FFF8EA"/>${[40,54,68,82].map(y=>`<path d="M36 ${y}h48" stroke-width="2.5" opacity=".5"/>`).join('')}<path d="M70 92l18-34 6 4-18 34-8 2z" fill="#F7B32B"/><text x="44" y="52" font-family="Lalezar" font-size="22" stroke="none" fill="#E5432D">ب</text>`,'#3E8E41'),
+ hilo:svgA(`<rect x="24" y="30" width="38" height="54" rx="6" fill="#FFF8EA" transform="rotate(-10 43 57)"/><rect x="56" y="28" width="38" height="54" rx="6" fill="#FFF8EA" transform="rotate(8 75 55)"/><text x="75" y="62" text-anchor="middle" font-family="Lalezar" font-size="24" stroke="none" fill="#E5432D">♥</text><path d="M30 98l8-10 8 10M74 88l8 10 8-10" stroke="#FFD23F" stroke-width="5" fill="none"/>`,'#9B2226'),
+ wheel:svgA(`${[0,1,2,3,4,5].map(i=>{const a=i*60*Math.PI/180,b=(i+1)*60*Math.PI/180;return `<path d="M60 64L${(60+34*Math.cos(a)).toFixed(1)} ${(64+34*Math.sin(a)).toFixed(1)}A34 34 0 0 1 ${(60+34*Math.cos(b)).toFixed(1)} ${(64+34*Math.sin(b)).toFixed(1)}Z" fill="${['#E5432D','#2D4FD6','#F7B32B','#3E8E41','#7B2CBF','#F27BA6'][i]}" stroke-width="3"/>`}).join('')}<circle cx="60" cy="64" r="7" fill="#FFF8EA"/><path d="M52 22h16l-8 14z" fill="#FFF8EA"/>`,'#118AB2'),
+ hang:svgA(`${[0,1,2,3].map(i=>`<rect x="${24+i*19}" y="70" width="15" height="4" fill="#FFF8EA" stroke="none"/>`).join('')}<text x="43" y="64" font-family="Lalezar" font-size="26" stroke="none" fill="#FFF8EA">ب ـا</text><path d="M80 30c6-6 14 0 8 8l-8 8-8-8c-6-8 2-14 8-8z" fill="#E5432D"/>`,'#6A3FD1')
+});
+Object.assign(TH,{
+ cats6:['#10236B','#2D4FD6','#8EA4FF','#FFD23F','grid',['q','star','spark'],1],
+ tri6:['#06504F','#138A8A','#7FE0D6','#FFD23F','hex',['tri','q','spark'],1],
+ tamr:['#7A3A0E','#C56A1E','#FFC27A','#7B2CBF','dots',['apple','dallah','spark'],1],
+ near:['#0A1525','#1D3557','#8FB8E0','#FFD23F','grid',['num','q'],1],
+ inh:['#E9E1C9','#FFF8EA','#FFFFFF','#3E8E41','stripes',['pencil','letter','squig'],0],
+ hilo:['#3E0C0E','#9B2226','#F2A48C','#FFD23F','checker',['card','arrow','spark'],1],
+ wheel:['#0B4E66','#118AB2','#86D6EE','#FFD23F','rays',['ring','star','tri'],1],
+ hang:['#2E1871','#6A3FD1','#C4B1FF','#FFD23F','dots',['letter','heart'],1]
+});
+const TMC=t=>TEAMS[t].c,tmN=t=>TEAMS[t].n;
+const tmIdx=(d,id)=>d.tA&&d.tA.includes(id)?0:d.tB&&d.tB.includes(id)?1:-1;
+const tmBar=d=>`<div class="tmbar" data-live="tmb">${[0,1].map(t=>`<div class="tmb${d.turn===t?' on':''}" style="--tc:${TMC(t)}"><b>${tmN(t)}${tmIdx(d,ME.pid)===t?' · فريقك':''}</b><span>${(t?d.tB:d.tA).map(id=>avSvg(avOf(id),'')).join('')}</span><em class="d">${d.ts[t]}</em></div>`).join('')}</div>`;
+const VCOL={100:'#3E8E41',300:'#E0A21A',500:'#E5432D'};
+/* أسئلة الفئات من بنك حروف وألوف */
+function catPool(){const by={};HRQ.forEach((x,i)=>{(by[x.c]=by[x.c]||{1:[],2:[],3:[]})[x.d].push(i)});return by}
+function pickQ(by,c,dv,used){const lv=dv===500?[3,2,1]:dv===300?[2,3,1]:[1,2];for(const l of lv){const a=(by[c][l]||[]).filter(i=>!used.has(i));if(a.length){const k=a[rnd(a.length)];used.add(k);return k}}return -1}
+
+/* محرك سؤال الفريق: الفريق يجاوب، والغلط يروح للخصم */
+const TQ={
+ ask(G,cell,k,v){const d=H.d,it=HRQ[k];X.k2=k;X.it=it;X.kk={};d.cur=cell;d.q={q:it.q,c:it.c,v,h:null};d.at=d.turn;d.st=0;d.tr=1;d.dbl=false;d.wr=[];d.res=null;go('tqa',{ms:35000})},
+ tick(G){const d=H.d;for(const id of (d.at?d.tB:d.tA)){const a=aOf(id);if(!a||!a.x||a.k<=(X.kk[id]||0))continue;X.kk[id]=a.k;const x=a.x,L=d.lf[d.at];
+   if(x.lf&&d.st===0&&L[x.lf]){L[x.lf]=0;if(x.lf==='x2')d.dbl=true;if(x.lf==='two')d.tr=2;if(x.lf==='t30'){H.end+=30000;H.ms+=30000}if(x.lf==='hint'){const w=X.it.a[0].replace(/^ال/,'');d.q.h=`يبدأ بـ «${w[0]}» · ${w.replace(/\s/g,'').length} حروف`}snd('flip');commit();continue}
+   if(typeof x.g==='string'&&x.g.trim()){const g=x.g.trim().slice(0,30);if(anyClose(g,X.it.a))return this.win(G,id);d.wr.push([id,g]);if(--d.tr>0){commit();continue}return this.miss(G)}}},
+ miss(G){const d=H.d;if(d.st===0&&G.steal!==false){d.st=1;d.at=1-d.at;d.tr=1;X.kk={};go('tqa',{ms:18000})}else this.done(G,null)},
+ win(G,id){const d=H.d,t=tmIdx(d,id),v=d.st?d.q.v:d.q.v*(d.dbl?2:1);d.ts[t]+=v;H.sc[id]+=v;G.claim(t);this.done(G,id,v)},
+ done(G,id,v){const d=H.d;d.res={w:id,a:X.it.a[0],v:v||0,t:id?tmIdx(d,id):-1};if(!id&&G.failed)G.failed();go('tqr')}
+};
+const lfBtns=(d,mine)=>{if(!mine||d.st)return '';const L=d.lf[d.at],T=[['x2','×2 دبّلها'],['two','إجابتين'],['t30','+30 ثانية'],['hint','تلميح']].filter(([k])=>k in L);return `<div class="lfs" data-live="lfs">${T.map(([k,t])=>`<button class="lf${L[k]?'':' used'}" data-do="lf" data-lf="${k}" ${L[k]?'':'disabled'}>${t}</button>`).join('')}</div>`};
+const tqaV=(mini)=>()=>{const d=S.d,q=d.q,mt=tmIdx(d,ME.pid),mine=inGame()&&mt===d.at,v=d.st?q.v:q.v*(d.dbl?2:1);return `${top()}${tmBar(d)}<div class="card q tqq" style="--vc:${VCOL[q.v]||'#E0A21A'}"><div class="tqh"><small>${esc(q.c)}</small><b class="tqv d" data-live="tqv">${v}${d.dbl&&!d.st?' ×2':''}</b></div><p class="d qt">${esc(q.q)}</p>${q.h?`<p class="tqhint">💡 ${esc(q.h)}</p>`:''}</div>${tmr()}<div class="tqst" style="--tc:${TMC(d.at)}">${d.st?'🔁 فرصة خطف! ':''}${tmN(d.at)} ${mine?'— جاوبوا الحين!':'يجاوب…'}${d.tr>1?' · معكم محاولتين':''}</div>${(d.wr||[]).map(([id,g])=>`<p class="hint bwrong">${avN(id)} «${esc(g)}» غلط</p>`).join('')}${lfBtns(d,mine)}${mine?`<form data-form="tqg"><div class="joinrow"><input id="tqg" class="inp" maxlength="30" placeholder="جواب فريقك" autocomplete="off"><button class="btn r">جاوب</button></div></form>`:''}${mini?mini(d):''}${hb([['skip','اكشف الجواب','k']],'الفريق يجاوب…')}`};
+const tqrV=(mini,nextT)=>()=>{const d=S.d,r=d.res,q=d.q;return `${top()}${tmBar(d)}<div class="card q hxans"><small>${esc(q.c)} · ${esc(q.q)}</small><em class="ans-ok">${esc(r.a)}</em></div>${r.w?`<p class="hxgot" style="--tc:${TMC(r.t)}">${avN(r.w)} جابها لـ${tmN(r.t)} · +${r.v}</p>`:`<p class="hint">ما أحد جابها…</p>`}${mini?mini(d):''}${d.over!=null?`<p class="hxgot big" style="--tc:${TMC(d.over)}">🏆 ${tmN(d.over)} فاز!</p>`:''}${hb([['g:next',d.over!=null||d.end?'النتيجة النهائية':nextT]])}`};
+
+/* ---------- تحدي الفئات ---------- */
+const C6V=[100,100,300,300,500,500];
+const c6Board=(d,o={})=>`<div class="c6b${o.sm?' sm':''}" data-live="c6b">${d.cats.map((c,ci)=>`<div class="c6c"><b>${esc(c)}</b>${C6V.map((v,r)=>{const i=ci*6+r,s=d.b[i];return s?`<span class="c6x" style="--tc:${s===3?'#8a8075':TMC(s-1)}">${s===3?'—':'✓'}</span>`:`<button class="c6v${o.pick?'':' ro'}${d.cur===i?' cur':''}" style="--vc:${VCOL[v]}" ${o.pick?`data-do="tqp" data-i="${i}"`:'disabled'}>${v}</button>`}).join('')}</div>`).join('')}</div>`;
+GAMES.cats6={t:'تحدي الفئات',c:'#2D4FD6',tc:'#fff',min:2,m:0,team:1,art:ART.cats6,s:'لوحة ٣٦ سؤال من ٦ فئات… ودبّلها إذا واثق.',
+ r:['فريقين وقدامكم لوحة: ٦ فئات، تحت كل فئة أسئلة بـ100 (أخضر) و300 (ذهبي) و500 (أحمر).','الفريق اللي عليه الدور يختار مربع ويجاوب أي واحد منه. إذا غلط، الفريق الثاني يقدر يخطفها.','لكل فريق مرة وحدة: «×2 دبّلها»، «إجابتين»، و«+30 ثانية». أعلى مجموع يفوز.'],
+ start(){H.d={};mkTeams();const d=H.d,by=catPool(),cs=shuffle(Object.keys(by).filter(c=>by[c][1].length+by[c][2].length+by[c][3].length>=8)).slice(0,6);X={by,used:new Set(),q:{}};d.cats=cs;d.b=Array(36).fill(0);cs.forEach((c,ci)=>C6V.forEach((v,r)=>{X.q[ci*6+r]=pickQ(by,c,v,X.used)}));d.turn=rnd(2);d.cur=null;d.lf=[{x2:1,two:1,t30:1},{x2:1,two:1,t30:1}];d.i=0;d.n=36;go('tqp',{ms:30000})},
+ '@tqp'(){const d=H.d;for(const id of (d.turn?d.tB:d.tA)){const a=aOf(id);if(a&&a.x&&Number.isInteger(a.x.p)&&!d.b[a.x.p])return this.pick(a.x.p)}},
+ $tqp(){const f=H.d.b.map((s,i)=>s?-1:i).filter(i=>i>=0);this.pick(f[rnd(f.length)])},
+ pick(i){const d=H.d;if(H.ph!=='tqp'||d.b[i])return;TQ.ask(this,i,X.q[i],C6V[i%6])},
+ '@tqa'(){TQ.tick(this)},$tqa(){TQ.miss(this)},
+ claim(t){H.d.b[H.d.cur]=t+1},failed(){H.d.b[H.d.cur]=3},
+ next(){const d=H.d;if(H.ph!=='tqr')return;d.i++;if(d.b.every(s=>s)||d.end){return go('final')}d.turn=1-d.turn;d.cur=null;go('tqp',{ms:30000})},
+ stop(){H.d.end=1;go('final')}
+};
+VS.cats6={
+ tqp:()=>{const d=S.d,mine=inGame()&&tmIdx(d,ME.pid)===d.turn;return `${top()}${tmBar(d)}<div class="hxhead" style="--tc:${TMC(d.turn)}"><b class="d">${mine?'دوركم! اختاروا سؤال':tmN(d.turn)+' يختار…'}</b></div>${tmr()}${c6Board(d,{pick:mine})}${hb([['skip','سؤال عشوائي','k'],['g:stop','إنهاء اللعبة','k']],mine?'اضغط على مربع':'')}`},
+ tqa:tqaV(d=>`<div class="tqmini">${c6Board(d,{sm:1})}</div>`),
+ tqr:tqrV(d=>`<div class="tqmini">${c6Board(d,{sm:1})}</div>`,'السؤال الجاي')
+};
+
+/* ---------- ثلاثيات الفئات ---------- */
+const T6L=(()=>{const L=[],ok=(r,c)=>r>=0&&c>=0&&r<6&&c<6;for(let r=0;r<6;r++)for(let c=0;c<6;c++)for(const[dr,dc]of[[0,1],[1,0],[1,1],[1,-1]]){const p=[[r,c],[r+dr,c+dc],[r+2*dr,c+2*dc]];if(p.every(([a,b])=>ok(a,b)))L.push(p.map(([a,b])=>a*6+b))}return L})();
+function t6Best(b,t){const own=T6L.filter(l=>l.every(i=>b[i]===t+1));let best=[];const dfs=(k,used,cur)=>{if(cur.length>best.length)best=cur.slice();if(best.length>=3)return;for(let j=k;j<own.length;j++){const l=own[j];if(l.some(i=>used.has(i)))continue;l.forEach(i=>used.add(i));cur.push(l);dfs(j+1,used,cur);cur.pop();l.forEach(i=>used.delete(i))}};dfs(0,new Set(),[]);return best}
+const t6Board=(d,o={})=>{const hl=new Set();(d.tri||[[],[]]).forEach(ls=>ls.forEach(l=>l.forEach(i=>hl.add(i))));return `<div class="t6b${o.sm?' sm':''}" data-live="t6b">${d.b.map((s,i)=>{const c=d.cc[i];return s?`<span class="t6x${hl.has(i)?' tri':''}" style="--tc:${TMC(s-1)}">${hl.has(i)?'★':''}</span>`:`<button class="t6v${d.cur===i?' cur':''}" style="--vc:${VCOL[c.v]}" ${o.pick?`data-do="tqp" data-i="${i}"`:'disabled'}><b>${esc(c.c)}</b><small>${c.v}</small></button>`}).join('')}</div>`};
+GAMES.tri6={t:'ثلاثيات الفئات',c:'#138A8A',tc:'#fff',min:2,m:0,team:1,art:ART.tri6,s:'جاوب وامتلك المربعات… وكمّل ٣ ثلاثيات قبلهم.',
+ r:['شبكة ٦×٦ من ٦ فئات: الأخضر سهل، الذهبي متوسط، الأحمر صعب.','الفريق اللي عليه الدور يختار مربع ويجاوب: صح يمتلكه، وغلط يقدر الخصم يخطفه.','أول فريق يكمّل ٣ ثلاثيات (أفقي أو عمودي أو مائل) ما تتشارك مربعات يفوز. لكل فريق مرة وحدة: تلميح، وإجابتين.'],
+ start(){H.d={};mkTeams();const d=H.d,by=catPool(),cs=shuffle(Object.keys(by).filter(c=>by[c][1].length+by[c][2].length+by[c][3].length>=12)).slice(0,6);X={by,used:new Set()};const cells=[];cs.forEach(c=>[100,100,300,300,500,500].forEach(v=>cells.push({c,v})));d.cc=shuffle(cells);d.b=Array(36).fill(0);d.turn=rnd(2);d.cur=null;d.tri=[[],[]];d.lf=[{hint:1,two:1},{hint:1,two:1}];d.i=0;go('tqp',{ms:30000})},
+ '@tqp'(){GAMES.cats6['@tqp'].call(this)},$tqp(){const f=H.d.b.map((s,i)=>s?-1:i).filter(i=>i>=0);this.pick(f[rnd(f.length)])},
+ pick(i){const d=H.d;if(H.ph!=='tqp'||d.b[i])return;const c=d.cc[i],k=pickQ(X.by,c.c,c.v,X.used);if(k<0){X.used=new Set();return this.pick(i)}TQ.ask(this,i,k,c.v)},
+ '@tqa'(){TQ.tick(this)},$tqa(){TQ.miss(this)},
+ claim(t){const d=H.d;d.b[d.cur]=t+1;d.tri[t]=t6Best(d.b,t);if(d.tri[t].length>=3){d.over=t;for(const id of (t?d.tB:d.tA))H.sc[id]+=300}},
+ next(){const d=H.d;if(H.ph!=='tqr')return;if(d.over!=null||d.b.every(s=>s))return go('final');d.turn=1-d.turn;d.cur=null;go('tqp',{ms:30000})}
+};
+VS.tri6={
+ tqp:()=>{const d=S.d,mine=inGame()&&tmIdx(d,ME.pid)===d.turn;return `${top()}${tmBar(d)}<div class="hxhead" style="--tc:${TMC(d.turn)}"><b class="d">${mine?'دوركم! اختاروا مربع':tmN(d.turn)+' يختار…'}</b><small>ثلاثيات: ${TEAMS.map((t,i)=>`${t.n} ${d.tri[i].length}/3`).join(' · ')}</small></div>${tmr()}${t6Board(d,{pick:mine})}${hb([['skip','مربع عشوائي','k']],mine?'اضغط على مربع':'')}`},
+ tqa:tqaV(d=>`<div class="tqmini">${t6Board(d,{sm:1})}</div>`),
+ tqr:tqrV(d=>`<div class="tqmini">${t6Board(d,{sm:1})}</div>`,'الدور الجاي')
+};
+
+/* ---------- التمرة المسمومة ---------- */
+GAMES.tamr={t:'التمرة المسمومة',c:'#C56A1E',tc:'#fff',min:2,m:0,art:ART.tamr,s:'صحن تمر… وحدة منها مسمومة. اختر بسرّك.',
+ r:['على الصحن تمرات مرقّمة، وحدة منها مسمومة بالسر (ثنتين إذا كنتم 7 أو أكثر).','كل واحد يختار تمرة بسرّه قبل يخلص الوقت. اللي ياكل المسمومة يطلع.','إذا الكل اختار المسمومة نفس الجولة… ينجون كلهم وتنعاد. كل جولة تنجو فيها +30، وآخر واحد يبقى +300.'],
+ start(){H.d={al:pids(),out:[],rd:0};X={};this.round()},
+ round(){const d=H.d;d.rd++;const n=Math.min(14,Math.max(5,d.al.length+2)),pc=d.al.length>=7?2:1;X.p=shuffle(Array.from({length:n},(_,i)=>i)).slice(0,pc);d.n=n;d.pc=pc;d.res=null;go('tpk',{need:d.al.slice(),ms:20000})},
+ $tpk(){const d=H.d,pk={};for(const id of d.al){const x=ans(id);pk[id]=Number.isInteger(x)&&x>=0&&x<d.n?x:rnd(d.n)}const dead=d.al.filter(id=>X.p.includes(pk[id])),all=dead.length===d.al.length;
+   const out=all?[]:dead;for(const id of d.al)if(!out.includes(id))H.sc[id]+=30;d.res={pk,p:X.p.slice(),out,all};d.al=d.al.filter(id=>!out.includes(id));d.out.push(...out);if(d.al.length<=1){d.win=d.al.slice();for(const id of d.al)H.sc[id]+=300}go('trv')},
+ next(){const d=H.d;if(H.ph!=='trv')return;if(d.win||d.rd>=25)return go('final');this.round()}
+};
+const datesV=(d,o={})=>`<div class="plate" style="--n:${d.n}"><div class="plr">${Array.from({length:d.n},(_,i)=>{const pz=o.r&&o.r.p.includes(i),ids=o.r?Object.keys(o.r.pk).filter(id=>o.r.pk[id]===i):[];return `<button class="date${o.sel===i?' sel':''}${pz?' pz':''}${o.r?' rv':''}" style="--i:${i};--a:${(i*360/d.n).toFixed(1)}deg" ${o.pick?`data-a="${i}" data-n="1"`:'disabled'}><i class="d">${i+1}</i>${ids.length?`<em>${ids.map(id=>avSvg(avOf(id),'')).join('')}</em>`:''}</button>`}).join('')}</div></div>`;
+VS.tamr={
+ tpk:()=>{const d=S.d,me=d.al.includes(ME.pid),v=my();return `${top()}<div class="skhead"><small>الجولة ${d.rd} · ${d.pc===2?'ثنتين مسمومة':'وحدة مسمومة'}</small><span class="skdone">باقي ${d.al.length}</span></div>${tmr()}<h2 class="d h2">${!inGame()||!me?'تتفرج…':v===undefined?'اختر تمرتك':'اخترت رقم '+(v+1)}</h2>${datesV(d,{pick:inGame()&&me&&v===undefined,sel:v})}${doneRow()}${skipBar()}`},
+ trv:()=>{const d=S.d,r=d.res;return `${top()}<div class="skhead"><small>الجولة ${d.rd}</small><span class="skdone">باقي ${d.al.length}</span></div><h2 class="d h2">${r.all?'نجاة جماعية! الكل اختار المسمومة 😅':r.out.length?'☠️ طاحوا: '+r.out.map(id=>esc(nm(id))).join('، '):'نجيتوا كلكم!'}</h2>${datesV(d,{r})}${d.win?`<div class="reveal"><div class="who">${d.win.map(id=>avBig(id)).join('')}<span class="stamp">صامد!</span></div><h2 class="d">${d.win.length?esc(nm(d.win[0]))+' آخر ناجٍ!':'ما بقى أحد'}</h2></div>`:''}${board(1)}${hb([['g:next',d.win?'النتيجة النهائية':'الجولة الجاية']])}`}
+};
+
+/* ---------- مين الأقرب؟ ---------- */
+const NEAR=[['كم ارتفاع برج خليفة؟','متر',828],['كم عدد سور القرآن الكريم؟','سورة',114],['كم عدد آيات سورة البقرة؟','آية',286],['في أي سنة ميلادية أُعلن توحيد المملكة العربية السعودية؟','سنة',1932],['كم دولة عضو في الأمم المتحدة؟','دولة',193],['كم عظمة في جسم الإنسان البالغ؟','عظمة',206],['كم درجة غليان الماء بالفهرنهايت؟','درجة',212],['كم طول نهر النيل تقريباً؟','كم',6650],['كم ارتفاع جبل إيفرست؟','متر',8849],['كم سنة لبث نوح عليه السلام في قومه؟','سنة',950],['كم عدد ركعات الصلوات المفروضة في اليوم؟','ركعة',17],['كم عدد أسنان الإنسان البالغ؟','سن',32],['كم دقيقة في اليوم؟','دقيقة',1440],['كم مفتاح في البيانو؟','مفتاح',88],['كم مرة فازت البرازيل بكأس العالم؟','مرة',5],['في أي سنة أقيمت أول كأس عالم؟','سنة',1930],['في أي سنة هبطت أبولو 11 على القمر؟','سنة',1969],['في أي سنة سقطت غرناطة آخر معاقل الأندلس؟','سنة',1492],['كم منطقة إدارية في السعودية؟','منطقة',13],['كم دولة عضو في جامعة الدول العربية؟','دولة',22],['كم جزء في القرآن الكريم؟','جزء',30],['كم المسافة بين الأرض والقمر تقريباً؟','ألف كم',384],['كم لتر دم في جسم الإنسان البالغ تقريباً؟','لتر',5],['كم قلب عند الأخطبوط؟','قلب',3],['كم نجمة في علم الولايات المتحدة؟','نجمة',50],['في أي سنة سقط جدار برلين؟','سنة',1989],['في أي سنة تأسست شركة قوقل؟','سنة',1998],['في أي سنة نزل أول آيفون؟','سنة',2007],['كم ارتفاع برج إيفل تقريباً؟','متر',330],['كم مرة تقريباً يدق قلب الإنسان في الدقيقة وهو مرتاح؟','نبضة',70],['كم ورقة في الشدّة بدون الجوكر؟','ورقة',52],['كم مربع في رقعة الشطرنج؟','مربع',64],['كم المسافة بالسيارة بين الرياض وجدة تقريباً؟','كم',950],['كم طابق في برج خليفة؟','طابق',163],['كم كان عمر النبي ﷺ عند البعثة؟','سنة',40],['كم كان عمر النبي ﷺ عند وفاته؟','سنة',63],['كم درجة حرارة سطح الشمس تقريباً؟','°م',5500],['كم ثانية في الساعة؟','ثانية',3600],['كم يوم في السنة الكبيسة؟','يوم',366],['كم سرعة الفهد القصوى تقريباً؟','كم/س',110],['كم وزن الفيل الأفريقي البالغ تقريباً؟','طن',6],['كم سنة استمرت الحرب العالمية الثانية؟','سنة',6],['كم مساحة السعودية تقريباً؟','ألف كم²',2150],['كم طول ملعب كرة القدم الدولي تقريباً؟','متر',105],['كم عدد الحلقات في شعار الأولمبياد؟','حلقة',5],['كم رجل للعنكبوت؟','رجل',8],['كم ضلع في الشكل الثماني؟','ضلع',8],['كم عدد سكان السعودية تقريباً حسب تعداد 2022؟','مليون',32],['كم دولة في مجلس التعاون الخليجي؟','دولة',6],['كم شوط في الطواف حول الكعبة؟','شوط',7],['كم سنة استمرت الدولة العثمانية تقريباً؟','سنة',600],['كم كيلو تقريباً طول سور الصين العظيم بكل فروعه؟','كم',21000],['كم عدد المبشرين بالجنة من الصحابة؟','صحابي',10],['كم يوم يحتاج القمر عشان يدور حول الأرض تقريباً؟','يوم',27],['كم حرف في الأبجدية الإنجليزية؟','حرف',26],['كم قارة في العالم؟','قارة',7],['كم لاعب في فريق كرة الطائرة داخل الملعب؟','لاعب',6],['كم ساعة في الأسبوع؟','ساعة',168]];
+GAMES.near={t:'مين الأقرب؟',c:'#1D3557',tc:'#fff',min:2,m:0,art:ART.near,s:'خمّن الرقم… والأقرب ياخذها.',
+ r:['يطلع سؤال جوابه رقم (سنة، طول، عدد…). اكتب تخمينك قبل يخلص الوقت، ومحد يشوف رقمك.','بعدين يطلع خط ذهبي للجواب الصح، ونقطة لكل لاعب حسب تخمينه.','الأقرب ياخذ 300 (وإذا جابه بالضبط +200). ومع 4 لاعبين وفوق، ثاني أقرب ياخذ 100.'],
+ start(){X={L:fresh(NEAR,NEAR.map((_,i)=>i),Math.min(NEAR.length,8))};H.d={i:0,n:NR(6)};this.round()},
+ round(){const d=H.d,k=X.L[d.i%X.L.length];X.k=k;d.q=NEAR[k].slice(0,2);d.res=null;go('nr',{need:pids(),ms:30000})},
+ $nr(){const d=H.d,ids=pids(),a={},g={},A=NEAR[X.k][2];for(const id of ids){const x=ans(id);if(typeof x==='number'&&isFinite(x))a[id]=x}const ds=[...new Set(Object.values(a).map(x=>Math.abs(x-A)))].sort((x,y)=>x-y);for(const id in a){const df=Math.abs(a[id]-A);if(df===ds[0]){g[id]=300+(df===0?200:0)}else if(ids.length>=4&&df===ds[1])g[id]=100;if(g[id])H.sc[id]+=g[id]}d.res={A,a,g};go('nrr')},
+ next(){if(H.d.i<H.d.n-1){H.d.i++;this.round()}else go('final')}
+};
+VS.near={
+ nr:()=>{const d=S.d;return `${top()}<div class="card q"><small>${rlab()} · بالـ${esc(d.q[1])}</small><p class="d qt">${esc(d.q[0])}</p></div>${tmr()}${inGame()?(my()===undefined?numForm('تخمينك ('+d.q[1]+')'):answered('ننتظر البقية…')):''}${doneRow()}${skipBar()}`},
+ nrr:()=>{const d=S.d,r=d.res,vals=[r.A,...Object.values(r.a)],mn=Math.min(...vals),mx=Math.max(...vals),sp=mx-mn||1,pos=v=>((v-mn)/sp*86+7).toFixed(1),ids=Object.keys(r.a).sort((x,y)=>Math.abs(r.a[x]-r.A)-Math.abs(r.a[y]-r.A));return `${top()}<div class="card q"><small>${esc(d.q[0])}</small><p class="d nrA">${r.A.toLocaleString('en')} <small>${esc(d.q[1])}</small></p></div><div class="nrline"><i class="nrax"></i><b class="nrgold" style="--x:${pos(r.A)}%"></b>${ids.map((id,k)=>`<span class="nrp" style="--x:${pos(r.a[id])}%;--k:${k}">${avSvg(avOf(id),'')}</span>`).join('')}</div><div class="card skres">${ids.map((id,k)=>`<div class="row" style="animation-delay:${k*.06}s">${avS(id)}<span>${esc(nm(id))}</span><small class="skv">${r.a[id].toLocaleString('en')} · فرق ${Math.abs(r.a[id]-r.A).toLocaleString('en')}</small>${r.g[id]?`<b class="plus">+${r.g[id]}</b>`:'<b>0</b>'}</div>`).join('')}</div>${board(1)}${nextBar('السؤال الجاي')}`}
+};
+
+/* ---------- إنسان حيوان نبات ---------- */
+const INF=['اسم','حيوان','نبات','جماد','بلاد'],INL='ابتجحخدرزسشصطعفقكلمنهوي';
+const inN=s=>norm(String(s||'')).replace(/^ال(?=..)/,'');
+const inOk=(s,l)=>{const n=inN(s);return n.length>=2&&n[0]===norm(l)};
+let INDR=null;
+GAMES.inh={t:'إنسان حيوان نبات',c:'#3E8E41',tc:'#fff',min:2,m:0,art:ART.inh,s:'حرف واحد… وعبّ الخانات قبل الكل. بس!',
+ r:['كل جولة يطلع حرف. اكتب اسم وحيوان ونبات وجماد وبلاد كلها تبدأ بهالحرف (أ وإ وآ كلها ألف).','إذا خلصت اضغط «بس!» وتنقفل الورقة للكل بعد 5 ثواني.','بعدين تراجعون أجوبة بعض: الجواب اللي ترفضه الأغلبية ياخذ صفر. الجواب المختلف 100، والمكرر 50، والفاضي صفر.'],
+ start(){X={L:shuffle(INL.split(''))};H.d={i:0,n:NR(4)};this.round()},
+ round(){const d=H.d;d.l=X.L[d.i%X.L.length];d.stop=null;d.res=null;d.rj={};X.dr={};X.kk={};go('inw',{need:pids(),ms:90000})},
+ '@inw'(){const d=H.d;for(const id of pids()){const a=aOf(id);if(a&&a.x&&Array.isArray(a.x.dr)&&a.k>(X.kk[id]||0)){X.kk[id]=a.k;X.dr[id]=a.x.dr.slice(0,5).map(s=>String(s||'').slice(0,24))}const v=ans(id);if(v&&v.stop&&!d.stop){d.stop=id;H.end=Math.min(H.end,Date.now()+5000);commit()}}},
+ $inw(){const d=H.d,ids=pids(),A={};for(const id of ids){const v=ans(id);A[id]=(v&&Array.isArray(v.f)?v.f:X.dr[id]||[]).slice(0,5).map(s=>String(s||'').trim().slice(0,24))}d.A=A;d.rj={};X.kk={};go('inv',{ms:35000})},
+ '@inv'(){const d=H.d;let ch=false;for(const id of pids()){const a=aOf(id);if(!a||!a.x||!a.x.rj||a.k<=(X.kk[id]||0))continue;X.kk[id]=a.k;const[o,f]=a.x.rj;if(o===id||!d.A[o])continue;const key=o+':'+f;const s=new Set(d.rj[key]||[]);s.has(id)?s.delete(id):s.add(id);d.rj[key]=[...s];ch=true}if(ch)commit()},
+ $inv(){const d=H.d,ids=pids(),sc={},cell={};INF.forEach((_,f)=>{const cnt={};ids.forEach(id=>{const s=d.A[id][f];if(s&&inOk(s,d.l)){const k=inN(s);cnt[k]=(cnt[k]||0)+1}});ids.forEach(id=>{const s=d.A[id][f],rj=(d.rj[id+':'+f]||[]).length,lim=Math.max(1,Math.floor((ids.length-1)/2)+1);let p=0,st='e';if(!s)st='e';else if(!inOk(s,d.l))st='w';else if(ids.length>2&&rj>=lim||ids.length===2&&rj>=1)st='r';else{const c=cnt[inN(s)];p=c>1?50:100;st=c>1?'d':'u'}cell[id+':'+f]=[p,st];sc[id]=(sc[id]||0)+p})});for(const id in sc)H.sc[id]+=sc[id];d.res={sc,cell};go('ins')},
+ next(){if(H.d.i<H.d.n-1){H.d.i++;this.round()}else go('final')}
+};
+VS.inh={
+ inw:()=>{const d=S.d,v=my();INDR=INDR&&INDR.r===S.r?INDR:{r:S.r,f:['','','','','']};return `${top()}<div class="inl"><small>${rlab()} · الحرف</small><b class="d">${d.l}</b></div>${tmr()}${d.stop?`<p class="instop" data-live="ist">✋ ${esc(nm(d.stop))} قال «بس!» — الورقة تنقفل…</p>`:'<p data-live="ist"></p>'}${inGame()?(v===undefined?`<form data-form="inw" class="inform">${INF.map((f,i)=>`<label class="infl"><span>${f}</span><input class="inp" data-inf="${i}" maxlength="24" autocomplete="off" value="${esc(INDR.f[i])}" placeholder="${d.l}…"></label>`).join('')}<button class="btn r w inbs">بس! ✋</button></form>`:answered('سلّمت ورقتك… ننتظر البقية')):''}${doneRow()}${skipBar()}`},
+ inv:()=>{const d=S.d,ids=Object.keys(d.A);return `${top()}<div class="inl sm"><small>راجعوا الأجوبة · الحرف</small><b class="d">${d.l}</b></div>${tmr()}<p class="hint">اضغط على جواب غلط عشان ترفضه</p><div class="intab" data-live="inv">${INF.map((f,fi)=>`<div class="inrow"><b>${f}</b><div>${ids.map(id=>{const s=d.A[id][fi],k=id+':'+fi,rj=(d.rj[k]||[]),bad=s&&!inOk(s,d.l);return `<button class="inc${!s?' em':''}${bad?' bad':''}${rj.includes(ME.pid)?' rj':''}" ${s&&!bad&&id!==ME.pid&&inGame()?`data-do="inrj" data-o="${esc(id)}" data-f="${fi}"`:'disabled'}>${avSvg(avOf(id),'')}<span>${s?esc(s):'—'}</span>${rj.length?`<em>${rj.length}✗</em>`:''}</button>`}).join('')}</div></div>`).join('')}</div>${hb([['skip','احسب النقاط','k']],'راجعوا…')}`},
+ ins:()=>{const d=S.d,r=d.res,ids=Object.keys(d.A).sort((a,b)=>(r.sc[b]||0)-(r.sc[a]||0));const L={u:'مختلف',d:'مكرر',e:'فاضي',w:'حرف غلط',r:'مرفوض'};return `${top()}<div class="inl sm"><small>نتيجة الحرف</small><b class="d">${d.l}</b></div><div class="intab res">${INF.map((f,fi)=>`<div class="inrow"><b>${f}</b><div>${ids.map(id=>{const[p,st]=r.cell[id+':'+fi];return `<span class="inc st-${st}">${avSvg(avOf(id),'')}<span>${d.A[id][fi]?esc(d.A[id][fi]):'—'}</span><em>${p?'+'+p:L[st]}</em></span>`}).join('')}</div></div>`).join('')}</div>${board(1)}${nextBar('الحرف الجاي')}`}
+};
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.inf!=null&&INDR){INDR.f[+t.dataset.inf]=t.value;clearTimeout(INDR.t);INDR.t=setTimeout(()=>{try{actQ({dr:INDR.f.slice()})}catch(_){}},700)}});
+
+/* ---------- أعلى ولا أقل؟ ---------- */
+const SUITS=['♠','♥','♦','♣'],RANKS=['','','2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+const pcard=(c,cls='')=>c==null?`<div class="pcard back ${cls}"><i></i></div>`:`<div class="pcard ${cls} ${c.s===1||c.s===2?'red':''}"><b>${RANKS[c.r]}</b><i>${SUITS[c.s]}</i><b class="bt">${RANKS[c.r]}</b></div>`;
+GAMES.hilo={t:'أعلى ولا أقل؟',c:'#9B2226',tc:'#fff',min:2,m:0,art:ART.hilo,s:'الورقة الجاية أعلى ولا أقل؟ الغلط يطلعك.',
+ r:['تنكشف ورقة على الطاولة. الآس هو الأعلى، و2 هو الأدنى.','توقّع: الورقة الجاية «أعلى» ولا «أقل»؟ الصح +20 والغلط يطلعك.','إذا تساوت الورقتين، أو غلطوا كلهم نفس الجولة، ينجو الكل. آخر صامد ياخذ +300.'],
+ start(){const deck=[];for(let s=0;s<4;s++)for(let r=2;r<=14;r++)deck.push({r,s});X={deck:shuffle(deck),i:1};H.d={al:pids(),cur:X.deck[0],rd:0,hist:[X.deck[0]]};this.round()},
+ round(){const d=H.d;d.rd++;d.res=null;go('hlg',{need:d.al.slice(),ms:12000})},
+ $hlg(){const d=H.d,nx=X.deck[X.i++],g={};for(const id of d.al){const x=ans(id);g[id]=x==='h'||x==='l'?x:null}const tie=nx.r===d.cur.r,ok=id=>tie||(g[id]==='h'&&nx.r>d.cur.r)||(g[id]==='l'&&nx.r<d.cur.r);let out=d.al.filter(id=>!ok(id));if(out.length===d.al.length)out=[];for(const id of d.al)if(!out.includes(id)&&g[id])H.sc[id]+=20;d.res={prev:d.cur,nx,g,out,tie};d.cur=nx;d.hist.push(nx);d.al=d.al.filter(id=>!out.includes(id));if(d.al.length<=1||X.i>=X.deck.length||d.rd>=20){d.win=d.al.slice();for(const id of d.al)H.sc[id]+=300}go('hlr')},
+ next(){if(H.ph!=='hlr')return;if(H.d.win)return go('final');this.round()}
+};
+VS.hilo={
+ hlg:()=>{const d=S.d,me=d.al.includes(ME.pid),v=my();return `${top()}<div class="skhead"><small>الورقة ${d.rd}</small><span class="skdone">باقي ${d.al.length}</span></div>${tmr()}<div class="hltab">${pcard(d.cur,'big')}<div class="hlq">${pcard(null,'big ghost')}</div></div><div class="hlh">${d.hist.slice(-7,-1).map(c=>pcard(c,'mini')).join('')}</div>${inGame()&&me?(v===undefined?`<div class="hlb"><button class="btn hl up" data-a="h">▲ أعلى</button><button class="btn hl dn" data-a="l">▼ أقل</button></div>`:answered(v==='h'?'قلت أعلى… ننتظر':'قلت أقل… ننتظر')):`<p class="hint">${me?'':'طلعت… تتفرج'}</p>`}${doneRow()}${skipBar()}`},
+ hlr:()=>{const d=S.d,r=d.res;return `${top()}<div class="hltab rv">${pcard(r.prev,'big')}<span class="hlvs d">${r.tie?'=':r.nx.r>r.prev.r?'▲':'▼'}</span>${pcard(r.nx,'big flipin')}</div><h2 class="d h2">${r.tie?'تعادل! الكل ينجو':r.out.length?'طاحوا: '+r.out.map(id=>esc(nm(id))).join('، '):'كلكم صح!'}</h2><div class="hlres">${Object.keys(r.g).map(id=>`<span class="${r.out.includes(id)?'out':''}">${avSvg(avOf(id),'')}<b>${r.g[id]==='h'?'▲':r.g[id]==='l'?'▼':'—'}</b></span>`).join('')}</div>${d.win?`<h2 class="d h2">🏆 ${d.win.length?d.win.map(id=>esc(nm(id))).join(' و '):'ما بقى أحد'}</h2>`:''}${board(1)}${hb([['g:next',d.win?'النتيجة النهائية':'الورقة الجاية']])}`}
+};
+
+/* ---------- ضد التيار ---------- */
+const WCOL=['#E5432D','#2D4FD6','#F7B32B','#3E8E41','#7B2CBF','#F27BA6'],WSH=['●','▲','■','◆','★','⬟'];
+const wheelSvg=k=>`<svg viewBox="-110 -110 220 220" class="whs">${Array.from({length:k},(_,i)=>{const a=(i*360/k-90)*Math.PI/180,b=((i+1)*360/k-90)*Math.PI/180,m=((i+.5)*360/k-90)*Math.PI/180,lg=360/k>180?1:0;return `<path d="M0 0L${(100*Math.cos(a)).toFixed(1)} ${(100*Math.sin(a)).toFixed(1)}A100 100 0 ${lg} 1 ${(100*Math.cos(b)).toFixed(1)} ${(100*Math.sin(b)).toFixed(1)}Z" fill="${WCOL[i]}" stroke="#1D1510" stroke-width="4"/><text x="${(62*Math.cos(m)).toFixed(1)}" y="${(62*Math.sin(m)+9).toFixed(1)}" text-anchor="middle" font-size="28" fill="#fff" stroke="#1D1510" stroke-width="1.5">${WSH[i]}</text>`}).join('')}<circle r="16" fill="#FFF8EA" stroke="#1D1510" stroke-width="4"/></svg>`;
+GAMES.wheel={t:'ضد التيار',c:'#118AB2',tc:'#fff',min:2,m:0,art:ART.wheel,s:'اختر قسم من العجلة… وتمنّ ما توقف عندك.',
+ r:['العجلة فيها من 2 لين 6 أقسام ملونة، وتقل كل ما طلع لاعبين.','اختر قسم بسرّك، وبعدين تدور العجلة وتوقف على قسم عشوائي. اللي اختار هالقسم يطلع.','إذا الكل كان عليه، أو محد اختاره، ينجون كلهم. كل جولة تنجو فيها +30، وآخر صامد +300.'],
+ start(){H.d={al:pids(),rd:0};X={};this.round()},
+ round(){const d=H.d;d.rd++;d.k=Math.max(2,Math.min(6,d.al.length));d.res=null;go('wpk',{need:d.al.slice(),ms:15000})},
+ $wpk(){const d=H.d,pk={};for(const id of d.al){const x=ans(id);pk[id]=Number.isInteger(x)&&x>=0&&x<d.k?x:rnd(d.k)}const s=rnd(d.k),on=d.al.filter(id=>pk[id]===s),out=on.length===d.al.length||!on.length?[]:on;d.res={pk,s,out,rot:360*6+(360-(s+.5)*360/d.k)+(Math.random()-.5)*(300/d.k)};for(const id of d.al)if(!out.includes(id))H.sc[id]+=30;d.al=d.al.filter(id=>!out.includes(id));if(d.al.length<=1){d.win=d.al.slice();for(const id of d.al)H.sc[id]+=300}d.t0=Date.now()+600;go('wsp',{ms:6200})},
+ $wsp(){go('wrs')},
+ next(){if(H.ph!=='wrs')return;if(H.d.win||H.d.rd>=25)return go('final');this.round()}
+};
+VS.wheel={
+ wpk:()=>{const d=S.d,me=d.al.includes(ME.pid),v=my();return `${top()}<div class="skhead"><small>الجولة ${d.rd}</small><span class="skdone">باقي ${d.al.length}</span></div>${tmr()}<div class="whw"><div class="whp"></div>${wheelSvg(d.k)}</div><h2 class="d h2">${inGame()&&me?(v===undefined?'اختر قسمك بسرّك':'اخترت '+WSH[v]):'تتفرج…'}</h2>${inGame()&&me&&v===undefined?`<div class="whb">${Array.from({length:d.k},(_,i)=>`<button class="whc" style="--c:${WCOL[i]}" data-a="${i}" data-n="1">${WSH[i]}</button>`).join('')}</div>`:''}${doneRow()}${skipBar()}`},
+ wsp:()=>{const d=S.d;return `${top()}<div class="skhead"><small>الجولة ${d.rd}</small><span class="skdone">تدور…</span></div><div class="whw big"><div class="whp"></div><div class="whr" data-rot="${d.res.rot}" data-t0="${d.t0}">${wheelSvg(d.k)}</div></div><div class="whpk">${Object.keys(d.res.pk).map(id=>`<span style="--c:${WCOL[d.res.pk[id]]}">${avSvg(avOf(id),'')}<b>${WSH[d.res.pk[id]]}</b></span>`).join('')}</div>`},
+ wrs:()=>{const d=S.d,r=d.res;return `${top()}<div class="whw"><div class="whp"></div><div class="whr done" style="transform:rotate(${r.rot}deg)">${wheelSvg(d.k)}</div></div><h2 class="d h2">وقفت على ${WSH[r.s]} — ${r.out.length?'طاحوا: '+r.out.map(id=>esc(nm(id))).join('، '):'نجيتوا كلكم!'}</h2>${d.win?`<h2 class="d h2">🏆 ${d.win.length?d.win.map(id=>esc(nm(id))).join(' و '):'ما بقى أحد'}</h2>`:''}${board(1)}${hb([['g:next',d.win?'النتيجة النهائية':'الجولة الجاية']])}`}
+};
+function wheelHook(){const el=document.querySelector('.whr[data-rot]:not(.done)');if(!el||el._on)return;el._on=1;const rot=+el.dataset.rot,t0=+el.dataset.t0,dl=Math.max(0,t0-hnow());el.style.transition='none';el.style.transform='rotate(0deg)';setTimeout(()=>{el.style.transition='transform 4.6s cubic-bezier(.12,.6,.1,1)';el.style.transform=`rotate(${rot}deg)`;snd('swoosh')},dl+30)}
+
+/* ---------- تخمين الحروف ---------- */
+const HGK='ابتثجحخدذرزسشصضطظعغفقكلمنهوية'.split('').concat(['ى','ء']);
+const hgNorm=c=>c.replace(/[أإآ]/,'ا').replace('ى','ي').replace('ؤ','و').replace('ئ','ي');
+let HGS=null;
+GAMES.hang={t:'تخمين الحروف',c:'#6A3FD1',tc:'#fff',min:2,m:0,art:ART.hang,s:'نفس الكلمة عند الكل… خمّن حروفها قبل تخلص قلوبك.',
+ r:['الكل يحل نفس الكلمة على جواله بنفس اللحظة. اضغط الحروف من لوحة المفاتيح.','الحرف الغلط يكسر قلب، ومعك 6 قلوب بس.','تحلها = 300 ناقص 35 لكل غلطة، وأسرع واحد يحلها ياخذ +50 زيادة.'],
+ start(){X={L:fresh(RVL,RVL.map((_,i)=>i),Math.min(RVL.length,8))};H.d={i:0,n:NR(5)};this.round()},
+ round(){const d=H.d,it=RVL[X.L[d.i%X.L.length]];X.w=it.w;d.cat=it.c;d.len=[...it.w.replace(/\s/g,'')].length;d.res=null;d.pr={};X.kk={};H.sec={};for(const id of pids())H.sec[id]=enc({w:it.w},id);d.t0=Date.now();go('hg',{need:pids(),ms:75000})},
+ '@hg'(){const d=H.d;let ch=false;for(const id of pids()){const a=aOf(id);if(a&&a.x&&a.x.p!=null&&a.k>(X.kk[id]||0)){X.kk[id]=a.k;d.pr[id]=[Math.min(d.len,+a.x.p||0),Math.min(6,+a.x.m||0)];ch=true}}if(ch)commit()},
+ $hg(){const d=H.d,ids=pids(),r={};let fast=null,ft=1e15;for(const id of ids){const x=ans(id);if(x&&x.ok){const p=Math.max(60,300-35*(+x.m||0));r[id]={ok:1,m:+x.m||0,t:+x.t||0,p};if((+x.t||1e14)<ft){ft=+x.t;fast=id}}else r[id]={ok:0,m:x?+x.m||6:null,p:0}}if(fast)r[fast].p+=50;for(const id in r)H.sc[id]+=r[id].p;d.res={w:X.w,r,fast};H.sec={};go('hgr')},
+ next(){if(H.d.i<H.d.n-1){H.d.i++;this.round()}else go('final')}
+};
+VS.hang={
+ hg:()=>{const d=S.d,s=sec()||{},w=s.w||'';if(!HGS||HGS.r!==S.r)HGS={r:S.r,g:[],m:0,done:my()!==undefined};const L=[...w.replace(/\s/g,'')],shown=L.map(c=>HGS.g.includes(hgNorm(c))),solved=L.length&&shown.every(Boolean);return `${top()}<div class="skhead"><small>${rlab()} · ${esc(d.cat)}</small><span class="skdone">${d.len} حروف</span></div>${tmr()}<div class="hgw" data-live="hgw"><div class="hglives">${Array.from({length:6},(_,i)=>`<i class="${i<HGS.m?'br':''}">♥</i>`).join('')}</div><div class="hgword">${L.map((c,i)=>`<b class="${shown[i]?'on':''}">${shown[i]?c:''}</b>`).join('')}</div>${HGS.done||!inGame()?`<p class="hgmsg d">${solved?'حليتها! 🎉':HGS.m>=6?'خلصت قلوبك 💔':'تتفرج…'}</p>`:`<div class="hgk">${HGK.map(k=>{const u=HGS.g.includes(k),hit=u&&L.some(c=>hgNorm(c)===k);return `<button class="hgkey${u?(hit?' hit':' miss'):''}" data-do="hgk" data-k="${k}" ${u?'disabled':''}>${k}</button>`}).join('')}</div>`}</div><div class="hgpr" data-live="hgpr">${Object.keys(d.pr||{}).map(id=>{const[p,m]=d.pr[id];return `<span>${avSvg(avOf(id),'')}<i style="--p:${(p/d.len*100).toFixed(0)}%"></i><em>${'♥'.repeat(Math.max(0,6-m))}</em></span>`}).join('')}</div>${skipBar()}`},
+ hgr:()=>{const d=S.d,r=d.res,ids=Object.keys(r.r).sort((a,b)=>r.r[b].p-r.r[a].p);return `${top()}<div class="rvrev"><small>الكلمة كانت</small><div class="rvls">${[...r.w.replace(/\s/g,'')].map((c,i)=>`<b class="d" style="animation-delay:${i*.1}s;background:#6A3FD1">${c}</b>`).join('')}</div><span class="d">${esc(r.w)}</span></div><div class="card skres">${ids.map((id,k)=>{const x=r.r[id];return `<div class="row" style="animation-delay:${k*.06}s">${avS(id)}<span>${esc(nm(id))}${id===r.fast?' ⚡':''}</span><small class="skv">${x.ok?`حلها · ${x.m} غلط`:'ما حلها'}</small>${x.p?`<b class="plus">+${x.p}</b>`:'<b>0</b>'}</div>`}).join('')}</div>${board(1)}${nextBar('الكلمة الجاية')}`}
+};
+function hgKey(k){if(!S||S.ph!=='hg'||!HGS||HGS.done||HGS.r!==S.r)return;const s=sec()||{},L=[...(s.w||'').replace(/\s/g,'')];if(HGS.g.includes(k))return;HGS.g.push(k);const hit=L.some(c=>hgNorm(c)===k);if(!hit){HGS.m++;vib(60);asfx('hit')}else{snd('flip');vib(10)}const p=L.filter(c=>HGS.g.includes(hgNorm(c))).length,solved=p===L.length;if(solved||HGS.m>=6){HGS.done=true;if(solved){asfx('perfect');confetti(30)}answer({ok:solved?1:0,m:HGS.m,t:hnow()})}else{actQ({p,m:HGS.m});force=true;render()}}
+
+Object.assign(LBL,{tqp:'اختاروا',tqa:'السؤال',tqr:'النتيجة',tpk:'اختر تمرة',trv:'الكشف',nr:'',nrr:'الأقرب',inw:'',inv:'المراجعة',ins:'النتيجة',hlg:'',hlr:'الكشف',wpk:'',wsp:'',wrs:'النتيجة',hg:'',hgr:'النتيجة'});
 
 const SKCOL=[['أحمر','#E5432D'],['أزرق','#2D4FD6'],['أخضر','#06A77D'],['أصفر','#F7B32B'],['بنفسجي','#6A3FD1'],['برتقالي','#F28C28']];
 const skIcon=(e,bg)=>`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="${bg}" stroke="#1D1510" stroke-width="4"/><text x="60" y="78" font-size="52" text-anchor="middle">${e}</text></svg>`;
@@ -5047,6 +5305,8 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.datas
  if(f==='hid'){const v=$('#hg').value.trim();if(!v)return;if(((S.d.w||{})[ME.pid]||0)>=3)return toast('خلصت محاولاتك');act({g:v});$('#hg').value=''}
  if(f==='ms'){const v=($('#msi').value||'').trim();if(v)answer({g:v})}
  if(f==='drg'){const i=$('#drg'),v=i.value.trim();if(!v)return;act({g:v});i.value='';i.focus()}
+ if(f==='tqg'){const i=$('#tqg'),v=(i.value||'').trim();if(!v)return;act({g:v});i.value='';snd('tap');return}
+ if(f==='inw'){const fs=[...document.querySelectorAll('[data-inf]')].map(x=>x.value.trim());answer({f:fs,stop:1});return}
  if(f==='oqa'){const v=($('#oqa').value||'').trim();if(v)answer(v.slice(0,40));return}
  if(f==='rvg'){const i=$('#rvg'),v=(i.value||'').trim();if(!v)return;act({g:v});i.value='';snd('tap');return}
  if(f==='bzg'){const v=($('#bzg').value||'').trim();if(v)answer({g:v})}
