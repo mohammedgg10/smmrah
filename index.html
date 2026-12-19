@@ -842,8 +842,15 @@ button,.btn,.chip,[data-a],[data-h]{-webkit-tap-highlight-color:transparent}
 </style>
 <style>
 /* ---------- ملاءمة الشاشة: كل شي يبان بدون سحب ---------- */
-body.fit{overflow:hidden;height:var(--vh,100dvh)}html:has(body.fit){overflow:hidden}
-body.fit #app{height:var(--vh,100dvh);min-height:0;overflow:hidden}
+body.fit{overflow:hidden;height:var(--vh,100dvh);height:min(var(--vh,100dvh),100dvh)}html:has(body.fit){overflow:hidden}
+body.fit #app{height:var(--vh,100dvh);height:min(var(--vh,100dvh),100dvh);min-height:0;overflow:hidden}
+body.fit.kb #app{height:var(--vh)}
+body.fit #app>.stage{flex:1 1 0;min-height:0}
+body.fit .stage>.tlist{flex:1 1 0!important;min-height:0;overflow-y:auto;grid-auto-rows:minmax(26px,1fr)!important;gap:4px;margin:0;scrollbar-width:none}body.fit .stage>.tlist .ti{min-height:0;padding-block:1px}
+.stage.lists>.q .qt,.stage.lists>.card.q .qt{font-size:clamp(17px,min(5vw,3.2vh),26px)!important;line-height:1.35}.stage.lists>.q{padding:10px 14px}
+body.kb .stage>:is(.tlist,.fboard,.hints,.majo,.qz,.dist,.hclues,.f7rows,.mgrid){flex:1 1 0!important;min-height:0!important;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+body.kb .tfeed{margin:0;font-size:12px;max-height:2.6em;overflow:hidden}
+body.kb .stage>form{flex:none;position:sticky;bottom:0;z-index:3}
 body.fit .stage{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:clip;gap:10px;padding-bottom:4px;scrollbar-width:none;overscroll-behavior:contain}
 body.fit .stage::-webkit-scrollbar{display:none}
 body.fit .stage .qt{font-size:clamp(19px,min(8vw,4.4vh),40px)}
@@ -2569,7 +2576,7 @@ function setVH(){const h=Math.round(VV?VV.height:window.innerHeight),t=Math.roun
  const de=document.documentElement.style;de.setProperty('--vh',h+'px');de.setProperty('--vvt',t+'px');
  const kb=typing&&(h<window.innerHeight*0.8||(window.screen&&h<window.screen.height*0.62)||h<640);document.body.classList.toggle('kb',!!(kb&&document.body.classList.contains('fit')))}
 if(VV){VV.addEventListener('resize',setVH);VV.addEventListener('scroll',setVH)}window.addEventListener('resize',setVH);
-document.addEventListener('focusin',()=>{setTimeout(setVH,60);setTimeout(setVH,350)});document.addEventListener('focusout',()=>setTimeout(setVH,120));
+document.addEventListener('focusin',e=>{setTimeout(setVH,60);setTimeout(()=>{setVH();try{const t=e.target;if(t&&t.matches&&t.matches('input')){const st=t.closest('.stage');if(st)st.scrollTop=st.scrollHeight}}catch(_){}},380)});document.addEventListener('focusout',()=>setTimeout(setVH,120));
 setVH();
 try{document.getElementById('app').addEventListener('scroll',e=>{if(document.body.classList.contains('fit')&&e.target.scrollTop)e.target.scrollTop=0});window.addEventListener('scroll',()=>{if(document.body.classList.contains('fit')&&window.scrollY&&!document.body.classList.contains('kb'))window.scrollTo(0,0)})}catch(e){}
 let WL=null;async function wake(){try{if(navigator.wakeLock&&!WL&&document.visibilityState==='visible'){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null})}}catch(e){}}
