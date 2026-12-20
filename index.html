@@ -1096,6 +1096,77 @@ body.fit .stage>.dlw{flex:1 1 auto;min-height:0;justify-content:center}
 .shmine{display:flex;flex-direction:column;align-items:center;gap:3px}
 .shmine .shg{width:min(46vw,170px,22vh)}
 .shw2{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;text-align:center}.shw2 .shg{width:100%}
+.tli{width:100%;height:100%;overflow:visible}
+.tli *{fill:none;stroke:#1D1510;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.tli .r{fill:#E5432D}.tli .o{fill:#F28C28}.tli .y{fill:#FFC93C}.tli .g{fill:#3FA34D}.tli .l{fill:#9ADB8A}.tli .b{fill:#3D7DD8}.tli .c{fill:#9BD8F5}.tli .p{fill:#8E5BD6}.tli .m{fill:#F7A1B8}.tli .n{fill:#9C6644}.tli .t{fill:#EBC898}.tli .k{fill:#1D1510}.tli .w{fill:#FFF8EA}.tli .s{fill:#BCC2CE}.tli .au{fill:#E7B43A}
+.tli .tn{fill:#1D1510;stroke:none;font:28px Lalezar,system-ui,sans-serif}
+/* ---------- طلاسم ---------- */
+.tlbw,.stage>.tlb{position:relative;width:100%;background:radial-gradient(120% 90% at 30% 20%,#3A7550 0,#2C5E3F 45%,#22492F 100%);border:7px solid #9C6644;border-radius:18px;box-shadow:inset 0 0 0 2px #00000033,inset 0 0 40px #0005,0 5px 0 var(--ink);padding:10px 10px 8px;outline:2px solid var(--ink);outline-offset:0}
+.tlbw .tlb{background:none;border:0;padding:0;box-shadow:none}
+.tlb{display:flex;flex-direction:column;gap:9px;color:#FFF8EA}
+.stage>.tlb{padding:10px}
+.tlrow{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:8px;padding:4px 6px;border-radius:12px;border:2px dashed transparent;transition:.2s}
+.tlrow+.tlrow{border-top:2px dashed #FFF8EA22;border-radius:0 0 12px 12px}
+.tlb.ed .tlrow{cursor:pointer}.tlb.ed .tlrow.on{border:2px dashed #FFD23F;background:#FFD23F14;border-radius:12px}
+.tlpin{display:flex;align-items:center;gap:6px;font:15px Lalezar,sans-serif;color:#FFF8EA;white-space:nowrap}
+.tlpin i{width:16px;height:16px;flex:0 0 16px;border-radius:50%;background:var(--pc);border:2px solid #FFF8EA;box-shadow:0 2px 0 #0006,inset -2px -2px 0 #0003}
+.tlcs{display:flex;flex-wrap:wrap;gap:8px;min-height:54px;align-items:center}
+.tlc{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;width:62px;padding:8px 4px 4px;background:#FFF8EA;color:var(--ink);border-radius:7px;border:0;box-shadow:0 3px 0 #0006,0 0 0 1.5px #1D151033;transform:rotate(calc((var(--j,0) - 1) * 2.2deg));animation:tlin .38s cubic-bezier(.3,1.6,.5,1) both;font:inherit}
+.tlc:nth-child(even){transform:rotate(calc(var(--j,1) * -1.8deg + 1deg))}
+@keyframes tlin{0%{transform:translateY(-14px) scale(.6) rotate(-10deg);opacity:0}}
+.tlb .tlc::before{content:'';position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--pc,#E5432D);border:2px solid #1D1510;box-shadow:inset -2px -2px 0 #0003}
+.tlc i{display:block;width:40px;height:40px}
+.tlc b{font-size:11px;font-weight:800;line-height:1.15;text-align:center;max-width:100%}
+.tlph{display:grid;place-items:center;width:46px;height:54px;border:2px dashed #FFF8EA66;border-radius:7px;color:#FFF8EA99;font:22px Lalezar,sans-serif}
+.tlb.ed .tlc{cursor:pointer}.tlb.ed .tlc::after{content:'×';position:absolute;top:-7px;inset-inline-start:-7px;width:17px;height:17px;border-radius:50%;background:#1D1510;color:#fff;font:700 13px/17px system-ui;opacity:.85}
+.tlme .tlc{width:52px;padding-top:7px}.tlme .tlc i{width:32px;height:32px}.tlme .tlc b{font-size:10px}.tlme .tlcs{min-height:46px;gap:7px}.tlme .tlph{height:46px;width:40px}
+.tlinfo{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;font-weight:800}
+.tllv{background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:1px 12px;font:14px Lalezar,sans-serif}
+.tllv.l0{background:#9BD8F5}.tllv.l1{background:#FFD23F}.tllv.l2{background:#F48A7A}
+.tlex{display:flex;align-items:center;gap:6px;white-space:nowrap}.tlex .av{width:30px;height:30px;display:inline-block}.tlex .av svg{width:100%;height:100%}.tllv{white-space:nowrap}.tlinw{width:100%}
+.tlword{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:#FFF8EA;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:4px 14px;box-shadow:0 4px 0 var(--ink);transform:rotate(-1deg)}
+.tlword small{font-weight:800;opacity:.7}.tlword b{font-size:clamp(22px,7vw,32px);line-height:1.2}
+.tllast{position:absolute;top:-16px;left:50%;transform:translateX(-50%);z-index:3;background:#FFD23F;color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:0 14px;font-size:15px;white-space:nowrap;animation:tlpul 1s ease-in-out infinite}
+@keyframes tlpul{50%{transform:translateX(-50%) scale(1.07)}}
+.tlfeed{display:flex;gap:6px;overflow-x:auto;width:100%;padding:3px 2px 6px;scrollbar-width:none}
+.tlfeed::-webkit-scrollbar{display:none}
+.tlg{flex:0 0 auto;display:flex;align-items:center;gap:5px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:2px 10px 2px 4px;font:inherit;font-weight:800;box-shadow:0 2px 0 var(--ink);animation:pop .3s both}
+.tlg .av{width:24px;height:24px}.tlg b{font-size:14px}
+.tlg em{font-style:normal;font-size:11px;background:#FFD23F;border:1.5px solid var(--ink);border-radius:999px;padding:0 6px;transform:rotate(-4deg)}
+.tlg.nr{background:#FFF1B8}.tlg.ok{background:#3FA34D;color:#fff}.tlg.ok em{background:#fff;color:#2C5E3F}
+button.tlg{cursor:pointer}
+.tlg0{font-size:13px;opacity:.85;padding:4px 6px;white-space:normal}
+.tlpalw{width:100%;display:flex;flex-direction:column;gap:6px;min-height:0}
+.tltabs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.tltabs::-webkit-scrollbar{display:none}
+.tltab{flex:0 0 auto;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:999px;padding:3px 12px;font:14px Lalezar,sans-serif;cursor:pointer}
+.tltab.on{background:#FFD23F;box-shadow:0 3px 0 var(--ink);transform:translateY(-1px)}
+.tlpal{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:9px 7px;overflow-y:auto;padding:8px 4px 10px;background:#00000026;border-radius:14px;max-height:42vh}
+.tlpal .tlc{width:auto;transform:none;animation:none;cursor:pointer;transition:transform .12s}
+.tlpal .tlc:active{transform:scale(.92)}
+.tlpal .tlc.on{box-shadow:0 0 0 3px #FFD23F,0 3px 0 #0006;background:#FFF4C9}
+.tlpal .tlc.on::after{content:'✓';position:absolute;top:-6px;inset-inline-end:-6px;width:18px;height:18px;border-radius:50%;background:#3FA34D;color:#fff;font:700 12px/18px system-ui;border:1.5px solid #1D1510}
+.tlform{display:flex;gap:8px;width:100%}.tlform input{flex:1;min-width:0}
+.tlsolved{width:100%;text-align:center;background:#3FA34D;color:#fff;border:3px solid var(--ink);border-radius:14px;padding:8px;font-size:22px;box-shadow:0 4px 0 var(--ink)}
+.tlsolved small{display:block;font:600 13px system-ui;opacity:.9}
+.tlhead{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.tlhead h2{margin:0}.tlhead p{margin:0;opacity:.85}
+.tlpick{display:flex;justify-content:center;gap:12px;width:100%;margin-top:8px}
+.tlpk{position:relative;flex:1;max-width:120px;aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#FFF8EA;color:var(--ink);border:3px solid var(--ink);border-radius:12px;box-shadow:0 5px 0 var(--ink);transform:rotate(calc((var(--k) - 1) * 4deg));animation:tlin .45s calc(var(--k)*.08s) cubic-bezier(.3,1.6,.5,1) both;cursor:pointer;font:inherit}
+.tlpk .tlpin{position:absolute;top:-10px}.tlpk .tlpin i{width:20px;height:20px}
+.tlpk b{font-size:46px;line-height:1;color:#1D151055}.tlpk em{font:22px Lalezar,sans-serif;font-style:normal}.tlpk small{font-weight:800;opacity:.75}
+.tlpk:active{transform:scale(.95)}
+.tlrev{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.tlrev b{font-size:clamp(30px,9vw,44px);line-height:1.2;padding:2px 24px;background:#FFF8EA;color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 var(--ink);transform:rotate(-2deg);animation:tlin .5s cubic-bezier(.3,1.6,.5,1) both;margin:4px 0 6px}
+.tlsmb{padding:6px 8px}.tlsmb .tlb{gap:4px}.tlsmb .tlrow{padding:2px 4px}.tlsmb .tlcs{min-height:0;gap:6px}.tlsmb .tlc{width:44px;padding:6px 2px 2px}.tlsmb .tlc i{width:26px;height:26px}.tlsmb .tlc b{font-size:9px}.tlsmb .tlph{display:none}
+body.fit .stage>.tlbw.tlsmb{flex:0 0 auto;overflow:visible}
+.tlrev p{margin:0;font-weight:800}.tlexr{background:#FFF4C9}
+body.fit .stage>.tlbw{flex:1 1 0;min-height:0;overflow:auto}
+body.fit .stage>.tlbw.tlme{flex:0 1 auto;max-height:36%;overflow:auto}
+body.fit .stage>.tlpalw{flex:1 1 0}
+body.fit .stage>.tlpalw .tlpal{flex:1 1 0;max-height:none;min-height:90px}
+body.fit .stage>.tlb{flex:0 1 auto;overflow:auto;min-height:0}
+body.kb .stage>.tlbw{flex:1 1 0;min-height:0;overflow:auto}
+
 /* ---------- ألعاب الصور ---------- */
 .imload{flex:1;display:grid;place-content:center;justify-items:center;gap:14px}.imsp{width:64px;height:64px;border-radius:50%;border:7px solid rgba(29,21,16,.15);border-top-color:var(--ink);animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .imw{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:8px;justify-content:center}
@@ -4702,7 +4773,7 @@ function rvHook(){const el=document.querySelector('.rvw[data-t0]');if(!el||el._o
   if(k>=len&&last<len){last=len;stT.textContent='خلصت الحروف! وش الكلمة؟';el.classList.add('end');clearInterval(it)}},40)}
 
 Object.assign(LBL,{oqw:'سؤالك',oqv:'التصويت',oqr:'الغريب',cnt:'',cnr:'النتيجة',cup:'',cur:'النتيجة',rv:'',rvr:'النتيجة'});
-function g4Hooks(){cntHook();cupHook();rvHook();imHook();wheelHook()}
+function g4Hooks(){cntHook();cupHook();rvHook();imHook();wheelHook();tlMark()}
 
 /* ================= دفعة لعبتين ١: ألعاب الجمعات ================= */
 const svgA=(inner,bg)=>`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="${bg}" stroke="#1D1510" stroke-width="4"/><g stroke="#1D1510" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${inner}</g></svg>`;
@@ -5016,6 +5087,267 @@ duelGame('chess',{t:'شطرنج',c:'#3A3A3A',n:2,tm:40000,cap:300,th:['#141414',
  view(d,o){const s=d.s,fl=o.p===1,sel=selOf(),col=o.p===1?'b':'w',mv=o.mine?chLegal(s,col):[],from=new Set(mv.map(m=>Math.floor(m/100))),idx=[...Array(64).keys()];if(fl)idx.reverse();const kc=s.chk?s.b.indexOf((d.pl.indexOf(d.turn)?'b':'w')+'K'):-1;return `<div class="ch8">${idx.map(i=>{const x=s.b[i],r=Math.floor(i/8),c=i%8,isF=from.has(i),isT=sel&&sel.to.includes(i);return `<button class="chc${(r+c)%2?' dk':''}${isT?(x?' tox':' to'):''}${sel&&sel.f===i?' sel':''}${d.lm!=null&&(Math.floor(d.lm/100)===i||d.lm%100===i)?' lm':''}${kc===i?' inchk':''}" ${o.mine&&(isF||isT)?`data-do="sel" data-sq="${i}"`:'disabled'}>${x?`<i class="chp ${x[0]}">${CHG[x[1]]}\uFE0E</i>`:''}</button>`}).join('')}</div>`}});
 function chAttack(s,col){const k=s.b.indexOf(col+'K');return chAtt(s.b,k,col==='w'?'b':'w')}
 GAMES.chess._legal=(s,p)=>chLegal(s,p?'b':'w');
+
+/* ---------- طلاسم: مكتبة الصور ---------- */
+const TLCAT=[['n','أنواع'],['v','صفات'],['o','أشياء'],['p','أماكن'],['a','أفعال'],['m','ألوان ومواد'],['s','رموز وأرقام']];
+const TLI={
+/* أنواع */
+food:['أكل','n','<path d="M13 7v9a4 4 0 0 0 8 0V7M17 7v34"/><path class="s" d="M31 41V7c5 2 7 9 6 17h-6"/>'],
+drink:['شراب','n','<path class="c" d="M13 14h22l-3 28H16z"/><path class="b" d="M15.2 25h17.6l-1.4 17H16.6z"/><path d="M27 14l4-9h6"/>'],
+animal:['حيوان','n','<ellipse class="n" cx="24" cy="31" rx="9" ry="8"/><circle class="n" cx="11" cy="21" r="4"/><circle class="n" cx="18" cy="12" r="4"/><circle class="n" cx="30" cy="12" r="4"/><circle class="n" cx="37" cy="21" r="4"/>'],
+plant:['نبات','n','<path class="r" d="M15 30h18l-3 12H18z"/><path d="M24 30V18"/><path class="g" d="M24 21c-9 0-12-7-12-10 7 0 12 3 12 10zM24 19c0-8 5-11 12-11 0 6-4 11-12 11z"/>'],
+place:['مكان','n','<path class="r" d="M24 44s13-13 13-23a13 13 0 0 0-26 0c0 10 13 23 13 23z"/><circle class="w" cx="24" cy="21" r="5"/>'],
+bldg:['مبنى','n','<rect class="b" x="10" y="10" width="17" height="32"/><rect class="c" x="27" y="22" width="12" height="20"/><path d="M14 16h3M20 16h3M14 22h3M20 22h3M14 28h3M20 28h3M14 34h3M20 34h3M31 28h4M31 34h4M5 42h38"/>'],
+person:['شخص','n','<circle class="t" cx="24" cy="15" r="7"/><path class="b" d="M10 42c0-9 6-14 14-14s14 5 14 14z"/>'],
+people:['ناس','n','<circle class="t" cx="13" cy="17" r="5"/><circle class="t" cx="35" cy="17" r="5"/><path class="g" d="M4 38c0-7 4-11 9-11s9 4 9 11zM26 38c0-7 4-11 9-11s9 4 9 11z"/><circle class="t" cx="24" cy="14" r="6"/><path class="b" d="M12 42c0-9 5-14 12-14s12 5 12 14z"/>'],
+baby:['طفل','n','<circle class="t" cx="24" cy="23" r="14"/><path d="M22 9c-1 3 3 4 4 2"/><circle class="k" cx="19" cy="22" r="1.8"/><circle class="k" cx="29" cy="22" r="1.8"/><circle class="m" cx="24" cy="31" r="3.5"/><circle class="m" cx="14" cy="27" r="2" style="stroke:none"/><circle class="m" cx="34" cy="27" r="2" style="stroke:none"/>'],
+job:['مهنة','n','<rect class="n" x="6" y="15" width="36" height="25" rx="4"/><path d="M18 15v-4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M6 25h36"/><rect class="y" x="21" y="22" width="6" height="6" rx="1"/>'],
+tool:['أداة','n','<path class="n" d="M22 20l5 5-14 15a3 3 0 0 1-5-5z"/><path class="s" d="M19 11l9-6 13 13-5 5-6-4-4 4-6-6 3-3z"/>'],
+device:['جهاز','n','<rect class="c" x="10" y="10" width="28" height="20" rx="2"/><path class="s" d="M5 34h38l-3 5H8z"/><path d="M14 30h20"/>'],
+vehicle:['مركبة','n','<path class="r" d="M4 32v-6l6-9h21l8 9h5v6z"/><path class="c" d="M12 25l3-5h6v5zM25 20h5l4 5h-9z"/><circle class="k" cx="13" cy="33" r="4.5"/><circle class="k" cx="35" cy="33" r="4.5"/><circle class="s" cx="13" cy="33" r="1.5"/><circle class="s" cx="35" cy="33" r="1.5"/>'],
+sport:['رياضة','n','<circle class="w" cx="24" cy="24" r="18"/><path class="k" d="M24 16l7 5-3 8h-8l-3-8z"/><path d="M24 6v10M31 21l10-4M28 29l5 9M20 29l-5 9M17 21L7 17"/>'],
+game:['لعبة','n','<path class="p" d="M14 14h20c7 0 10 7 10 15 0 6-5 9-8 6l-6-5H18l-6 5c-3 3-8 0-8-6 0-8 3-15 10-15z"/><path d="M14 19v9M9.5 23.5h9"/><circle class="y" cx="33" cy="20" r="2.3"/><circle class="r" cx="37" cy="26" r="2.3"/>'],
+party:['حفلة','n','<path class="y" d="M24 7L11 41h26z"/><path class="r" d="M16 28h16l2 6H14z"/><path class="b" d="M20 17h8l1.5 4h-11z"/><circle class="r" cx="24" cy="6" r="3"/><path d="M5 12l4 3M43 12l-4 3M4 25h4M40 25h4"/>'],
+nature:['طبيعة','n','<circle class="y" cx="35" cy="12" r="6"/><path class="g" d="M3 41l14-22 9 12 5-6 14 16z"/><path class="w" d="M17 19l4.6 7-4.6-2-4.6 2z"/>'],
+idea:['فكرة','n','<path class="y" d="M24 5a12 12 0 0 0-7 22v5h14v-5A12 12 0 0 0 24 5z"/><path class="s" d="M17 32h14v4a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4z"/><path d="M20 21l4 4 4-4M24 25v7"/>'],
+country:['دولة','n','<path d="M11 44V5"/><path class="g" d="M11 8c8-4 14 4 27 0v18c-13 4-19-4-27 0z"/><path class="w" d="M19 14h12v6H19z" style="stroke-width:1.6"/>'],
+world:['العالم','n','<circle class="c" cx="24" cy="24" r="18"/><path class="g" d="M13 11c4 2 9 2 9 6s-6 3-6 8 4 5 3 11c-7-3-11-9-11-15 0-4 2-7 5-10zM31 8c5 2 9 7 11 13-4 1-6-2-9-1s-2 6-6 5-2-8 0-11 1-5 4-6z"/>'],
+body:['جسم','n','<path class="t" d="M14 27V15a3 3 0 0 1 6 0v7V10a3 3 0 0 1 6 0v12V12a3 3 0 0 1 6 0v16l3-5a3 3 0 0 1 5 3l-6 11c-2 4-5 7-10 7h-1c-6 0-9-4-9-10z"/>'],
+clothes:['ملابس','n','<path class="b" d="M17 7L6 13l4 9 5-2v21h18V20l5 2 4-9-11-6c-1 4-4 6-7 6s-6-2-7-6z"/>'],
+movie:['فيلم','n','<rect class="k" x="7" y="18" width="34" height="22" rx="2"/><path class="w" d="M6 18l-1-7 33-5 1 7z"/><path d="M12 10l4 6M21 8l4 6M30 7l4 6"/><path class="y" d="M20 24l10 5-10 5z" style="stroke:none"/>'],
+music:['موسيقى','n','<path d="M18 36V11l20-5v26M18 17l20-5"/><ellipse class="k" cx="13" cy="36" rx="5" ry="4"/><ellipse class="k" cx="33" cy="32" rx="5" ry="4"/>'],
+book:['كتاب','n','<path class="r" d="M7 10c6-2 12-1 17 2v29c-5-3-11-4-17-2z"/><path class="b" d="M41 10c-6-2-12-1-17 2v29c5-3 11-4 17-2z"/>'],
+time:['وقت','n','<circle class="w" cx="24" cy="25" r="17"/><path d="M24 14v11l8 5M18 4h12"/>'],
+weather:['طقس','n','<circle class="y" cx="16" cy="16" r="8"/><path class="w" d="M14 39a8 8 0 0 1 0-16 10 10 0 0 1 19-2 8.5 8.5 0 0 1 1 18z"/>'],
+money:['فلوس','n','<rect class="l" x="4" y="13" width="40" height="23" rx="3"/><circle class="g" cx="24" cy="24.5" r="6"/><path d="M10 19v11M38 19v11"/>'],
+/* صفات */
+big:['كبير','v','<rect class="o" x="12" y="12" width="24" height="24" rx="3"/><path d="M4 11V4h7M44 11V4h-7M4 37v7h7M44 37v7h-7"/>'],
+small:['صغير','v','<rect class="o" x="19" y="19" width="10" height="10" rx="2"/><path d="M6 6l8 8M42 6l-8 8M6 42l8-8M42 42l-8-8M14 8v6H8M34 8v6h6M14 40v-6H8M34 40v-6h6"/>'],
+tall:['طويل','v','<rect class="r" x="19" y="10" width="10" height="28" rx="2"/><path d="M24 3v4M24 41v4M18 9l6-6 6 6M18 39l6 6 6-6"/>'],
+short:['قصير','v','<rect class="b" x="10" y="30" width="28" height="11" rx="2"/><path d="M24 6v16M17 16l7 7 7-7"/>'],
+wide:['عريض','v','<rect class="y" x="10" y="18" width="28" height="12" rx="2"/><path d="M3 24h4M41 24h4M9 18l-6 6 6 6M39 18l6 6-6 6"/>'],
+round:['دائري','v','<circle class="k" cx="24" cy="24" r="16"/>'],
+square:['مربع','v','<rect class="k" x="9" y="9" width="30" height="30" rx="2"/>'],
+tri:['مثلث','v','<path class="k" d="M24 7l18 32H6z"/>'],
+hot:['حار','v','<path class="w" d="M19 30V9a5 5 0 0 1 10 0v21a9 9 0 1 1-10 0z"/><path class="r" d="M22 32V16h4v16a5.5 5.5 0 1 1-4 0z"/><path d="M35 11c3 2 3 6 0 8M40 8c4 4 4 10 0 14"/>'],
+cold:['بارد','v','<circle class="c" cx="24" cy="24" r="19"/><path d="M24 9v30M11 16.5l26 15M11 31.5l26-15M20 11l4 4 4-4M20 37l4-4 4 4"/>'],
+sweet:['حلو','v','<circle class="m" cx="24" cy="24" r="9"/><path class="m" d="M15 24l-9-7v14zM33 24l9-7v14z"/><path d="M19 19c4 2 6 8 10 10"/>'],
+salty:['مالح','v','<path class="w" d="M15 21c0-9 4-13 9-13s9 4 9 13v17a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3z"/><path d="M15 21h18"/><circle class="k" cx="20" cy="14" r="1.2"/><circle class="k" cx="28" cy="14" r="1.2"/><circle class="k" cx="24" cy="11" r="1.2"/><circle class="k" cx="24" cy="16" r="1.2"/>'],
+sour:['حامض','v','<path class="y" d="M6 26c0-9 8-15 18-15s18 6 18 15-8 13-18 13S6 35 6 26z"/><path d="M6 26l-3-3M42 26l3-3M16 22c2-3 6-4 9-3"/>'],
+fast:['سريع','v','<path class="y" d="M28 3L11 27h11l-4 18 19-25H26z"/><path d="M4 18h5M2 26h6M5 34h5"/>'],
+slow:['بطيء','v','<path class="t" d="M4 39h31c4 0 7-3 7-7"/><circle class="o" cx="21" cy="28" r="10"/><path d="M21 28a3.5 3.5 0 1 1 4-3.5 7 7 0 0 1-7 7"/><path d="M38 32l1-9M41 33l4-8"/><circle class="k" cx="39" cy="22" r="1.4"/><circle class="k" cx="45" cy="24" r="1.4"/>'],
+heavy:['ثقيل','v','<path class="s" d="M9 41l5-20h20l5 20z"/><path d="M17 21v-3a7 7 0 0 1 14 0v3M17 31h14"/><path d="M4 44h40"/>'],
+light:['خفيف','v','<path class="w" d="M39 5C23 7 13 19 13 33l4-1C31 29 39 17 39 5z"/><path d="M8 43L31 14M20 28l6-1M24 22l7-1"/>'],
+old:['قديم','v','<path class="t" d="M9 9h30v6H9zM9 37h30v6H9z"/><path class="w" d="M13 15h22v22H13z"/><path d="M18 15v22M24 15v22M30 15v22"/>'],
+new:['جديد','v','<path class="y" d="M22 4l4 13 13 5-13 4-4 15-4-15-13-4 13-5z"/><path class="c" d="M38 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>'],
+famous:['مشهور','v','<path class="r" d="M24 8l5 10 11 2-8 8 2 12-10-6-10 6 2-12-8-8 11-2z"/><path d="M6 7l4 4M42 7l-4 4M24 2v2M5 26h3M40 26h3"/>'],
+pricey:['غالي','v','<path class="c" d="M7 18l8-9h18l8 9-17 22z"/><path d="M7 18h34M15 9l9 31M33 9l-9 31M18 18l6-9 6 9"/>'],
+danger:['خطير','v','<path class="y" d="M24 5l20 35H4z"/><path d="M24 17v11"/><circle class="k" cx="24" cy="33.5" r="1.8"/>'],
+funny:['مضحك','v','<circle class="y" cx="24" cy="24" r="18"/><path d="M14 19c2-3 6-3 8 0M26 19c2-3 6-3 8 0"/><path class="k" d="M13 26h22c0 7-5 11-11 11s-11-4-11-11z"/><path class="m" d="M18 33c3-2 9-2 12 0-3 3-9 3-12 0z" style="stroke:none"/>'],
+happy:['سعيد','v','<circle class="y" cx="24" cy="24" r="18"/><circle class="k" cx="18" cy="20" r="2"/><circle class="k" cx="30" cy="20" r="2"/><path d="M15 28c4 6 14 6 18 0"/>'],
+sad:['حزين','v','<circle class="c" cx="24" cy="24" r="18"/><circle class="k" cx="18" cy="20" r="2"/><circle class="k" cx="30" cy="20" r="2"/><path d="M16 33c4-5 12-5 16 0"/><path class="b" d="M31 24c2 3 2 5 0 6-2-1-2-3 0-6z"/>'],
+scary:['مخيف','v','<path class="w" d="M10 43V22a14 14 0 0 1 28 0v21l-5-4-4 4-5-4-5 4-4-4z"/><circle class="k" cx="19" cy="21" r="2.6"/><circle class="k" cx="29" cy="21" r="2.6"/><ellipse class="k" cx="24" cy="30" rx="3" ry="4"/>'],
+up:['فوق','v','<circle class="l" cx="24" cy="24" r="18"/><path d="M24 34V14M16 22l8-8 8 8"/>'],
+down:['تحت','v','<circle class="m" cx="24" cy="24" r="18"/><path d="M24 14v20M16 26l8 8 8-8"/>'],
+many:['كثير','v','<circle class="b" cx="12" cy="32" r="6"/><circle class="r" cx="24" cy="32" r="6"/><circle class="y" cx="36" cy="32" r="6"/><circle class="g" cx="18" cy="20" r="6"/><circle class="o" cx="30" cy="20" r="6"/><circle class="p" cx="24" cy="9" r="5"/>'],
+loud:['صوت عالي','v','<path class="s" d="M7 19h8l10-8v26l-10-8H7z"/><path d="M31 17c3 4 3 10 0 14M37 12c6 7 6 17 0 24"/>'],
+quiet:['هادئ','v','<path class="s" d="M7 19h8l10-8v26l-10-8H7z"/><path d="M32 19l10 10M42 19L32 29"/>'],
+soft:['ناعم','v','<path class="m" d="M10 38a9 9 0 0 1 0-18c1-7 7-11 14-11s13 4 14 11a9 9 0 0 1 0 18z"/><path d="M17 26c2 2 5 2 7 0M24 26c2 2 5 2 7 0"/>'],
+sharp:['حاد','v','<path class="s" d="M6 42L34 8l8-2-2 8-28 34z"/><path class="n" d="M6 42l6 6M3 39l9 9" style="stroke-width:4"/>'],
+bright:['مضيء','v','<circle class="y" cx="24" cy="24" r="8"/><path d="M24 3v8M24 37v8M3 24h8M37 24h8M9 9l6 6M33 33l6 6M9 39l6-6M33 15l6-6"/>'],
+dark:['مظلم','v','<rect class="k" x="5" y="5" width="38" height="38" rx="6"/><path class="y" d="M29 12a11 11 0 1 0 8 18 9 9 0 0 1-8-18z" style="stroke:#FFF8EA"/>'],
+/* أشياء */
+sun:['شمس','o','<circle class="y" cx="24" cy="24" r="9"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M10 38l4-4M34 14l4-4"/>'],
+moon:['قمر','o','<path class="y" d="M30 5a19 19 0 1 0 13 27A15 15 0 0 1 30 5z"/>'],
+star:['نجمة','o','<path class="y" d="M24 5l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z"/>'],
+cloud:['سحابة','o','<path class="w" d="M13 37a9 9 0 0 1 0-18 12 12 0 0 1 23-1 9.5 9.5 0 0 1 0 19z"/>'],
+rain:['مطر','o','<path class="s" d="M13 28a8 8 0 0 1 0-16 11 11 0 0 1 21-1 8.5 8.5 0 0 1 0 17z"/><path class="b" d="M16 33l-3 7M25 33l-3 7M34 33l-3 7" style="stroke:#3D7DD8;stroke-width:3"/>'],
+storm:['برق','o','<path class="s" d="M13 26a8 8 0 0 1 0-16 11 11 0 0 1 21-1 8.5 8.5 0 0 1 0 17z"/><path class="y" d="M25 24l-7 10h6l-3 10 10-13h-6l3-7z"/>'],
+rainbow:['قوس قزح','o','<path class="r" d="M3 38a21 21 0 0 1 42 0h-6a15 15 0 0 0-30 0z"/><path class="y" d="M9 38a15 15 0 0 1 30 0h-6a9 9 0 0 0-18 0z"/><path class="b" d="M15 38a9 9 0 0 1 18 0h-6a3 3 0 0 0-6 0z"/>'],
+tree:['شجرة','o','<path class="n" d="M21 44V30h6v14z"/><circle class="g" cx="24" cy="20" r="14"/><path d="M18 16c2-3 5-4 8-3"/>'],
+palm:['نخلة','o','<path class="n" d="M22 44c2-10 2-19 0-25h4c2 6 2 15 0 25z"/><path class="g" d="M24 18C18 8 9 9 5 14c8-3 13 0 19 4zM24 18c6-10 15-9 19-4-8-3-13 0-19 4zM24 18C21 10 23 4 27 3c-2 5-1 9-3 15z"/><circle class="o" cx="21" cy="21" r="2"/><circle class="o" cx="27" cy="21" r="2"/>'],
+flower:['زهرة','o','<path d="M24 30v14M24 38c-4-4-9-4-11-2 4 3 8 3 11 2z"/><circle class="m" cx="24" cy="9" r="6"/><circle class="m" cx="33" cy="16" r="6"/><circle class="m" cx="15" cy="16" r="6"/><circle class="m" cx="19" cy="26" r="6"/><circle class="m" cx="29" cy="26" r="6"/><circle class="y" cx="24" cy="18" r="5"/>'],
+apple:['فاكهة','o','<path class="r" d="M24 15c-6-4-16-2-16 10 0 10 7 17 11 17 2 0 3-1 5-1s3 1 5 1c4 0 11-7 11-17 0-12-10-14-16-10z"/><path d="M24 15c0-4 2-7 5-9"/><path class="g" d="M25 11c3-4 8-4 10-2-3 3-7 4-10 2z"/>'],
+dates:['تمر','o','<ellipse class="n" cx="17" cy="27" rx="7" ry="12" transform="rotate(-18 17 27)"/><ellipse class="n" cx="31" cy="25" rx="7" ry="12" transform="rotate(18 31 25)"/><path d="M15 20c1 4 1 9 0 13M32 18c-1 4-1 9 0 13" style="stroke-width:1.6"/>'],
+bread:['خبز','o','<path class="t" d="M5 22c0-7 9-11 19-11s19 4 19 11c0 3-2 4-4 4v12H9V26c-2 0-4-1-4-4z"/><path d="M17 17l-2 5M25 16l-2 5M33 17l-2 5"/>'],
+meat:['لحم','o','<path class="o" d="M29 5c8 0 14 6 14 14 0 9-9 14-17 11l-8 8a4 4 0 1 1-6-1 4 4 0 1 1-1-6l8-8c-3-7 2-18 10-18z"/><path d="M30 12c3 0 6 3 6 6"/>'],
+egg:['بيضة','o','<path class="w" d="M24 4c7 0 14 12 14 22a14 14 0 0 1-28 0C10 16 17 4 24 4z"/><path d="M17 26c0 4 3 8 7 8"/>'],
+icecream:['آيس كريم','o','<path class="t" d="M14 22h20L24 45z"/><path d="M17 27l13 6M31 27l-13 6"/><path class="m" d="M13 22a11 11 0 1 1 22 0z"/><circle class="r" cx="24" cy="6" r="2.5"/>'],
+cake:['كيك','o','<path class="m" d="M7 24h34v17H7z"/><path class="w" d="M7 24c0-4 5-6 17-6s17 2 17 6c0 3-3 3-4 1-1 3-4 3-5 0-1 3-4 3-5 0-1 3-4 3-5 0-1 3-4 3-5 0-1 2-4 2-4-1z"/><path class="y" d="M22 10h4v8h-4z"/><path class="o" d="M24 2c2 2 3 5 0 7-3-2-2-5 0-7z"/>'],
+coffee:['قهوة','o','<path class="w" d="M7 18h27v12a10 10 0 0 1-10 10h-7A10 10 0 0 1 7 30z"/><path d="M34 22h3a5 5 0 0 1 0 10h-4"/><path class="n" d="M10 21h21v3H10z" style="stroke:none"/><path d="M15 5c-2 3 2 5 0 8M23 5c-2 3 2 5 0 8"/><path d="M5 44h32"/>'],
+dallah:['دلة','o','<path class="au" d="M16 43h17l-2-6c3-4 3-11 0-15l2-7H17l2 7c-3 4-3 11 0 15z"/><path d="M32 23c4-4 7-10 12-12-2 6-5 12-10 17"/><path class="au" d="M19 15l5-9 5 9z"/><path d="M14 23c-4 1-5 8 0 9"/>'],
+fish:['سمكة','o','<path class="b" d="M5 24c6-9 17-12 27-4l10-7v22l-10-7C22 36 11 33 5 24z"/><circle class="k" cx="14" cy="22" r="2"/><path d="M22 18c2 4 2 8 0 12"/>'],
+bird:['طائر','o','<path class="c" d="M7 27c0-9 7-15 15-15 6 0 10 4 11 9l9 2-9 3c0 10-8 15-16 15H5c4-3 2-8 2-14z"/><circle class="k" cx="26" cy="19" r="1.8"/><path class="b" d="M13 27c5 0 11 3 13 8-8 1-13-2-13-8z"/>'],
+cat:['قطة','o','<path class="o" d="M10 41V19L8 6l10 7h12l10-7-2 13v22z"/><circle class="k" cx="18" cy="24" r="2"/><circle class="k" cx="30" cy="24" r="2"/><path d="M24 29v2M21 33c2 2 4 2 6 0M6 28h8M34 28h8M6 32l8-1M42 32l-8-1"/>'],
+dog:['كلب','o','<path class="t" d="M12 18c0-6 5-10 12-10s12 4 12 10v12c0 7-5 12-12 12s-12-5-12-12z"/><path class="n" d="M12 13c-5-1-9 4-7 13 3 0 6-3 7-6zM36 13c5-1 9 4 7 13-3 0-6-3-7-6z"/><circle class="k" cx="19" cy="23" r="2"/><circle class="k" cx="29" cy="23" r="2"/><ellipse class="k" cx="24" cy="31" rx="3.5" ry="2.5"/><path d="M24 33v3"/>'],
+camel:['جمل','o','<path class="t" d="M7 31c0-8 4-12 8-12 3 0 4 3 6 3s3-5 7-5 7 4 7 10v4H7z"/><path class="t" d="M34 29l3-15h5l2 4h-4l-2 12"/><path d="M11 31v12M16 31v12M27 31v12M32 31v12"/>'],
+bee:['حشرة','o','<path class="c" d="M19 18c-7-7-14-2-9 3 3 2 6 0 9-3zM29 18c7-7 14-2 9 3-3 2-6 0-9-3z"/><ellipse class="y" cx="24" cy="28" rx="11" ry="9"/><path d="M20 20v16M27 19v18"/><circle class="k" cx="33" cy="27" r="1.5"/>'],
+snake:['ثعبان','o','<path class="g" d="M8 40c0-6 6-8 12-8s14-2 14-8-6-7-12-7-12-2-12-7 5-7 12-7h8v6h-8c-3 0-5 0-5 1s2 1 5 1c8 0 18 2 18 13s-10 14-20 14c-4 0-7 1-7 2z"/><circle class="k" cx="32" cy="7" r="1.3"/><path class="r" d="M36 7h5l2-2M41 7l2 2" style="stroke:#E5432D"/>'],
+eye:['عين','o','<path class="w" d="M3 24c5-8 13-13 21-13s16 5 21 13c-5 8-13 13-21 13S8 32 3 24z"/><circle class="b" cx="24" cy="24" r="7.5"/><circle class="k" cx="24" cy="24" r="3"/>'],
+ear:['أذن','o','<path class="t" d="M13 19a11 11 0 0 1 22 0c0 8-8 9-8 17a6 6 0 0 1-12 1"/><path d="M19 19a5 5 0 0 1 10 0c0 3-3 4-4 6"/>'],
+heart:['قلب','o','<path class="r" d="M24 42S5 31 5 17a9.5 9.5 0 0 1 19-3 9.5 9.5 0 0 1 19 3c0 14-19 25-19 25z"/><path d="M12 15c1-3 3-4 6-4" style="stroke:#FFF8EA"/>'],
+crown:['تاج','o','<path class="y" d="M5 15l9 9 10-15 10 15 9-9-4 24H9z"/><path class="y" d="M9 39h30v4H9z"/><circle class="r" cx="24" cy="30" r="3"/><circle class="b" cx="15" cy="32" r="2"/><circle class="b" cx="33" cy="32" r="2"/>'],
+hat:['قبعة','o','<path class="k" d="M14 31V12h20v19z"/><path class="r" d="M14 25h20v6H14z"/><ellipse class="k" cx="24" cy="33" rx="20" ry="4"/>'],
+glasses:['نظارة','o','<circle class="c" cx="13" cy="27" r="8"/><circle class="c" cx="35" cy="27" r="8"/><path d="M21 27c1-2 5-2 6 0M5 25L3 16M43 25l2-9"/>'],
+shoe:['حذاء','o','<path class="r" d="M4 36V17h11c2 6 7 8 13 9l10 2c4 1 6 4 6 8z"/><path class="w" d="M4 36h40v5H4z"/><path d="M17 22l3-2M20 25l3-2"/>'],
+key:['مفتاح','o','<circle class="y" cx="14" cy="24" r="9"/><circle class="w" cx="12" cy="24" r="3"/><path class="y" d="M23 21h21v6h-4v6h-5v-6H23z"/>'],
+door:['باب','o','<rect class="n" x="12" y="5" width="24" height="37" rx="1"/><path d="M16 9h16v13H16zM16 26h16v12H16z" style="stroke-width:1.6"/><circle class="y" cx="31" cy="25" r="2"/><path d="M5 42h38"/>'],
+house:['بيت','o','<path class="w" d="M9 19v23h30V19L24 8z"/><path class="r" d="M3 22L24 5l21 17-3 3-18-14L6 25z"/><rect class="n" x="20" y="29" width="8" height="13"/><rect class="c" x="12" y="24" width="6" height="6"/><rect class="c" x="30" y="24" width="6" height="6"/>'],
+phone:['جوال','o','<rect class="k" x="13" y="3" width="22" height="42" rx="5"/><rect class="c" x="16" y="8" width="16" height="30" rx="1.5"/><path d="M21 41h6" style="stroke:#FFF8EA"/>'],
+tv:['شاشة','o','<rect class="k" x="4" y="9" width="40" height="27" rx="3"/><rect class="c" x="8" y="13" width="32" height="19" rx="1"/><path d="M17 43h14M24 36v7"/>'],
+camera:['كاميرا','o','<path class="s" d="M4 16h9l3-5h16l3 5h9v25H4z"/><circle class="k" cx="24" cy="28" r="8.5"/><circle class="c" cx="24" cy="28" r="4"/><circle class="r" cx="37" cy="21" r="1.8"/>'],
+trophy:['كأس','o','<path class="y" d="M14 5h20v11a10 10 0 0 1-20 0z"/><path d="M14 9H7c0 7 4 10 8 10M34 9h7c0 7-4 10-8 10M24 26v8"/><path class="n" d="M15 34h18v8H15z"/>'],
+gift:['هدية','o','<rect class="r" x="7" y="19" width="34" height="23" rx="2"/><path class="y" d="M21 19h6v23h-6z"/><path class="r" d="M5 13h38v7H5z"/><path class="y" d="M21 13h6v7h-6z"/><path d="M24 13c-4-8-12-8-12-3s8 3 12 3c4 0 12 2 12-3s-8-5-12 3z"/>'],
+umbrella:['مظلة','o','<path class="p" d="M4 25a20 20 0 0 1 40 0c-3-3-7-3-10 0-3-3-7-3-10 0-3-3-7-3-10 0-3-3-7-3-10 0z"/><path d="M24 25v14a4 4 0 0 1-8 0M24 5V3"/>'],
+chair:['كرسي','o','<path class="n" d="M13 4h22v20H13zM9 24h30v6H9z"/><path d="M12 30v14M36 30v14"/>'],
+bed:['سرير','o','<path class="b" d="M5 27h38v9H5z"/><path class="w" d="M8 20h12v7H8z"/><path d="M5 16v27M43 25v18"/>'],
+box:['صندوق','o','<path class="t" d="M5 16l19-9 19 9v21l-19 9-19-9z"/><path d="M5 16l19 9 19-9M24 25v21M14 11l19 9"/>'],
+ladder:['سلم','o','<path class="n" d="M12 3h4v42h-4zM32 3h4v42h-4z"/><path d="M16 11h16M16 19h16M16 27h16M16 35h16" style="stroke-width:3"/>'],
+wheel:['عجلة','o','<circle class="k" cx="24" cy="24" r="19"/><circle class="s" cx="24" cy="24" r="11"/><path d="M24 13v22M13 24h22M16 16l16 16M32 16L16 32"/><circle class="k" cx="24" cy="24" r="3"/>'],
+rocket:['صاروخ','o','<path class="o" d="M19 34h10l-5 12z"/><path class="w" d="M24 3c8 6 10 17 8 27H16c-2-10 0-21 8-27z"/><circle class="c" cx="24" cy="16" r="4"/><path class="r" d="M16 28l-7 9 8-2zM32 28l7 9-8-2z"/>'],
+plane:['طيارة','o','<path class="s" d="M44 6c-2-2-5-1-8 2l-8 8-18-5-4 4 14 8-6 7-6-1-3 3 7 4 4 7 3-3-1-6 7-6 8 14 4-4-5-18 8-8c3-3 4-6 2-8z"/>'],
+ship:['سفينة','o','<path class="w" d="M13 30V18h19v12z"/><path d="M22 18V7"/><path class="b" d="M22 7h9l-9 6z"/><path class="r" d="M3 30h42l-7 11H10z"/><path class="c" d="M17 22h3v3h-3zM25 22h3v3h-3z" style="stroke-width:1.5"/>'],
+train:['قطار','o','<rect class="g" x="8" y="7" width="32" height="29" rx="6"/><rect class="c" x="12" y="12" width="24" height="10" rx="2"/><circle class="y" cx="15" cy="30" r="2.6"/><circle class="y" cx="33" cy="30" r="2.6"/><path d="M14 36l-4 7M34 36l4 7M24 3v4"/>'],
+bike:['دراجة','o','<circle class="w" cx="11" cy="32" r="8"/><circle class="w" cx="37" cy="32" r="8"/><path d="M11 32l8-14h14l4 14M19 18l7 14H11M17 14h6M31 13h5"/><circle class="k" cx="26" cy="32" r="2"/>'],
+pen:['قلم','o','<path class="y" d="M32 5l11 11-25 25-13 2 2-13z"/><path class="t" d="M7 30l11 11-13 2z"/><path d="M28 9l11 11"/>'],
+pill:['دواء','o','<g transform="rotate(-38 24 24)"><path class="w" d="M24 16h11a8 8 0 0 1 0 16H24z"/><path class="r" d="M24 16H13a8 8 0 0 0 0 16h11z"/></g>'],
+drum:['طبل','o','<path class="r" d="M7 16v19c0 4 8 7 17 7s17-3 17-7V16"/><ellipse class="w" cx="24" cy="16" rx="17" ry="6"/><path d="M9 4l11 10M39 4L28 14M7 26c5 4 29 4 34 0" style="stroke-width:1.8"/>'],
+mic:['ميكروفون','o','<rect class="s" x="16" y="3" width="16" height="24" rx="8"/><path d="M10 21a14 14 0 0 0 28 0M24 35v8M16 43h16M16 13h16" /><path d="M16 18h16" style="stroke-width:1.6"/>'],
+robot:['روبوت','o','<rect class="s" x="10" y="13" width="28" height="23" rx="5"/><circle class="c" cx="18" cy="23" r="3.5"/><circle class="c" cx="30" cy="23" r="3.5"/><path d="M19 31h10M24 13V7M6 21v9M42 21v9"/><circle class="r" cx="24" cy="6" r="2.5"/>'],
+boom:['انفجار','o','<path class="o" d="M24 2l5 10 10-6-3 11 11 3-10 5 7 9-11-2-1 11-7-8-8 8 1-11-11 1 8-8-8-7 11-2-4-11 10 5z"/><path class="y" d="M24 13l3 6 6-2-3 6 6 3-7 1 1 7-6-4-5 5 1-7-7-2 6-3-3-6 6 2z"/>'],
+balloon:['بالون','o','<path class="r" d="M24 3c8 0 14 6 14 14 0 9-8 16-14 16S10 26 10 17c0-8 6-14 14-14z"/><path d="M24 33l-2 3h4l-2-3c0 4 5 6 0 12"/><path d="M17 12c1-3 3-4 5-4" style="stroke:#FFF8EA"/>'],
+map:['خريطة','o','<path class="t" d="M4 10l13-4 14 4 13-4v32l-13 4-14-4-13 4z"/><path d="M17 6v32M31 10v32"/><path class="r" d="M37 15l-4 4M33 15l4 4" style="stroke:#E5432D;stroke-width:3"/><path d="M8 30c3-3 6 2 9-2" style="stroke-dasharray:2 3"/>'],
+cart:['سلة شراء','o','<path class="o" d="M13 17h29l-3 12H16z"/><path d="M2 7h7l5 23h25"/><circle class="k" cx="17" cy="38" r="3.2"/><circle class="k" cx="35" cy="38" r="3.2"/>'],
+shield:['درع','o','<path class="b" d="M24 4l17 6v12c0 11-7 18-17 23C14 40 7 33 7 22V10z"/><path d="M16 24l6 6 10-11" style="stroke:#FFF8EA;stroke-width:3.5"/>'],
+scissors:['مقص','o','<circle class="r" cx="12" cy="37" r="6"/><circle class="r" cx="36" cy="37" r="6"/><path d="M16 32L35 5M32 32L13 5"/><circle class="k" cx="24" cy="19" r="1.6"/>'],
+bolt:['برغي','o','<path class="s" d="M24 7l13 7.5v15L24 37l-13-7.5v-15z"/><circle class="w" cx="24" cy="22" r="5.5"/>'],
+/* أماكن */
+sea:['بحر','p','<path class="b" d="M2 29c4-4 7-4 11 0s7 4 11 0 7-4 11 0 7 4 11 0v15H2z"/><path d="M2 19c4-4 7-4 11 0s7 4 11 0 7-4 11 0 7 4 11 0"/><circle class="y" cx="38" cy="8" r="4"/>'],
+mountain:['جبل','p','<path class="s" d="M2 42l15-26 9 13 6-8 14 21z"/><path class="w" d="M17 16l5 7-5-2-5 3z"/>'],
+desert:['صحراء','p','<circle class="o" cx="33" cy="12" r="6"/><path class="t" d="M2 40c8-11 15-13 23-6s13 2 21-5v15H2z"/><path class="g" d="M12 31V17a3 3 0 0 1 6 0v14M12 25H8v-5M18 22h4v-4"/>'],
+forest:['غابة','p','<path class="g" d="M14 6L4 26h7L5 38h18l-6-12h7z"/><path class="l" d="M34 10l-9 18h6l-6 12h18l-6-12h6z"/><path d="M14 38v6M34 40v4"/>'],
+city:['مدينة','p','<path class="s" d="M3 44V24h10v20M13 44V10h12v34M25 44V18h9v26M34 44V28h11v16"/><path d="M17 15h4M17 21h4M17 27h4M17 33h4M28 23h3M28 29h3M6 30h4M6 36h4M38 34h4"/>'],
+school:['مدرسة','p','<path class="y" d="M6 21h36v21H6z"/><path class="r" d="M3 22L24 9l21 13z"/><path class="n" d="M20 42V31h8v11z"/><path d="M24 9V2h7v4h-7"/><rect class="c" x="10" y="26" width="6" height="6"/><rect class="c" x="32" y="26" width="6" height="6"/>'],
+hospital:['مستشفى','p','<rect class="w" x="7" y="9" width="34" height="34" rx="2"/><path class="r" d="M20 15h8v7h7v8h-7v7h-8v-7h-7v-8h7z"/>'],
+space:['فضاء','p','<circle class="p" cx="24" cy="24" r="11"/><ellipse cx="24" cy="24" rx="21" ry="6" transform="rotate(-20 24 24)"/><path class="y" d="M7 7l1 3 3 1-3 1-1 3-1-3-3-1 3-1zM40 36l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" style="stroke:none"/>'],
+island:['جزيرة','p','<path class="b" d="M2 42h44v4H2z"/><path class="t" d="M6 40c4-7 32-7 36 0z"/><path class="n" d="M23 37c1-8 1-14-1-19h3c2 5 2 11 0 19z"/><path class="g" d="M24 18c-5-7-12-6-15-3 6-1 10 0 15 3zM24 18c5-7 12-6 15-3-6-1-10 0-15 3z"/>'],
+stadium:['ملعب','p','<ellipse class="r" cx="24" cy="26" rx="21" ry="14"/><ellipse class="g" cx="24" cy="26" rx="14" ry="8"/><path d="M24 18v16M10 26h28" style="stroke:#FFF8EA;stroke-width:1.8"/>'],
+volcano:['بركان','p','<path class="n" d="M3 43l13-23h16l13 23z"/><path class="r" d="M16 20h16l-3 7-3-2-3 4-3-3-2 2z"/><path class="o" d="M20 16c-2-6 0-11 4-13 0 4 7 7 2 13z"/>'],
+road:['طريق','p','<path class="s" d="M18 3h12l11 41H7z"/><path d="M24 8v6M24 20v7M24 33v8" style="stroke:#FFF8EA;stroke-width:3"/>'],
+traffic:['إشارة مرور','p','<rect class="k" x="15" y="3" width="18" height="33" rx="5"/><circle class="r" cx="24" cy="10.5" r="3.6"/><circle class="y" cx="24" cy="19.5" r="3.6"/><circle class="g" cx="24" cy="28.5" r="3.6"/><path d="M24 36v9"/>'],
+tent:['خيمة','p','<path class="o" d="M3 41L24 8l21 33z"/><path class="n" d="M24 22l-7 19h14z"/><path d="M24 8l-3-5M24 8l3-5"/>'],
+castle:['قلعة','p','<path class="s" d="M7 43V15h7v5h5v-5h10v5h5v-5h7v28z"/><path class="n" d="M19 43V32a5 5 0 0 1 10 0v11z"/><path d="M24 10V3h6v4h-6"/>'],
+tower:['برج','p','<path class="s" d="M24 3l3 13 3 8 9 19h-9c-2-6-4-8-6-8s-4 2-6 8H9l9-19 3-8z"/><path d="M19 24h10M21 16h6M14 33h20"/>'],
+pyramid:['هرم','p','<path class="t" d="M24 7l21 33H3z"/><path class="n" d="M24 7l5 33h16z"/><path d="M10 29h23M16 20h11" style="stroke-width:1.6"/>'],
+bridge:['جسر','p','<path class="b" d="M2 41h44v5H2z"/><path class="r" d="M2 26h44v5H2z"/><path d="M6 26a18 18 0 0 1 36 0M10 31v10M38 31v10M24 8v18M15 14v12M33 14v12"/>'],
+kitchen:['مطبخ','p','<path class="s" d="M8 20h32v15a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z"/><path d="M3 20h42M18 15c0-3 12-3 12 0M16 4c-2 3 2 5 0 8M24 4c-2 3 2 5 0 8M32 4c-2 3 2 5 0 8"/>'],
+/* أفعال */
+fly:['يطير','a','<path class="w" d="M24 29C16 15 6 13 2 15c4 2 6 6 6 10 4-1 9 0 16 4zM24 29c8-14 18-16 22-14-4 2-6 6-6 10-4-1-9 0-16 4z"/><path d="M24 22v14"/>'],
+swim:['يسبح','a','<circle class="t" cx="33" cy="15" r="4.5"/><path d="M8 24l10-6 8 6 8-4"/><path class="b" d="M2 31c4-4 7-4 11 0s7 4 11 0 7-4 11 0 7 4 11 0v13H2z"/>'],
+run:['يركض','a','<circle class="o" cx="30" cy="7" r="4.5"/><path d="M28 15l-8 8 6 6-4 13M20 23l-9 1M27 16l6 6 8-1M26 29l-11 6" style="stroke-width:4"/>'],
+sleep:['ينام','a','<path d="M6 24h13L6 40h13M25 12h10l-10 12h10M37 4h7l-7 9h7" style="stroke-width:3.4"/>'],
+cook:['يطبخ','a','<path class="o" d="M9 22h30v14a6 6 0 0 1-6 6H15a6 6 0 0 1-6-6z"/><path d="M4 22h40M18 17c0-3 12-3 12 0M16 5c-2 3 2 5 0 8M24 5c-2 3 2 5 0 8M32 5c-2 3 2 5 0 8"/>'],
+build:['يبني','a','<path class="r" d="M4 34h19v9H4zM25 34h19v9H25zM14 25h19v9H14zM4 25h10v9H4zM33 25h11v9H33z"/><path class="y" d="M30 4l10 10-5 5-10-10z"/><path d="M27 12l-9 9"/>'],
+spin:['يدور','a','<path d="M39 18A16 16 0 0 0 9 20M9 30a16 16 0 0 0 30-2"/><path d="M39 9v9h-9M9 39v-9h9"/><circle class="y" cx="24" cy="24" r="4"/>'],
+write:['يكتب','a','<path class="w" d="M6 8h26v34H6z"/><path d="M11 16h16M11 22h16M11 28h10"/><path class="y" d="M38 12l5 5-16 16-6 1 1-6z"/>'],
+win:['يفوز','a','<path class="y" d="M6 36h10v8H6zM19 28h10v16H19zM32 32h10v12H32z"/><path class="r" d="M24 4l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z"/>'],
+fight:['يتضارب','a','<path class="r" d="M8 22c0-4 3-6 6-6h8c3 0 4 3 2 5l-2 1h6v10c0 4-3 7-7 7h-6c-4 0-7-3-7-7z"/><path d="M13 16v6M18 16v6M33 10l7-4M35 17h8M33 24l7 3"/>'],
+grow:['ينمو','a','<path class="n" d="M8 41h32v4H8z"/><path class="g" d="M14 41c0-6 2-8 4-8s4 2 4 8zM26 41V25"/><path class="g" d="M26 30c-8 0-10-6-10-9 6 0 10 3 10 9zM26 27c0-8 5-11 12-11 0 6-4 11-12 11z"/><path d="M38 4v10M34 8l4-4 4 4"/>'],
+look:['يشوف','a','<circle class="w" cx="19" cy="19" r="13"/><path class="n" d="M28 28l12 12-4 4-12-12z"/><path d="M13 15c2-3 5-4 8-3"/>'],
+talk:['يتكلم','a','<path class="w" d="M6 8h36v24H22l-10 9v-9H6z"/><circle class="k" cx="16" cy="20" r="2"/><circle class="k" cx="24" cy="20" r="2"/><circle class="k" cx="32" cy="20" r="2"/>'],
+/* ألوان ومواد */
+wood:['خشب','m','<rect class="n" x="4" y="16" width="34" height="17" rx="8.5"/><ellipse class="t" cx="38" cy="24.5" rx="6" ry="8.5"/><ellipse cx="38" cy="24.5" rx="2.5" ry="4"/><path d="M10 22h14M14 28h12" style="stroke-width:1.6"/>'],
+metal:['معدن','m','<path class="s" d="M6 20h36v8H6z"/><path class="s" d="M10 28h28v12H10zM14 8h20v12H14z"/><path d="M14 12h20M10 34h28" style="stroke-width:1.6"/>'],
+glass:['زجاج','m','<rect class="c" x="9" y="6" width="30" height="36" rx="2"/><path d="M14 20l9-9M14 29l16-16M24 42V6M9 24h30" style="stroke-width:1.8"/>'],
+paper:['ورق','m','<path class="w" d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M16 21h17M16 27h17M16 33h11"/>'],
+cloth:['قماش','m','<path class="t" d="M11 7h26v5H11zM11 36h26v5H11z"/><rect class="r" x="14" y="12" width="20" height="24"/><path d="M14 17l20 5M14 25l20 5" style="stroke-width:1.6"/>'],
+plastic:['بلاستيك','m','<path class="c" d="M19 3h10v6l4 6v26a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V15l4-6z"/><path class="b" d="M15 23h18v10H15z"/>'],
+stone:['حجر','m','<path class="s" d="M5 37l6-15 11-7 12 2 9 13-4 9H9z"/><path d="M17 25l5 4M31 22l-3 7"/>'],
+gold:['ذهب','m','<path class="au" d="M5 40l4-10h12l4 10zM23 40l4-10h12l4 10zM14 29l4-10h12l4 10z"/><path d="M8 7l2 3M24 4v4M40 7l-2 3" />'],
+water:['ماء','m','<path class="b" d="M24 4s14 16 14 25a14 14 0 0 1-28 0C10 20 24 4 24 4z"/><path d="M17 29a7 7 0 0 0 6 7" style="stroke:#FFF8EA"/>'],
+fire:['نار','m','<path class="o" d="M24 45c-9 0-15-6-15-14 0-9 9-12 8-24 7 4 10 10 9 16 3-2 4-5 4-8 4 4 7 10 7 16 0 8-5 14-13 14z"/><path class="y" d="M24 45c-4 0-6-3-6-6 0-4 4-6 5-11 3 3 7 6 7 11 0 3-2 6-6 6z"/>'],
+ice:['ثلج','m','<path class="c" d="M7 16l17-9 17 9v19l-17 9-17-9z"/><path d="M7 16l17 9 17-9M24 25v19"/><path d="M13 21l4 2" style="stroke:#FFF8EA"/>'],
+power:['كهرباء','m','<path class="s" d="M13 14h22v10a11 11 0 0 1-22 0z"/><path d="M19 14V5M29 14V5M24 35v9"/><path class="y" d="M25 17l-4 7h4l-2 6 5-8h-4l2-5z" style="stroke-width:1.4"/>'],
+wind:['هواء','m','<path d="M4 17h25a5 5 0 1 0-5-5M4 25h33a5 5 0 1 1-5 5M4 33h16" style="stroke-width:3.4"/>'],
+magnet:['مغناطيس','m','<path class="r" d="M9 7h10v17a5 5 0 0 0 10 0V7h10v17a15 15 0 0 1-30 0z"/><path class="s" d="M9 7h10v7H9zM29 7h10v7H29z"/>'],
+/* رموز */
+plus:['زائد / و','s','<circle class="g" cx="24" cy="24" r="19"/><path d="M24 13v22M13 24h22" style="stroke:#FFF8EA;stroke-width:5"/>'],
+minus:['بدون','s','<circle class="r" cx="24" cy="24" r="19"/><path d="M13 24h22" style="stroke:#FFF8EA;stroke-width:5"/>'],
+same:['يشبه','s','<circle class="y" cx="24" cy="24" r="19"/><path d="M14 19h20M14 29h20" style="stroke-width:4.5"/>'],
+opp:['عكس','s','<circle class="p" cx="24" cy="24" r="19"/><path d="M12 18h22M29 12l6 6-6 6M36 30H14M19 24l-6 6 6 6" style="stroke:#FFF8EA;stroke-width:3.2"/>'],
+inside:['داخل','s','<rect class="w" x="7" y="7" width="34" height="34" rx="5"/><circle class="r" cx="24" cy="24" r="7"/>'],
+part:['جزء من','s','<path class="b" d="M22 26V8a18 18 0 1 0 18 18z"/><path class="y" d="M27 21V3a18 18 0 0 1 18 18z"/>'],
+before:['قبل / ماضي','s','<circle class="c" cx="24" cy="24" r="19"/><path class="b" d="M23 14L10 24l13 10zM37 14L24 24l13 10z"/>'],
+after:['بعد / مستقبل','s','<circle class="l" cx="24" cy="24" r="19"/><path class="g" d="M25 14l13 10-13 10zM11 14l13 10-13 10z"/>'],
+day:['نهار','s','<path class="c" d="M3 38h42V6H3z"/><circle class="y" cx="24" cy="22" r="8"/><path d="M24 7v3M24 34v3M10 22h3M35 22h3M14 12l2 2M34 12l-2 2"/>'],
+night:['ليل','s','<path class="k" d="M3 38h42V6H3z"/><path class="y" d="M27 11a11 11 0 1 0 9 17 9 9 0 0 1-9-17z" style="stroke:#FFF8EA"/><path class="w" d="M11 13l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" style="stroke:none"/>'],
+summer:['صيف','s','<circle class="y" cx="24" cy="24" r="10"/><path d="M24 3v6M24 39v6M3 24h6M39 24h6M9 9l4 4M35 35l4 4M9 39l4-4M35 13l4-4" style="stroke:#F28C28;stroke-width:3"/>'],
+winter:['شتاء','s','<path d="M24 4v40M7 14l34 20M7 34l34-20M19 7l5 5 5-5M19 41l5-5 5 5M8 20l7-1-2-7M40 28l-7 1 2 7M8 28l7 1-2 7M40 20l-7-1 2-7" style="stroke:#3D7DD8;stroke-width:3"/>'],
+yes:['صح','s','<circle class="g" cx="24" cy="24" r="19"/><path d="M14 25l7 7 13-15" style="stroke:#FFF8EA;stroke-width:4.5"/>'],
+no:['لا / غلط','s','<circle class="r" cx="24" cy="24" r="19"/><path d="M16 16l16 16M32 16L16 32" style="stroke:#FFF8EA;stroke-width:4.5"/>'],
+q:['سؤال','s','<circle class="p" cx="24" cy="24" r="19"/><path d="M18 19a6 6 0 1 1 9 5c-2 1-3 2-3 5" style="stroke:#FFF8EA;stroke-width:4"/><circle cx="24" cy="35" r="2.4" style="fill:#FFF8EA;stroke:none"/>'],
+};
+[['red','أحمر','r'],['orange','برتقالي','o'],['yellow','أصفر','y'],['green','أخضر','g'],['blue','أزرق','b'],['purple','بنفسجي','p'],['pink','وردي','m'],['brown','بني','n'],['black','أسود','k'],['white','أبيض','w'],['gray','رمادي','s']].forEach(([k,l,c])=>TLI['c_'+k]=[l,'m',`<path class="${c}" d="M24 6c4 0 5 4 9 4s7-3 9 1-3 6-1 9 6 4 4 8-7 1-9 4 1 8-4 9-6-4-9-4-8 4-10 1 2-6 0-8-8-2-8-6 7-3 8-6-3-7 1-10 7 3 10 0 0-6 4-6z"/>`]);
+const TLNW=['واحد','اثنين','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة'];'١٢٣٤٥٦٧٨٩'.split('').forEach((n,i)=>TLI['n'+(i+1)]=[TLNW[i],'s',`<circle class="w" cx="24" cy="24" r="19"/><text x="24" y="34" text-anchor="middle" class="tn">${n}</text>`]);
+TLI.n10=['عشرة','s','<circle class="w" cx="24" cy="24" r="19"/><text x="24" y="33" text-anchor="middle" class="tn" style="font-size:22px">١٠</text>'];
+TLI.n100=['مية / كثير جدًا','s','<circle class="y" cx="24" cy="24" r="19"/><text x="24" y="31" text-anchor="middle" class="tn" style="font-size:16px">١٠٠</text>'];
+const tlSvg=k=>{const t=TLI[k];return t?`<svg class="tli" viewBox="0 0 48 48" aria-hidden="true">${t[2]}</svg>`:''};
+
+/* ---------- طلاسم: الكلمات ---------- */
+const TLW=[
+/* سهل */
+...`بيتزا|قطة،بسة،قطوة|جمل،بعير،ناقة|شمس|مطر،أمطار|سيارة،سياره،موتر|طيارة،طائرة|قهوة|تمر|كرة قدم،كورة،كرة القدم،كوره|سمكة،سمك،حوت|شجرة|بيت،منزل،بيت شعبي|جوال،هاتف،تلفون،موبايل|ساعة|مفتاح|قمر|ثلج|نار|كتاب|نحلة|تفاحة|بطيخ|شاي|خبز|دجاج،دجاجة|أسد|فيل|زرافة|بطريق|ثعبان،حية،أفعى|سفينة،باخرة|قطار|دراجة،سيكل،بسكليتة|كرسي|سرير|مظلة،شمسية|نظارة|حذاء،جزمة،كندرة|قلم|آيس كريم،ايسكريم،بوظة|كيك،كعكة،تورتة|برجر،همبرجر،برقر|عصير|بالون|كلب|حصان|بيضة|نخلة|وردة،زهرة|كاميرا|تلفزيون،تلفاز،شاشة|صاروخ|نجمة،نجم|قلب|تاج|هدية|سحابة،غيمة|موز|برتقال|حليب|بحر|جبل|خيمة|مدرسة|مستشفى|كأس|طبل|ميكروفون|روبوت|بركان|جسر،كوبري|ملعب|دلة|درج،سلم|عجلة،كفر،إطار|شطرنج|لعبة فيديو،بلايستيشن،سوني|سوق،سوبرماركت|ثلاجة`.split('|').map(x=>{const[w,...a]=x.split(/[،|]/);return[w,0,...a]}),
+/* متوسط */
+...`برج إيفل،ايفل|برج خليفة|الأهرامات،الاهرام،اهرامات مصر|قوس قزح|مطعم|مطار|شاطئ،بحر وشاطئ|صحراء،البر|كسوف الشمس،كسوف|ديناصور|قرصان|ساحر|طبيب،دكتور|رائد فضاء،رائد الفضاء|إطفائي،رجل إطفاء،مطافي|شرطي،شرطة|مهرج|سينما|حديقة الحيوان،حديقة حيوانات|مكتبة|إشارة مرور،اشارة،الإشارة|منارة|قلعة|حاسوب،كمبيوتر،لابتوب|بيانو|جيتار|مكنسة|غسالة|ميكروويف|عرس،زواج،زفاف|عيد ميلاد|العيد،عيد|غواصة|ساعة رملية|مخيم،كشتة|قطب الشمال،القطب الشمالي|ثلج وبرد،عاصفة ثلجية|فرن|مكيف|مروحة|بوصلة|كنز|خريطة كنز|حديقة|مزرعة|سباق سيارات،فورمولا|سباحة|كرة السلة،باسكت|تنس|ملاكمة|غوص|تزلج|صيد السمك|شواء،شوي|مندي|كبسة|شاورما|فلافل|سوشي|دونات|فشار|شوكولاتة|عسل|ليمون|فراولة|حلزون|خفاش|نسر،صقر|بومة|تمساح|قرش|أخطبوط|نملة|فراشة|عنكبوت|بطة|فيل البحر|كنغر|ثعلب|ذئب|باندا`.split('|').map(x=>{const[w,...a]=x.split('،');return[w,1,...a]}),
+/* صعب */
+...`سور الصين العظيم،سور الصين|تمثال الحرية|برج بيزا المائل،برج بيزا|ساعة بيغ بن،بيغ بن|القمر الصناعي،قمر صناعي|الثقب الأسود،ثقب اسود|تسونامي|زلزال|إعصار|المجهر،مجهر،ميكروسكوب|التلسكوب،تلسكوب|الألعاب النارية،العاب نارية،طراطيع|كأس العالم|الأولمبياد،اولمبياد|ماراثون|السيرك،سيرك|الجاذبية،جاذبية|الإنترنت،انترنت|الكهرباء|الظل|الصدى|الحلم،حلم|الذاكرة|النوم|هجرة الطيور|الجليد الذائب،ذوبان الجليد|الاحتباس الحراري|المد والجزر|الطاقة الشمسية|الرياح،ريح|الضباب|الندى|كوكب المريخ،المريخ|زحل|الشهاب،نيزك|مجرة|ديسكو|المتحف،متحف|المحكمة،محكمة|البنك،بنك|البريد،ساعي البريد|الصيدلية،صيدلية|مدينة الملاهي،ملاهي|قطار الملاهي،الأفعوانية|عجلة دوارة،عجلة فيريس|الفانوس،فانوس|المنطاد،منطاد|المظلة الهوائية،مظلي|الطائرة الورقية،طيارة ورق|دمية روسية،ماتريوشكا|مكعب روبيك،روبيك|الدومينو|الأحجية،بازل|الفزاعة،فزاعة|رجل الثلج،رجل ثلج|بيت الشعر|سباق الهجن،هجن|الصقارة،صيد بالصقور|الغوص على اللؤلؤ،لؤلؤ|القهوة العربية|الكرك|البخور|العود|المسبحة?|المصباح السحري،مصباح علاء الدين|البساط الطائر،بساط طائر|الكنز المدفون|الآلة الكاتبة|الراديو،راديو|الكاسيت،شريط كاسيت|الهاتف الأرضي،تلفون ارضي`.split('|').filter(x=>!x.includes('?')).map(x=>{const[w,...a]=x.split('،');return[w,2,...a]})
+];
+TLW.forEach(x=>{if(x[1]===0&&x[0].includes('،')){const p=x[0].split('،');x[0]=p[0];x.push(...p.slice(1))}});
+const TLV=[200,300,400],TLLV=['سهل','متوسط','صعب'],TLRK=[1,.6,.4,.3,.25,.2];
+const TLSL=[['الأساس','#E5432D'],['تلميح ١','#3D7DD8'],['تلميح ٢','#E0A21A'],['تلميح ٣','#8E5BD6']];
+let TLS=null;const tlSt=()=>{if(!TLS||TLS.r!==S.r)TLS={r:S.r,s:0,bd:[[],[],[],[]],nr:[],c:'n'};return TLS};
+const tlCard=(k,a='',tag='span')=>TLI[k]?`<${tag} class="tlc" ${a}><i>${tlSvg(k)}</i><b>${esc(TLI[k][0])}</b></${tag}>`:'';
+function tlBoard(bd,ed){const st=ed?tlSt():null;return `<div class="tlb${ed?' ed':''}">${TLSL.map(([l,c],i)=>{const cs=(bd&&bd[i])||[];if(!ed&&i>0&&!cs.length&&!(bd||[]).slice(i).some(x=>x&&x.length))return '';return `<div class="tlrow${ed&&st.s===i?' on':''}" style="--pc:${c}" ${ed?`data-do="tlsl" data-s="${i}"`:''}><span class="tlpin"><i></i>${l}</span><div class="tlcs">${cs.map((k,j)=>tlCard(k,ed?`data-do="tlrm" data-s="${i}" data-j="${j}" style="--j:${j}"`:`style="--j:${j}"`,ed?'button':'span')).join('')}${ed&&st.s===i&&cs.length<6?'<span class="tlph">+</span>':(!cs.length?'<span class="tlph">?</span>':'')}</div></div>`}).join('')}</div>`}
+function tlFeed(d,ed){const st=ed?tlSt():null,nr=ed?st.nr:(d.nr||[]);const g=(d.gs||[]).slice().reverse();return `<div class="tlfeed">${g.length?g.map(x=>x.ok?`<span class="tlg ok">${avS(x.p)}<b>${esc(nm(x.p))}</b><em>تم الحل! ✓</em></span>`:`<${ed?'button':'span'} class="tlg${nr.includes(x.i)?' nr':''}" ${ed?`data-do="tlnr" data-i="${x.i}"`:''}>${avS(x.p)}<b>${esc(x.t)}</b>${nr.includes(x.i)?'<em>قربت!</em>':''}</${ed?'button':'span'}>`).join(''):`<span class="tlg0">${ed?'تخميناتهم بتطلع هنا… اضغط على أي تخمين قريب عشان تقول له «قربت!»':'اكتب تخمينك تحت… التخمينات تطلع هنا'}</span>`}</div>`}
+GAMES.tlsm={t:'طلاسم',c:'#2C5E3F',tc:'#fff',min:3,m:0,s:'كلمة سرية… ولازم تشرحها بالصور بس!',
+ r:['كل جولة واحد هو «الشارح»: يختار صعوبة (سهل 200، متوسط 300، صعب 400) وتطلع له كلمة سرية على جواله.','يشرحها بالصور بس: يحط صورة «الأساس» (أكل، مكان، حيوان…) وبعدها تلميحات بالصور. ولا حرف ولا كلمة!','الباقي يخمّنون بالكتابة، والشارح يقدر يقول «قربت!» على أي تخمين. أول ما أحد يحلها تبدأ 20 ثانية فرصة أخيرة للباقين.','أول واحد ياخذ النقاط كاملة، والثاني 60٪، والثالث 40٪… والشارح ياخذ النقاط كاملة إذا أحد حلها.'],
+ start(){X={};H.d={i:0,n:NR(Math.min(8,Math.max(3,pids().length)))};this.round()},
+ round(){const d=H.d,ids=pids();d.ex=ids[d.i%ids.length];Object.assign(d,{lv:null,bd:[[],[],[],[]],gs:[],nr:[],sol:[],last:0,res:null});X.kk={};X.gi=0;H.sec={};go('tlk',{need:[d.ex],ms:15000})},
+ $tlk(){const d=H.d;let lv=ans(d.ex);lv=[0,1,2].includes(lv)?lv:1;d.lv=lv;const pool=TLW.map((x,i)=>i).filter(i=>TLW[i][1]===lv);const[k]=fresh(TLW,pool,1);X.w=TLW[k];H.sec={[d.ex]:enc({w:X.w[0]},d.ex)};X.kk={};go('tlg',{ms:150000})},
+ '@tlg'(){const d=H.d,ids=pids();let ch=false;
+  for(const id of ids){const a=aOf(id);if(!a||!a.x||a.k<=(X.kk[id]||0))continue;X.kk[id]=a.k;
+   if(id===d.ex){const x=a.x;if(Array.isArray(x.bd)){d.bd=[0,1,2,3].map(i=>(Array.isArray(x.bd[i])?x.bd[i]:[]).filter(k=>typeof k==='string'&&TLI[k]).slice(0,6));ch=true}if(Array.isArray(x.nr)){d.nr=x.nr.filter(n=>typeof n==='number').slice(-30);ch=true}continue}
+   if(typeof a.x.g!=='string'||d.sol.includes(id))continue;const g=a.x.g.trim().slice(0,30);if(!g)continue;
+   if(anyClose(g,[X.w[0],...X.w.slice(2)])){d.sol.push(id);d.gs.push({i:++X.gi,p:id,ok:1});if(d.sol.length===1){d.last=1;H.end=Math.min(H.end,Date.now()+20000);H.ms=20000}}
+   else{if(d.gs.some(x=>x.p===id&&!x.ok&&norm(x.t)===norm(g)))continue;d.gs.push({i:++X.gi,p:id,t:g})}
+   d.gs=d.gs.slice(-24);ch=true}
+  if(d.sol.length&&d.sol.length>=ids.filter(i=>i!==d.ex).length)return this.fin();
+  if(ch)commit()},
+ $tlg(){this.fin()},
+ fin(){const d=H.d,V=TLV[d.lv],r={};d.ng=pids().filter(i=>i!==d.ex).length;d.sol.forEach((id,k)=>{const p=Math.round(V*(TLRK[k]||.2)/10)*10;r[id]=p;H.sc[id]+=p});const ep=d.sol.length?V:0;H.sc[d.ex]+=ep;d.res={w:X.w[0],r,ep};H.sec={};go('tlr')},
+ next(){if(H.d.i<H.d.n-1){H.d.i++;this.round()}else go('final')}
+};
+VS.tlsm={
+ tlk:()=>{const d=S.d,me=ME.pid===d.ex;return `${top()}${tmr()}${me?`<div class="tlhead"><small>${rlab()}</small><h2 class="d">دورك تشرح!</h2><p>اختر الصعوبة… وتطلع لك كلمة سرية تشرحها بالصور بس</p></div><div class="tlpick">${TLLV.map((l,i)=>`<button class="tlpk" data-a="${i}" data-n="1" style="--k:${i}"><span class="tlpin"><i style="--pc:${['#3D7DD8','#E0A21A','#E5432D'][i]}"></i></span><b class="d">?</b><em>${l}</em><small>${TLV[i]} نقطة</small></button>`).join('')}</div>`:`<div class="tlhead"><small>${rlab()}</small>${avBig(d.ex)}<h2 class="d">${esc(nm(d.ex))} عند السبّورة</h2><p>قاعد يختار كلمة سرية… جهّز نفسك تخمّن من الصور!</p></div>`}${skipBar()}`},
+ tlg:()=>{const d=S.d,me=ME.pid===d.ex,solved=(d.sol||[]).includes(ME.pid),w=(sec()||{}).w;
+  const banner=d.last?`<div class="tllast d" data-live="tllast">فرصة أخيرة! ${d.sol.length} حلّوها</div>`:'';
+  const info=`<div class="tlinfo"><span class="tllv l${d.lv}">${TLLV[d.lv]} · ${TLV[d.lv]}</span><span class="tlex">${avS(d.ex)} ${esc(nm(d.ex))} يشرح</span></div>`;
+  if(me){const st=tlSt();return `${top()}${tmr()}<div class="tlword"><small>كلمتك السرية</small><b class="d">${esc(w||'…')}</b></div><div class="tlbw tlme" data-live="tlbd">${banner}${tlBoard(st.bd,true)}</div><div data-live="tlfd">${tlFeed(d,true)}</div><div class="tlpalw"><div class="tltabs">${TLCAT.map(([c,l])=>`<button class="tltab${st.c===c?' on':''}" data-do="tlcat" data-c="${c}">${l}</button>`).join('')}</div><div class="tlpal">${Object.keys(TLI).filter(k=>TLI[k][1]===st.c).map(k=>tlCard(k,`data-do="tladd" data-k="${k}"`,'button')).join('')}</div></div>${isHost?hb([['skip','إنهاء الجولة','k']]):''}`}
+  return `${top()}${tmr()}${info}<div class="tlbw" data-live="tlbd">${banner}${tlBoard(d.bd,false)}</div><div data-live="tlfd">${tlFeed(d,false)}</div><div class="tlinw" data-live="tlin">${!inGame()?'':solved?`<div class="tlsolved d">حليتها! 🎉 <small>ننتظر الباقين…</small></div>`:`<form class="tlform" data-form="tlg"><input id="tlg" autocomplete="off" maxlength="30" placeholder="وش هي؟ اكتب تخمينك…"><button class="btn">خمّن</button></form>`}</div>${isHost?hb([['skip','إنهاء الجولة','k']]):''}`},
+ tlr:()=>{const d=S.d,r=d.res,rows=[...d.sol.map(id=>[id,r.r[id],'حلّها']),[d.ex,r.ep,'الشارح']];return `${top()}<div class="tlrev"><small>الكلمة السرية</small><b class="d">${esc(r.w)}</b><p>${d.sol.length?(d.sol.length>=(d.ng||99)?'الكل فكّها!':`${d.sol.length} فكّوها`):'ولا أحد فكّها!'}</p></div><div class="tlbw tlsmb">${tlBoard(d.bd,false)}</div><div class="card skres">${rows.map(([id,p,l],k)=>`<div class="row${id===d.ex?' tlexr':''}" style="animation-delay:${k*.07}s">${avS(id)}<span>${esc(nm(id))}</span><small class="skv">${l}</small>${p?`<b class="plus">+${p}</b>`:'<b>0</b>'}</div>`).join('')}</div>${board(1)}${nextBar('الشارح الجاي')}`}
+};
+Object.assign(LBL,{tlk:'السبّورة',tlg:'',tlr:'الحل'});
+ART.tlsm=svgA(`<rect x="13" y="24" width="94" height="66" rx="7" fill="#2C5E3F" stroke="#9C6644" stroke-width="5"/><path d="M22 82h20M70 36h20" stroke="#FFF8EA" stroke-width="2" opacity=".5"/><g transform="rotate(-7 40 57)"><rect x="22" y="36" width="36" height="42" rx="5" fill="#FFF8EA" stroke-width="3"/><svg class="tli" x="25" y="40" width="30" height="30" viewBox="0 0 48 48">${TLI.food[2]}</svg><circle cx="40" cy="36" r="5" fill="#E5432D" stroke-width="3"/></g><g transform="rotate(6 80 57)"><rect x="62" y="36" width="36" height="42" rx="5" fill="#FFF8EA" stroke-width="3"/><svg class="tli" x="65" y="40" width="30" height="30" viewBox="0 0 48 48">${TLI.tower[2]}</svg><circle cx="80" cy="36" r="5" fill="#3D7DD8" stroke-width="3"/></g>`,'#FFD23F');
+GAMES.tlsm.art=ART.tlsm;TH.tlsm=['#14301F','#2C5E3F','#8FD3A8','#FFD23F','grid',['star','pencil'],1];
+Object.assign(DO,{
+ tlsl(t){const st=tlSt();st.s=+t.dataset.s;snd('tap');render();tlMark()},
+ tlrm(t){const st=tlSt(),i=+t.dataset.s,j=+t.dataset.j;st.bd[i].splice(j,1);st.s=i;actQ({bd:st.bd,nr:st.nr});snd('swoosh');render();tlMark()},
+ tladd(t){const st=tlSt(),k=t.dataset.k,L=st.bd[st.s];const at=L.indexOf(k);if(at>=0)L.splice(at,1);else{if(L.length>=6){toast('كل خانة تاخذ 6 صور بالكثير');return}L.push(k)}actQ({bd:st.bd,nr:st.nr});snd('flip');vib(8);render();tlMark()},
+ tlcat(t){const st=tlSt();st.c=t.dataset.c;snd('tap');document.querySelectorAll('.tltab').forEach(b=>b.classList.toggle('on',b.dataset.c===st.c));const g=document.querySelector('.tlpal');if(g){g.innerHTML=Object.keys(TLI).filter(k=>TLI[k][1]===st.c).map(k=>tlCard(k,`data-do="tladd" data-k="${k}"`,'button')).join('');g.scrollTop=0;tlMark()}},
+ tlnr(t){const st=tlSt(),i=+t.dataset.i,at=st.nr.indexOf(i);at>=0?st.nr.splice(at,1):st.nr.push(i);actQ({bd:st.bd,nr:st.nr});snd('tap');vib(10);render()}
+});
+
+function tlMark(){if(!S||S.g!=='tlsm'||S.ph!=='tlg')return;const st=tlSt(),on=st.bd[st.s]||[];document.querySelectorAll('.tlpal [data-k]').forEach(b=>b.classList.toggle('on',on.includes(b.dataset.k)))}
 
 const SKCOL=[['أحمر','#E5432D'],['أزرق','#2D4FD6'],['أخضر','#06A77D'],['أصفر','#F7B32B'],['بنفسجي','#6A3FD1'],['برتقالي','#F28C28']];
 const skIcon=(e,bg)=>`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="${bg}" stroke="#1D1510" stroke-width="4"/><text x="60" y="78" font-size="52" text-anchor="middle">${e}</text></svg>`;
@@ -5510,6 +5842,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.datas
  if(f==='hid'){const v=$('#hg').value.trim();if(!v)return;if(((S.d.w||{})[ME.pid]||0)>=3)return toast('خلصت محاولاتك');act({g:v});$('#hg').value=''}
  if(f==='ms'){const v=($('#msi').value||'').trim();if(v)answer({g:v})}
  if(f==='drg'){const i=$('#drg'),v=i.value.trim();if(!v)return;act({g:v});i.value='';i.focus()}
+ if(f==='tlg'){const i=$('#tlg'),v=(i.value||'').trim();if(!v)return;act({g:v});i.value='';snd('tap');return}
  if(f==='tqg'){const i=$('#tqg'),v=(i.value||'').trim();if(!v)return;act({g:v});i.value='';snd('tap');return}
  if(f==='inw'){const fs=[...document.querySelectorAll('[data-inf]')].map(x=>x.value.trim());answer({f:fs,stop:1});return}
  if(f==='oqa'){const v=($('#oqa').value||'').trim();if(v)answer(v.slice(0,40));return}
