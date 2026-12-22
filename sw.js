@@ -1,5 +1,5 @@
 /* سمرة — يشغّل اللعبة كتطبيق ويخليها تفتح بسرعة حتى لو النت ضعيف */
-const V='samra-v18';
+const V='samra-v19';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png','./icons/favicon-48.png'];
 const LIBS=/^https:\/\/(unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
@@ -17,7 +17,7 @@ self.addEventListener('fetch',e=>{
     return}
   // الأيقونات والملفات الثابتة والمكتبات والخطوط: من المحفوظ، ونحدّثها بالخلفية
   if(u.origin===location.origin||LIBS.test(r.url)){
-    e.respondWith((async()=>{const c=await caches.open(V);const hit=await c.match(r);
+    e.respondWith((async()=>{const c=await caches.open(V);const hit=await c.match(r);if(hit&&u.pathname.includes('/img/'))return hit;
       const net=fetch(r).then(res=>{if(res.ok||res.type==='opaque')c.put(r,res.clone());return res}).catch(()=>hit);
       return hit||net})());
   }
