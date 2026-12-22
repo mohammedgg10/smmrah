@@ -1184,7 +1184,8 @@ body.fit .stage>.chw{flex:none}
 .chc.ink::before{content:'';inset:0;background:radial-gradient(circle,#FF3B28 10%,#E5432D99 48%,#E5432D00 74%);opacity:1;animation:chpul .8s ease-in-out infinite alternate}
 @keyframes chpul{to{opacity:.55}}
 .cpw{position:absolute;inset:1% 1% 3%;z-index:2;pointer-events:none}
-.cpw.cmv{z-index:5;animation:chmv .23s cubic-bezier(.3,.7,.3,1) both}
+.cpw.cmv0,.cpw.cmv1{z-index:5;animation:chmv .23s cubic-bezier(.3,.7,.3,1) both}.cpw.cmv1{animation-name:chmvb}
+@keyframes chmvb{from{transform:translate(var(--dx),var(--dy))}}
 @keyframes chmv{from{transform:translate(var(--dx),var(--dy))}}
 .cpw.cdead{transform-origin:50% 90%;animation:chdead .9s .4s cubic-bezier(.5,0,.6,1.4) forwards}
 @keyframes chdead{to{transform:rotate(82deg) translate(-8%,8%)}}
@@ -1209,7 +1210,7 @@ body.fit .stage>.chw{flex:none}
 .chpm>div{display:flex;gap:8px}.chpm button{width:clamp(56px,17vw,78px);padding:6px 4px;background:#EBD2A3;color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);cursor:pointer}.chpm button .cp{height:auto;aspect-ratio:1}.chpm small{display:block;font-size:12px;font-weight:800}
 .chlock{margin:0;font-weight:800}.chlock small{opacity:.75;font-weight:600}
 .chrv{padding-bottom:0}
-@media (prefers-reduced-motion:reduce){.cpw.cmv,.chck.low{animation:none}}
+@media (prefers-reduced-motion:reduce){.cpw.cmv0,.cpw.cmv1,.chck.low{animation:none}}
 /* تثبيت مربعات بقية اللوحات */
 .dm8,.ot{grid-template-rows:repeat(8,minmax(0,1fr));grid-template-columns:repeat(8,minmax(0,1fr))}.shg{grid-template-rows:repeat(8,minmax(0,1fr))}.dmc,.otc,.utc,.shc{min-width:0;min-height:0;overflow:hidden}
 .ut,.utb{grid-template-rows:repeat(3,minmax(0,1fr));grid-template-columns:repeat(3,minmax(0,1fr))}.utb,.utc{min-height:0;aspect-ratio:auto}
@@ -5149,14 +5150,9 @@ const CPD={
  R:v=>cpBase(v)+cpBody(v,'M32 73C37.5 65 38 52 37 40H63C62 52 62.5 65 68 73Z','M38.4 69C41.4 62 41.8 53 41.2 45')+cpCol(v,37.6,32,6)+cpBody(v,'M28.5 17.5Q28.5 15.5 30.5 15.5H36.5Q38.5 15.5 38.5 17.5V21.5H44.5V17.5Q44.5 15.5 46.5 15.5H53.5Q55.5 15.5 55.5 17.5V21.5H61.5V17.5Q61.5 15.5 63.5 15.5H69.5Q71.5 15.5 71.5 17.5V31Q71.5 38 65 38H35Q28.5 38 28.5 31Z','M32.4 20V31')+`<path d="M29 29.6H71" stroke="${v.sh}" stroke-width="1.8" opacity=".5"/><path d="M45.5 71V60.5a4.5 4.5 0 0 1 9 0V71z" fill="${v.o}" opacity=".7"/>`,
  N:v=>cpBase(v)+cpBody(v,'M31.5 73C31 62 43 57 45.6 46.6C41.4 49 38.6 50.6 35.6 53.6C33.2 56 30.6 57.4 27.6 56.6C23 55.4 20.6 51.6 21.6 47.4C22.6 43.4 27.4 38.6 29.2 32.6C30.4 27.4 32.6 22.4 37.6 18.6L37.2 9.6C41 11 43.6 12.8 45.8 15.4L49.6 9.4C51.6 11.6 53 13.8 53.6 16.4C66.4 21 73.4 34 71.6 50C70.6 58.6 67.4 65 69 73Z','')+
   `<path d="M52 17.6C62 24 66.4 35 64.8 49C64 57 61.6 65 62 72" fill="none" stroke="${v.sh}" stroke-width="2.2" opacity=".55"/><path d="M57.4 21.4L62.4 19.6M62.4 28.4L68.2 26.6M65 36.6L71.4 35.8M65.2 45.2L72 45.4M63.6 54.4L70.6 55.6M62 63.4L68 65" stroke="${v.o}" stroke-width="2.2" stroke-linecap="round"/><path d="M35 27.6C37.4 25 40.6 24.8 42.8 26.6C40.8 29.6 37 30 35 27.6Z" fill="${v.o}"/><circle cx="38.6" cy="26.9" r="1" fill="#fff"/><ellipse cx="26.4" cy="48.4" rx="1.9" ry="1.4" fill="${v.o}" transform="rotate(-40 26.4 48.4)"/><path d="M27.2 54C30 53.6 32 51.8 33.4 49.8" fill="none" stroke="${v.o}" stroke-width="1.9" stroke-linecap="round"/><path d="M33.4 31C32.2 37 28.4 41 26.6 44.4" fill="none" stroke="${v.hl}" stroke-width="2.4" stroke-linecap="round" opacity=".7"/><path d="M45.6 46.6C48.6 44.4 50.4 41 50.4 37" fill="none" stroke="${v.o}" stroke-width="2" stroke-linecap="round" opacity=".7"/>`,
- B:v=>cpBase(v)+cpBody(v,'M32 73C38 67 41 61 42 54H62C62.6 61 64 67 68 73Z','M40 69C43 65 44.6 61 45.4 58')+
-  `<path d="M39 20C28.6 24.6 24.8 34 25.4 44.6C25.8 52 25.4 56.4 22.4 57.6C20 58.4 18.2 56.6 16.4 54.6L12.4 60C16 65.4 22.4 67.2 27.4 64.4C33.4 61 33.6 53.6 34.4 48.6L44 42Z" fill="url(#cb${v.id})" stroke="${v.o}" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M26.4 38.4L31.4 37M25.9 44L31.6 43.4M26 49.6L32 50.2M24.6 55.6L30 58" stroke="${v.sh}" stroke-width="1.7" stroke-linecap="round" opacity=".65"/>
-  <path d="M34 26C37 14.6 49 9.4 60 13C71 16.8 76 28 73 39.4C70.6 49.4 63.4 56.6 53.4 56.6C42 56.6 35 48.6 33.6 39Z" fill="url(#cs${v.id})" stroke="${v.o}" stroke-width="2.4"/>
-  <path d="M55 21C67 15.6 79.6 21.6 81 34.4C82 45 76.4 54.4 69 58.4C66 60 63.6 57.6 62.4 54.4C61 50.8 56.6 49.6 53.8 44.4C49.8 37 49.4 24 55 21Z" fill="url(#cb${v.id})" stroke="${v.o}" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M59 26C67.4 22.4 75.4 26.6 76 35.6C76.4 42.6 73.4 48.6 69.6 51.6" fill="none" stroke="${v.sh}" stroke-width="1.8" opacity=".5" stroke-linecap="round"/>
-  <path d="M39 47.6C38.6 54 33.6 60.6 25.8 62.8C32.4 65.6 43 61 45.6 50.6Z" fill="url(#cg${v.id})" stroke="${v.o}" stroke-width="2"/>
-  <circle cx="42.6" cy="32" r="2.7" fill="${v.o}"/><circle cx="41.8" cy="31.1" r=".9" fill="#fff"/><path d="M39 27.2C40.6 25.4 43.4 25.2 45.2 26.6" fill="none" stroke="${v.o}" stroke-width="1.7" stroke-linecap="round"/><path d="M43 17.8C46 15.6 49.4 14.8 52.4 15" stroke="${v.hl}" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".75"/>`,
+ B:v=>cpBase(v,-1)+cpBody(v,'M32.5 73C40 66 43 58 43 49H57C57 58 60 66 67.5 73Z','M40.6 69C44.4 63 46 57 46.2 52')+cpCol(v,50,36.5,5)+cpCol(v,44.4,33,6.2)+
+  cpBody(v,'M39.6 44.6C33.4 40.4 31.4 34.6 33.2 28.6C35.4 21.6 43.4 17.6 50 10.6C56.6 17.6 64.6 21.6 66.8 28.6C68.6 34.6 66.6 40.4 60.4 44.6Z','M37.4 33.4C37.6 28.4 41.4 25.2 45 21.8')+
+  `<path d="M61.4 20.6L52.6 32.4" stroke="${v.o}" stroke-width="4.6" stroke-linecap="round"/><path d="M62.8 22.4L54.6 33.4" stroke="${v.hl}" stroke-width="1.2" stroke-linecap="round" opacity=".45"/><path d="M41 41.4C46.6 42.8 53.4 42.8 59 41.4" fill="none" stroke="${v.sh}" stroke-width="1.8" stroke-linecap="round" opacity=".5"/><circle cx="50" cy="9.4" r="4.8" fill="url(#cs${v.id})" stroke="${v.o}" stroke-width="2.2"/><circle cx="48.4" cy="7.8" r="1.3" fill="${v.hl}" opacity=".9"/>`,
  Q:v=>cpBase(v,1)+cpBody(v,'M31 73C39 65 42 55 42 45H58C58 55 61 65 69 73Z','M39.6 69C44 62 45.4 55 45.6 49')+cpCol(v,46.6,37,5)+cpCol(v,40.6,33,6)+
   cpBody(v,'M34 41L22.6 18.6L35 27.4L37.6 12.6L46 25L50 9.6L54 25L62.4 12.6L65 27.4L77.4 18.6L66 41Z','M33.6 31.4L36.6 38')+`<path d="M35.6 35.4C44 37.6 56 37.6 64.4 35.4" fill="none" stroke="url(#cg${v.id})" stroke-width="3"/>`+[[22.4,17.4,3.6],[37.4,11.4,3.6],[50,8,4.2],[62.6,11.4,3.6],[77.6,17.4,3.6]].map(a=>cpGem(v,...a)).join(''),
  K:v=>cpBase(v,2)+cpBody(v,'M30 73C38.6 65 41 56 41 47H59C59 56 61.4 65 70 73Z','M38.8 69C43 62 44.6 56 44.8 51')+cpCol(v,48,36,5)+cpCol(v,42,31.5,6.2)+
@@ -5239,7 +5235,7 @@ function chBoard(d,end){const me=ME.pid,sd=chSide(d,me),fl=sd===1,can=end?0:chCa
  const sg=!end&&sd===d.tr?Object.entries(d.sg||{}):[];
  return `<div class="chb${can?' act':''}${can===1?' sug':''}" ${can?'data-chb="1"':''}><div class="chg">${idx.map((i,n)=>{const x=s.b[i],r=Math.floor(i/8),c=i%8,F=from.has(i),T=to.has(i);let an='';
    if(x&&lm!=null&&lm%100===i&&age<230){const f=Math.floor(lm/100),q=fl?-1:1;an=`style="--dx:${(f%8-c)*q*100}%;--dy:${(Math.floor(f/8)-r)*q*100}%;animation-delay:-${age}ms"`}
-   return `<button class="chc${(r+c)%2?' dk':''}${T?(x?' tox':' to'):''}${sel&&sel.f===i?' sel':''}${lm!=null&&(Math.floor(lm/100)===i||lm%100===i)?' lm':''}${kc===i?' ink':''}" data-sq="${i}" aria-label="${'abcdefgh'[c]}${8-r}" ${F||T?'data-do="chs"':'disabled'}>${n%8===0?`<i class="crk">${8-r}</i>`:''}${n>55?`<i class="cfl">${'abcdefgh'[c]}</i>`:''}${x?`<span class="cpw${an?' cmv':''}${mate&&kc===i?' cdead':''}" ${an}>${cpUse(x)}</span>`:''}</button>`}).join('')}</div>${sg.length?`<svg class="chsg" viewBox="0 0 8 8">${sg.map(([id,m],k)=>chArrow(m%10000,fl,['#2D9CDB','#F2994A','#9B51E0','#27AE60','#EB5757'][k%5],k)).join('')}</svg>`:''}${sel&&sel.pm!=null?`<div class="chpm"><b class="d">ترقية الجندي إلى</b><div>${CHPR.map((t,k)=>`<button data-do="chp" data-k="${k}">${cpUse(col+t)}<small>${['وزير','قلعة','فيل','حصان'][k]}</small></button>`).join('')}</div></div>`:''}</div>`}
+   return `<button class="chc${(r+c)%2?' dk':''}${T?(x?' tox':' to'):''}${sel&&sel.f===i?' sel':''}${lm!=null&&(Math.floor(lm/100)===i||lm%100===i)?' lm':''}${kc===i?' ink':''}" data-sq="${i}" aria-label="${'abcdefgh'[c]}${8-r}" ${F||T?'data-do="chs"':'disabled'}>${n%8===0?`<i class="crk">${8-r}</i>`:''}${n>55?`<i class="cfl">${'abcdefgh'[c]}</i>`:''}${x?`<span class="cpw${an?' cmv'+(d.mv%2):''}${mate&&kc===i?' cdead':''}" ${an}>${cpUse(x)}</span>`:''}</button>`}).join('')}</div>${sg.length?`<svg class="chsg" viewBox="0 0 8 8">${sg.map(([id,m],k)=>chArrow(m%10000,fl,['#2D9CDB','#F2994A','#9B51E0','#27AE60','#EB5757'][k%5],k)).join('')}</svg>`:''}${sel&&sel.pm!=null?`<div class="chpm"><b class="d">ترقية الجندي إلى</b><div>${CHPR.map((t,k)=>`<button data-do="chp" data-k="${k}">${cpUse(col+t)}<small>${['وزير','قلعة','فيل','حصان'][k]}</small></button>`).join('')}</div></div>`:''}</div>`}
 const CHD_={nt:1};
 function chMsg(d){const me=ME.pid,sd=chSide(d,me),can=chCan(d),cur=chPly(d,d.tr),ck=d.chk?'<em class="chkk">كش!</em> ':'',sgn=Object.keys(d.sg||{}).length;
  if(typeof my()==='number')return 'تمام…';
@@ -5975,8 +5971,20 @@ function render(){try{trackScores()}catch(e){}try{setWorld(worldKey())}catch(e){
  const lb=S.ph==='intro'?g.t:S.ph==='night'?'الليلة '+S.d.n:LBL[S.ph]||'';
  paint([S.g,S.ph,S.r].join(':'),html,lb);try{drawHook()}catch(e){}try{rxHook()}catch(e){}try{skHook();simHook();tugHook();g4Hooks()}catch(e){console.error(e)}
 }
+/* تحديث اللوحات في مكانها بدون إعادة بناء الشاشة (يمنع الوميض) */
+const SOFT=new Set(['ch','dl','tlg']);
+function morph(o,n){
+ if(o.nodeType!==1){if(o.nodeValue!==n.nodeValue)o.nodeValue=n.nodeValue;return}
+ for(const a of [...o.attributes])if(!n.hasAttribute(a.name))o.removeAttribute(a.name);
+ for(const a of n.attributes)if(o.getAttribute(a.name)!==a.value)o.setAttribute(a.name,a.value);
+ morphKids(o,n)}
+function morphKids(o,n){const A=[...o.childNodes].filter(x=>!(x.classList&&x.classList.contains('rip'))),B=[...n.childNodes];
+ B.forEach((b,i)=>{const a=A[i];if(!a)o.appendChild(b);else if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName)o.replaceChild(b,a);else morph(a,b)});
+ for(let i=B.length;i<A.length;i++)A[i].remove()}
 function paint(key,html,label){
  const app=$('#app'),ph=key.split(':').slice(0,2).join(':');
+ if((key!==lastKey||force)&&S&&SOFT.has(S.ph)&&ph===lastPh&&pending==null&&app.querySelector('.stage')){
+  if(key!==lastKey)shownAt=Date.now();lastKey=key;force=false;const t=document.createElement('div');t.innerHTML=html;morphKids(app,t);timers();try{premiumMount()}catch(e){}return}
  if(key!==lastKey||force){
   const newKey=key!==lastKey,phx=ph!==lastPh,curt=ph!==lastPh&&lastPh&&label&&!force&&!ph.startsWith('home');lastKey=key;lastPh=ph;force=false;pending=html;
   const swap=()=>{if(pending==null)return;app.innerHTML=pending;pending=null;app.classList.toggle('phx',phx);app.classList.remove('in');void app.offsetWidth;app.classList.add('in');if(newKey){shownAt=Date.now();window.scrollTo(0,0)}mount();timers()};
@@ -5984,7 +5992,7 @@ function paint(key,html,label){
   if(curt){curtain(label);setTimeout(swap,330)}else swap();
  }else{
   if(pending!=null){pending=html;return}
-  const t=document.createElement('div');t.innerHTML=html;t.querySelectorAll('[data-live]').forEach(n=>{const o=app.querySelector(`[data-live="${n.dataset.live}"]`);if(o&&o.innerHTML!==n.innerHTML)o.innerHTML=n.innerHTML});try{premiumMount()}catch(e){}
+  const t=document.createElement('div');t.innerHTML=html;t.querySelectorAll('[data-live]').forEach(n=>{const o=app.querySelector(`[data-live="${n.dataset.live}"]`);if(o&&o.innerHTML!==n.innerHTML){if(S&&SOFT.has(S.ph))morphKids(o,n);else o.innerHTML=n.innerHTML}});try{premiumMount()}catch(e){}
  }
 }
 function curtain(label){try{return cinCurtain(label)}catch(e){}const c=$('#cur');c.querySelector('b').textContent=label;c.classList.remove('go');void c.offsetWidth;c.classList.add('go');snd('swoosh')}
