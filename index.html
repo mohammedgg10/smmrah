@@ -2829,8 +2829,9 @@ function qSel(B){const q=(H&&H.qc)||'all',dv=(H&&+H.qd)||0,m=TG.get(B)||{},e=BM.
  if(e)e.m.forEach((x,j)=>{if((q==='all'||qcHit(x,q))&&(!dv||(+x.d||1)===dv))out.push(b+j)});return out}
 function pool(B,n){let c=qSel(B);if(c.length<n){const q=H.qc,dv=H.qd;H.qd=0;c=qSel(B);if(c.length<n){H.qc='gen';c=[...new Set([...c,...qSel(B)])]}if(c.length<n)c=B.map((_,i)=>i);H.qc=q;H.qd=dv}return mix(B,c,Math.min(n,B.length))}
 /* الفئات اللي لها محتوى كافي في اللعبة الحالية */
-const LXG=['race','seat','turn'];const qcLx=k=>{const q=H&&H.qc;if(!q||q==='all')return true;const c=QMAP[LXK(k).c]||LXK(k).c;return c===q||q==='ksa'&&/^ksa/.test(k)};
-const QCC={};function qcList(g){if(QCC[g])return QCC[g];const n={};if(LXG.includes(g))for(const k of RACEK){const c=QMAP[LXK(k).c]||LXK(k).c;n[c]=(n[c]||0)+10;if(/^ksa/.test(k))n.ksa=(n.ksa||0)+10}
+const LXG=['race','seat','turn'];const qcLx=k=>{const q=H&&H.qc;if(!q||q==='all')return true;const c=qcK(k);return c===q||q==='ksa'&&/^ksa/.test(k)};
+const qcK=k=>{const c=window.SB.qk(k);return QMAP[c]||c};
+const QCC={};function qcList(g){if(QCC[g])return QCC[g];const n={};if(LXG.includes(g))for(const k of RACEK){const c=qcK(k);n[c]=(n[c]||0)+10;if(/^ksa/.test(k))n.ksa=(n.ksa||0)+10}
  else for(const b of BKG[g]||[]){const B=BKS[b],m=TG.get(B)||{},e=BM.get(B);for(const c in m)n[c]=(n[c]||0)+m[c].length;if(e)for(const x of e.m){n[x.c]=(n[x.c]||0)+1;if(KSAT.test(x.t||''))n.ksa=(n.ksa||0)+1}}
  return QCC[g]=QC.filter(([k])=>k==='all'||k==='gen'||(n[k]||0)>=4)}
 const qdOn=g=>!['cats6','tri6','salfa','clock','tlsm','hidden','who'].includes(g)&&(LXG.includes(g)||(BKG[g]||[]).some(b=>{const e=BM.get(BKS[b]);return e&&new Set(e.m.map(x=>x.d)).size>1}));
