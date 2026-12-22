@@ -6131,14 +6131,14 @@ const IMC={
 const IMD=16000,IMH=7000;
 async function picBig(t,ex){const BAD=['Q5','Q15632617','Q95074','Q4167410','Q11424','Q482994','Q134556','Q7366','Q5398426','Q7889','Q4830453','Q215380','Q571','Q7725634','Q202866','Q24856','Q101352','Q202444'];
  const look=async q=>{const j=await(await fetch('https://ar.wikipedia.org/w/api.php?action=query&format=json&origin=*'+q+'&prop=pageimages|pageprops&piprop=thumbnail&pithumbsize=900&ppprop=page_image_free|wikibase_item|disambiguation')).json();
- const p=j.query&&j.query.pages&&Object.values(j.query.pages)[0],pp=p&&p.pageprops;if(!p||!p.thumbnail||!pp||!pp.page_image_free||'disambiguation' in pp||/\.svg/i.test(pp.page_image_free))return null;
+ const p=j.query&&j.query.pages&&Object.values(j.query.pages)[0],pp=p&&p.pageprops;if(!p||!p.thumbnail||!pp||!pp.page_image_free||'disambiguation' in pp||/\.svg/i.test(pp.page_image_free)||ex&&/\.(png|gif)/i.test(pp.page_image_free))return null;
  if(pp.wikibase_item){const w=await(await fetch('https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&property=P31&entity='+pp.wikibase_item)).json();if(((w.claims||{}).P31||[]).some(c=>{const v=c.mainsnak&&c.mainsnak.datavalue;return v&&BAD.includes(v.value.id)}))return null}
  return p.thumbnail.source};
  try{return await look('&redirects=1&titles='+encodeURIComponent(t))||(ex?null:await look('&generator=search&gsrlimit=1&gsrsearch='+encodeURIComponent(t)))}catch(e){return null}}
 const imPts=(t,t0)=>{const p=Math.max(0,Math.min(1,(t-t0)/IMD));return Math.round(60+240*(1-p))};
 /* نوسّع ألعاب الصور من قاعدة المعلومات: أعلام كل الدول، وصور من ويكيبيديا لكلمات المعجم */
 IMGX.flag=()=>{const B=IMG.flag;if(B.x)return;B.x=1;const have=new Map(B.map(x=>[x.c,x]));for(const c of window.SB.C){const k=c.id.toLowerCase();if(have.has(k)){const h=have.get(k);h.id=c.id;h.g=c.rg;continue}B.push({c:k,n:c.n,g:c.rg,id:c.id,src:`https://flagcdn.com/w640/${k}.png`})}};
-['zoom','blur'].forEach(m=>IMGX[m]=()=>{const B=IMG[m];if(B.x)return;B.x=1;const have=new Set(B.map(x=>norm(x.n)));for(const x of window.SB.pics(m)){if(have.has(norm(x.n)))continue;have.add(norm(x.n));B.push({s:x.s,n:x.n,g:x.g,e:1})}});
+['zoom','blur'].forEach(m=>IMGX[m]=()=>{const B=IMG[m];if(B.x)return;B.x=1;const have=new Set([...B.map(x=>x.n),'كرك','لبؤة','شبل'].map(norm));for(const x of window.SB.pics(m)){if(have.has(norm(x.n)))continue;have.add(norm(x.n));B.push({s:x.s,n:x.n,g:x.g,e:1})}});
 const FTW=[['td','ro'],['id','mc'],['ie','ci'],['au','nz'],['nl','lu'],['ni','sv','hn'],['sn','ml','gn'],['no','is'],['ve','co','ec'],['ru','si','sk'],['in','ne']],flTwin=(a,b)=>FTW.some(t=>t.includes(a)&&t.includes(b));
 /* سؤال مختلف على نفس العلم: عاصمته أو عملته أو قارته أو جارته */
 function flagAsk(it){const C=window.SB.C,i=C.findIndex(c=>c.id===it.id);if(i<0)return null;const c=C[i],T=[],oth=(L,a)=>shuffle([...new Set(L.filter(x=>x&&norm(x)!==norm(a)))]).slice(0,3),nb=C.filter(x=>x.rg===c.rg);
@@ -6781,7 +6781,7 @@ VS.race={
 
 /* ---------- السلسلة: كل كلمة تبدأ بآخر حرف ---------- */
 let WDS=null,WDP=null;
-function loadDict(){if(WDS)return Promise.resolve(WDS);if(WDP)return WDP;return WDP=fetch('words.txt').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const S2=new Set();let p='';const re=/(\d)([^\d]*)/g;let m;while(m=re.exec(t)){p=p.slice(0,+m[1])+m[2];S2.add(p)}if(S2.size<5000)throw 0;return WDS=S2}).catch(()=>{const S2=new Set();window.SB.CAT.forEach(c=>c.W.forEach(x=>x.w.split(' ').forEach(w=>{const n=norm(w);if(n.length>2)S2.add(n)})));return WDS=S2})}
+function loadDict(){if(WDS)return Promise.resolve(WDS);if(WDP)return WDP;return WDP=(window.WTXT?Promise.resolve(window.WTXT):fetch('words.txt').then(r=>{if(!r.ok)throw 0;return r.text()})).then(t=>{const S2=new Set();let p='';const re=/(\d)([^\d]*)/g;let m;while(m=re.exec(t)){p=p.slice(0,+m[1])+m[2];S2.add(p)}if(S2.size<5000)throw 0;return WDS=S2}).catch(()=>{const S2=new Set();window.SB.CAT.forEach(c=>c.W.forEach(x=>x.w.split(' ').forEach(w=>{const n=norm(w);if(n.length>2)S2.add(n)})));return WDS=S2})}
 const wraw=s=>String(s||'').trim().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء$/,'');
 const chEnd=w=>{const r=wraw(w),c=r.slice(-1);return c==='ة'?['ت','ه']:[c]};
 const CHL='ابتجحخدرسشصعفقكلمنهوي'.split('');
