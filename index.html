@@ -1770,7 +1770,7 @@ body.fit:not(.kb) .stage>.hints,body.fit:not(.kb) .stage>.dist{flex:1 0 auto!imp
 @media (max-width:340px){.tmgc svg.i3{width:36px;height:36px}.tmgc{font-size:13px}}
 </style>
 
-<script src="bank-2.js"></script>
+<script src="bank-3.js"></script>
 <style>
 /* ================= ألعاب الكلمات + لغز اليوم + الشاشة الكبيرة ================= */
 .catsm{display:flex;justify-content:center;margin:2px 0}.catsm .btn{min-height:46px;font-size:17px;padding:6px 22px}
@@ -2532,7 +2532,7 @@ tagPush(BID,'net',[['منصات سوشال ميديا',['إكس','إنستقرا
 
 
 /* ---------- محتوى إضافي كبير: فئات جديدة (علوم، جغرافيا، أكل، تاريخ، السعودية) وأسئلة عامة بصعوبات متفاوتة ---------- */
-QC.push(['tech','تقنية وشركات'],['lang','لغة عربية'],['en','إنجليزي'],['sci','علوم وطبيعة'],['geo','جغرافيا وسفر'],['food','أكل وطبخ'],['hist','تاريخ'],['ksa','السعودية']);
+QC.push(['tech','تقنية وشركات'],['lang','لغة عربية'],['en','إنجليزي'],['sci','علوم وطبيعة'],['geo','جغرافيا وسفر'],['food','أكل وطبخ'],['hist','تاريخ'],['ksa','السعودية']);QC.splice(QC.findIndex(q=>q[0]==='tv')+1,0,['game','ألعاب إلكترونية']);
 const addU=(B,c,items)=>{const have=new Set(B.map(x=>JSON.stringify(x)));const f=items.filter(x=>{const k=JSON.stringify(x);if(have.has(k))return false;have.add(k);return true});if(c)tagPush(B,c,f);else B.push(...f)};
 
 /* برا السالفة: فئات جديدة */
@@ -2842,7 +2842,7 @@ const usedOf=B=>new Set(USED[bkey(B)]||[]);
 function markUsed(B,ids){const k=bkey(B);USED[k]=[...new Set([...(USED[k]||[]),...ids])]}
 function fresh(B,cands,n){const u=usedOf(B);let un=shuffle(cands.filter(i=>!u.has(i)));if(un.length<n){const k=bkey(B);USED[k]=(USED[k]||[]).filter(i=>!cands.includes(i));un=un.concat(shuffle(cands.filter(i=>!un.includes(i))))}const r=un.slice(0,n);markUsed(B,r);return r}
 const freshOrder=(B,cands)=>{const u=usedOf(B);return shuffle(cands.filter(i=>!u.has(i))).concat(shuffle(cands.filter(i=>u.has(i))))};
-/* ---------- بنك المحتوى الكبير (bank-2.js): يتحمّل لكل لعبة أول ما تنفتح، وبنفس الترتيب على كل الأجهزة ---------- */
+/* ---------- بنك المحتوى الكبير (bank-3.js): يتحمّل لكل لعبة أول ما تنفتح، وبنفس الترتيب على كل الأجهزة ---------- */
 let TVM=0;
 const BM=new Map(),QMAP={din:'rel',math:'gen'},HRMAP={'إسلاميات':'دين','لغة عربية':'لغة','تقنية وشركات':'تقنية','تاريخ وأدب':'تاريخ'};
 let BKS=null;
@@ -3193,7 +3193,7 @@ const texGet=()=>{const L=(ls.get('samra.tex')||'').split(',').filter(k=>GAMES[k
 const catT=c=>c.t.replace(/ ·.*/,''),TCB=g=>g==='salfa'?CATS:g==='clock'?DUEL:null;
 function catOpt(g){try{needB(g)}catch(e){console.error(e)}const B=TCB(g);if(B){const m=new Map();for(const c of B)m.set(catT(c),(m.get(catT(c))||0)+(c.w||c.p).length);const L=shuffle([...m].filter(x=>g==='salfa'||x[1]>=60).map(x=>x[0])).slice(0,15);return L.length>1?[['all','أي شي'],...L.map(t=>[t,t])]:null}
  if(!GAMES[g].qc)return null;const L=qcList(g);return L.length>2?L:null}
-const tcat=B=>{const t=H.T&&H.T.cv,all=idx(B),L=t?all.filter(i=>catT(B[i])===t):[];return fresh(B,L.length?L:all,1)[0]};
+const tcat=B=>{let t=H.T&&H.T.cv;const all=idx(B);if(!t){const T=[...new Set(all.filter(i=>{const m=mOf(B,i);return !m||m.c!=='game'||rnd(3)===0}).map(i=>catT(B[i])))];t=T[rnd(T.length)]}const L=t?all.filter(i=>catT(B[i])===t):[];return fresh(B,L.length?L:all,1)[0]};
 const qcBack=()=>{if(H.T&&H.T.q0)H.qc=H.T.q0};
 const TOURH={
  pick(){if(H.T.fixed){const T=H.T,g=T.fixed;T.p=null;T.g=g;T.last=g;T.r0={...H.sc};H.g=g;X={};H.d={};H.sec={};return go('intro',{ms:30000,need:pids()})}const T=H.T,ids=pids(),p=T.ord[T.k%T.ord.length],ok=tourOk(T.ex,ids.length),L=ok.length?ok:tourOk([],ids.length),e1=L.filter(k=>k!==T.last),el=e1.length?e1:L,dn=new Set(T.hist.map(h=>h.g));T.p=p;T.o=[...shuffle(el.filter(k=>!dn.has(k))),...shuffle(el.filter(k=>dn.has(k)))].slice(0,5);T.g=null;H.g=null;H.d={};H.sec={};X={};go('Tpick',{need:[p],ms:25000})},
@@ -6814,7 +6814,7 @@ const LINKW=`أشياء لها أسنان|سحّاب,مشط,منشار,مفتا�
 /* ================= ألعاب الكلمات الجماعية (دفعة لمّة) ================= */
 const LINK=LINKW.split('\n').filter(Boolean).map(l=>{const p=l.split('|');return[p[0],p[1].split(','),p[2].split(',')]});
 const LXK=k=>window.SB.LX[k],LXT=k=>LXK(k).W;
-const RACEK='food,fast,fruit,veg,drink,sweet,spice,land,sea,bird,bug,body,job,kitchen,home,tool,school,cloth,transport,place,nature,color,sport,tech,app,vgame,toy,ksacity,landmark,player,ksaplayer,club,ksaclub,anime,animech,film,series,cartoon,hero,carbrand,carmodel,carpart,brand,figure,celeb,lang,country,capital,city,quran,office,party,garage,plant,space'.split(',');
+const RACEK='food,fast,fruit,veg,drink,sweet,spice,land,sea,bird,bug,body,job,kitchen,home,tool,school,cloth,transport,place,nature,color,sport,tech,app,vgame,gchar,gcon,gstu,toy,ksacity,landmark,player,ksaplayer,club,ksaclub,anime,animech,film,series,cartoon,hero,carbrand,carmodel,carpart,brand,figure,celeb,lang,country,capital,city,quran,office,party,garage,plant,space'.split(',');
 /* يدوّر الكلمة في قائمة: المطابقة التامة أول، وبعدها القريبة */
 const wFind=(L,g,skip)=>{const n=norm(g);if(!n)return -1;let j=L.findIndex((x,i)=>!(skip&&skip(i))&&(norm(x.w)===n||(x.al||[]).some(a=>norm(a)===n)));if(j>=0)return j;if(n.length<3)return -1;return L.findIndex((x,i)=>!(skip&&skip(i))&&(close(g,x.w)||(x.al||[]).some(a=>close(g,a))))};
 const pickCat=(ks,min)=>{X.ck=X.ck||[];let c=shuffle(ks.filter(k=>!X.ck.includes(k)&&LXT(k).length>=(min||1)));if(!c.length){X.ck=[];c=shuffle(ks.filter(k=>LXT(k).length>=(min||1)))}{const q=c.filter(qcLx);if(q.length)c=q}X.ck.push(c[0]);return c[0]};
@@ -7046,7 +7046,7 @@ Object.assign(TH,{wink:['#2E1871','#6A3FD1','#C4B1FF','#FFD23F','grid',['eye','s
 const LKB=LINK.length,DAY0=Date.UTC(2026,11,1),dayNo=()=>{const n=new Date();return Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-DAY0)/864e5)+1};
 const seedSh=(a,R)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let DLY=null;
-function dailyMake(n){const P=seedSh(Array.from({length:LKB},(_,i)=>i),mulb(4242)),CK=RACEK.filter(k=>LXT(k).filter(x=>x.d<=2).length>=12);
+function dailyMake(n){const P=seedSh(Array.from({length:LKB},(_,i)=>i),mulb(4242)),CK=RACEK.filter(k=>!/^g(char|con|stu)$/.test(k)&&LXT(k).filter(x=>x.d<=2).length>=12);
  for(let t=0;t<80;t++){const R=mulb(n*7919+t*31+13),a=P[(2*n)%LKB],b=P[(2*n+1+t)%LKB],ks=seedSh(CK,R).slice(0,2);if(a===b||window.SB.qk(ks[0])===window.SB.qk(ks[1]))continue;
   const hw=[a,b].map(i=>LINK[i][1]),nh=hw.map(w=>w.map(norm)),cw=ks.map(k=>LXT(k).map(x=>norm(x.w)));
   if(nh[0].some(w=>nh[1].includes(w))||nh.flat().some(w=>cw[0].includes(w)||cw[1].includes(w)))continue;
@@ -7100,7 +7100,7 @@ window.addEventListener('resize',()=>{if(TVM)document.documentElement.style.setP
 
 BKS={CATS,FIB,SPEC,WHO,QUIZ,DUEL,SCR,BID,CODEW,OSC,HID,TM,TD,WZ,NUM,PREF,MIME,FEUD,DRAW,PRICE,MAJ,TOP,HRQ,ODQ,RVL,NEAR,TLW,LINK};
 Object.keys(GAMES).forEach(k=>{if(!ART[k])ART[k]=GAMES[k].art=i3('g_'+k,'art3')});
-['near','rev','hang','top10','feud','tlsm'].forEach(k=>GAMES[k].qc=1);
+['near','rev','hang','top10','feud','tlsm','oddq'].forEach(k=>GAMES[k].qc=1);
 /* ---------- بداية ---------- */
 try{Object.defineProperty(window,'__samra',{value:()=>({CODE,isHost,S,UI,ME,H,HRQ})})}catch(e){}
 const hot=window.claude&&window.claude.hot;
