@@ -6272,6 +6272,29 @@ Object.entries(IMC).forEach(([k,cf])=>{ART[k]=skIcon(cf.e,cf.c);const B=IMG[k];
  };
  Object.assign(LBL,{iml:'',img:'',imr:'النتيجة'});
 });
+/* ---------- خمّن المسلسل: المضيف يرفع صورة شخصية من جواله، والكل يخمّن من أي مسلسل أو أنمي ---------- */
+const chrs=()=>window.SB?window.SB.T('char'):[];
+async function chPic(f){if(!isHost||!H||H.ph!=='chup'||H.g!=='chars')return;
+ const u=URL.createObjectURL(f),im=new Image();
+ try{await new Promise((res,rej)=>{im.onload=res;im.onerror=rej;im.src=u});const k=Math.min(1,440/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);GAMES.chars.pick(c.toDataURL('image/jpeg',.74))}
+ catch(e){toast('الصورة ما انقرت، جرّب صورة ثانية')}finally{URL.revokeObjectURL(u)}}
+GAMES.chars={t:'خمّن المسلسل',c:'#7A4FD6',tc:'#fff',min:2,m:5,s:'صورة شخصية من مسلسل أو أنمي… وش المسلسل؟',art:skIcon('؟','#7A4FD6'),
+ r:['المضيف يختار شخصية ويرفع صورتها من جواله (صورة ما فيها اسم المسلسل).','تطلع الصورة ضبابية وتتضح شوي شوي. اختر من أي مسلسل أو أنمي من أربع خيارات.','كل ما جاوبت بدري نقاطك أكثر (لين 300)، والغلط يقفل عليك.'],
+ start(){X={used:[]};H.d={i:0,n:NR(6)};this.round()},
+ round(){const d=H.d;d.src=null;d.o=null;d.res=null;d.ch=null;d.ask=null;d.g='من أي مسلسل أو أنمي؟';const L=chrs();if(!L.length)return go('final');let c;do{c=L[rnd(L.length)]}while(X.used.includes(c[0])&&X.used.length<L.length);X.used.push(c[0]);X.ch=c;go('chup')},
+ redraw(){if(!isHost||!H||H.ph!=='chup')return;X.used.pop();this.round()},
+ pick(src){if(!isHost||!H||H.ph!=='chup'||!X.ch)return;const c=X.ch,pool=[...new Set(chrs().map(x=>x[1]))].filter(s=>s!==c[1]),o=shuffle([c[1],...shuffle(pool).slice(0,3)]),d=H.d;
+  d.src=src;d.o=o;d.seed=1+rnd(2e9);d.t0=Date.now()+3200;X.c=o.indexOf(c[1]);X.it={n:c[1]};go('img',{need:pids(),ms:3200+IMD+IMH})},
+ $img(){const d=H.d,ids=pids(),a={},g={};for(const id of ids){const x=ans(id);if(x&&Number.isInteger(x.c)){a[id]={c:x.c,t:Math.max(0,(+x.t||d.t0)-d.t0)};if(x.c===X.c){g[id]=imPts(+x.t||d.t0,d.t0);H.sc[id]+=g[id]}}}d.ch=X.ch?X.ch[0]:'';d.res={c:X.c,n:X.it.n,a,g};go('imr')},
+ next(){if(H.d.i<H.d.n-1){H.d.i++;this.round()}else go('final')}
+};
+VS.chars={
+ chup:()=>{const c=isHost&&X.ch?X.ch:null;return `${top()}${isHost?`<div class="imload"><small>الشخصية الجاية</small><b class="d">${c?esc(c[0]):''}</b><p class="hint">ارفع صورتها، وخلّها ما فيها اسم المسلسل</p><label class="btn k" style="position:relative;overflow:hidden"><span>ارفع الصورة</span><input type="file" accept="image/*" data-chpic style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer"></label></div>${hb([['g:redraw','شخصية ثانية']])}`:'<div class="imload"><div class="imsp"></div><b class="d">المضيف يجيب الصورة…</b></div>'}`},
+ img:VS.blur.img,
+ imr:()=>{const d=S.d,r=d.res,ids=S.pl.map(p=>p[0]).sort((a,b)=>(r.g[b]||0)-(r.g[a]||0));return `${top()}<div class="imrev"><div class="imf done"><img alt="" referrerpolicy="no-referrer" src="${esc(d.src)}"></div><b class="d">${esc(r.n)}</b><small>الشخصية: ${esc(d.ch||'')}</small></div><div class="card skres">${ids.map((id,j)=>{const a=r.a[id];return `<div class="row" style="animation-delay:${j*.06}s">${avS(id)}<span>${esc(nm(id))}</span><small class="skv">${a?`${esc(d.o[a.c])} · ${(a.t/1000).toFixed(1)}ث`:'ما جاوب'}</small>${r.g[id]?`<b class="plus">+${r.g[id]}</b>`:'<b>0</b>'}</div>`}).join('')}</div>${board(1)}${nextBar('الشخصية الجاية')}`}
+};
+Object.assign(LBL,{chup:'',imr:'النتيجة'});
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.matches||!t.matches('[data-chpic]'))return;const f=t.files&&t.files[0];t.value='';if(f)chPic(f)});
 function imHook(){const el=document.querySelector('.imw[data-t0]');if(!el||el._on||!S)return;el._on=1;const t0=+el.dataset.t0,mode=el.classList.contains('im-tiles')?'tiles':el.classList.contains('im-zoom')?'zoom':'blur',R=mulb(+el.dataset.seed),f=el.querySelector('.imf'),img=f.querySelector('img'),cv=f.querySelector('.imcv'),cd=f.querySelector('.imcd'),bar=el.querySelector('.imbar i'),pt=el.querySelector('.impt');
  const TC=5,TR=4,N=TC*TR,ord=Array.from({length:N},(_,i)=>i);for(let i=N-1;i>0;i--){const j=Math.floor(R()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}const fx=.25+R()*.5,fy=.25+R()*.5,Z0=7+R()*3;
  if(mode==='tiles'){cv.innerHTML=Array.from({length:N},(_,i)=>`<i style="--c:${i%TC};--r:${Math.floor(i/TC)}"></i>`).join('');}
