@@ -60,6 +60,7 @@ input{-webkit-user-select:text;user-select:text}
 .lbl{display:block;font-weight:700;margin:2px 0 8px;font-size:15px}
 .inp{width:100%;min-height:56px;padding:10px 16px;border:3px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);font-size:18px;font-weight:600;outline:none}
 .inp:focus{box-shadow:0 0 0 4px var(--g)}
+.akind{margin:8px auto 0;width:fit-content;max-width:100%;padding:3px 12px;border:2.5px dashed currentColor;border-radius:14px;font-size:15px;line-height:1.5;font-weight:600}
 .err{color:var(--red);font-weight:700;text-align:center;margin:10px 0;min-height:1em}
 body[data-mode=night] .err{color:#ff8a76}
 .av svg,.avb svg,.pp svg,.dot svg,.avbig svg,.pl svg{display:block;width:100%;height:100%;overflow:visible}
@@ -1854,7 +1855,7 @@ const CATS=[
 {t:'مشروبات',c:'#3E8E41',w:['قهوة عربية','شاهي','كرك','ليمون بالنعناع','عصير برتقال','حليب','موهيتو','سحلب','زنجبيل','كولا','لبن','كابتشينو','ماء','عصير مانجو','شاي أخضر','قهوة مختصة']}
 ];
 const FIB=[
-['كم قلب عند الأخطبوط؟','ثلاثة',['3','ثلاث'],['قلبين','ثمانية']],
+['كم قلب عند الأخطبوط؟','3',['ثلاثة','ثلاث'],['2','8']],
 ['ما لون دم الأخطبوط؟','أزرق',['ازرق'],['أخضر','شفاف']],
 ['أي حيوان ضخم مشهور بأنه ما يقدر يقفز أبداً؟','الفيل',['فيل'],['وحيد القرن','الحوت']],
 ['كم عظمة في جسم الإنسان البالغ؟','206',['٢٠٦'],['312','180']],
@@ -1865,14 +1866,14 @@ const FIB=[
 ['أي حيوان بصمات أصابعه تشبه بصمات الإنسان لدرجة الالتباس؟','الكوالا',['كوالا'],['الشمبانزي','الراكون']],
 ['ما اللغة الرسمية في البرازيل؟','البرتغالية',['برتغالي','البرتغالي'],['الإسبانية','البرازيلية']],
 ['ما عاصمة أستراليا؟','كانبرا',['كامبرا'],['سيدني','ملبورن']],
-['كم دقيقة تقريباً يحتاج ضوء الشمس ليصل إلى الأرض؟','ثماني دقائق',['8','ثمان','ثماني','٨','ثمانية'],['ثانيتين','ساعة كاملة']],
+['كم دقيقة تقريباً يحتاج ضوء الشمس ليصل إلى الأرض؟','8',['ثماني دقائق','ثمان','ثماني','ثمانية'],['2','60']],
 ['من أي قارة أصل البطاطس؟','أمريكا الجنوبية',['امريكا الجنوبيه','أمريكا الجنوبية','الأمريكتين'],['أوروبا','آسيا']],
 ['ماذا يُسمّى صغير الحصان؟','مُهر',['مهر','المهر'],['جحش','حوار']],
 ['كم سناً عند الإنسان البالغ عادةً؟','32',['٣٢','اثنان وثلاثون'],['28','36']],
 ['ما أكبر صحراء رملية متصلة في العالم؟','الربع الخالي',['ربع الخالي'],['الصحراء الكبرى','صحراء غوبي']],
 ['أي فاكهة تطفو على الماء لأن ربعها تقريباً هواء؟','التفاح',['تفاح','التفاحة'],['الموز','العنب']],
 ['أي حيوان ينام ونصف دماغه مستيقظ؟','الدلفين',['دلفين'],['البومة','الخفاش']],
-['كم عيناً عند النحلة؟','خمس',['5','٥','خمسة'],['عينين','مئة']],
+['كم عيناً عند النحلة؟','5',['خمس','خمسة'],['2','100']],
 ['أي دولة فيها أكبر عدد من البحيرات في العالم؟','كندا',['كندا'],['فنلندا','روسيا']],
 ['أي حيوان يقدر ينظف أذنه بلسانه؟','الزرافة',['زرافة'],['القطة','النمر']],
 ['ما أطول عظمة في جسم الإنسان؟','عظمة الفخذ',['الفخذ','عظم الفخذ'],['عظمة الساق','العمود الفقري']]
@@ -1917,7 +1918,7 @@ CATS.push(
 );
 FIB.push(
 ['أي حيوان مشهور بأنه ينام وهو واقف؟','الحصان',['حصان','الخيل'],['البطريق','الأرنب']],
-['كم رجل عند الحشرة؟','ست',['6','ستة','٦'],['ثمان','أربع']],
+['كم رجل عند الحشرة؟','6',['ست','ستة'],['8','4']],
 ['ما أصلب مادة طبيعية معروفة؟','الألماس',['الماس','ماس','ألماس'],['الحديد','الغرانيت']],
 ['ما أقرب كوكب للشمس؟','عطارد',['عطارد'],['الزهرة','المريخ']],
 ['أي طائر يضع أكبر بيضة؟','النعامة',['نعامة','النعام'],['النسر','البجعة']],
@@ -1928,7 +1929,7 @@ FIB.push(
 ['كم عدد حروف اللغة العربية؟','28',['٢٨','ثمانية وعشرون'],['26','30']],
 ['أي دولة فيها أكبر عدد من الأهرامات في العالم؟','السودان',['سودان'],['مصر','المكسيك']],
 ['من وش يتصنع الزجاج أساساً؟','الرمل',['رمل','السيليكا'],['الملح','الجبس']],
-['كم رجل عند السلطعون (أبو جلمبو) مع الكماشتين؟','عشر',['10','عشرة','١٠'],['ست','ثمان']],
+['كم رجل عند السلطعون (أبو جلمبو) مع الكماشتين؟','10',['عشر','عشرة'],['6','8']],
 ['أي دولة شكلها على الخريطة يشبه الجزمة؟','إيطاليا',['ايطاليا'],['تشيلي','اليونان']],
 ['كم دقيقة في اليوم الواحد؟','1440',['١٤٤٠'],['1200','1680']],
 ['أي طائر هو أسرع كائن حي وقت الانقضاض؟','الشاهين',['الصقر الجوال','الصقر','صقر الشاهين','شاهين'],['النسر','العقاب']],
@@ -2210,15 +2211,15 @@ tagPush(QUIZ,'ball',[
 
 /* كذّاب */
 tagPush(FIB,'anime',[
-['كم كرة لازم تجمعها في دراغون بول عشان يطلع التنين؟','سبع',['7','سبعة','٧'],['خمس','تسع']],
+['كم كرة لازم تجمعها في دراغون بول عشان يطلع التنين؟','7',['سبع','سبعة'],['5','9']],
 ['وش أكلة ناروتو المفضلة؟','الرامن',['رامن','رامين','الرامين','نودلز'],['السوشي','الكاري']],
 ['في ون بيس، فاكهة الشيطان خلت جسم لوفي وش؟','مطاطي',['مطاط','من مطاط','مطاطيه'],['ناري','حديدي']],
 ['في ديث نوت، وش الفاكهة اللي يموت عليها ريوك؟','التفاح',['تفاح','تفاحة'],['العنب','الموز']],
 ['كونان صار طفل بسبب وش؟','حبة سم',['سم','دواء','حبة','حبوب'],['سحر','حادث سيارة']],
-['كم سيف يقاتل فيها زورو في ون بيس؟','ثلاثة',['3','ثلاث','٣'],['اثنين','أربعة']]]);
+['كم سيف يقاتل فيها زورو في ون بيس؟','3',['ثلاثة','ثلاث'],['2','4']]]);
 tagPush(FIB,'tv',[
 ['وش شكل الندبة اللي على جبين هاري بوتر؟','برق',['صاعقة','البرق','شكل برق'],['نجمة','هلال']],
-['في «لعبة العروش»، كم تنين كان عند دينيريس؟','ثلاثة',['3','ثلاث','٣'],['تنين واحد','سبعة']],
+['في «لعبة العروش»، كم تنين كان عند دينيريس؟','3',['ثلاثة','ثلاث'],['1','7']],
 ['في فيلم بيكسار «فوق» (Up)، وش اللي رفع البيت وطار فيه؟','بالونات',['البالونات','بالون','نفاخات'],['صاروخ','طيور']],
 ['سفينة تايتانيك صدمت وش وغرقت؟','جبل جليد',['جبل جليدي','الجليد','جليد','جبل ثلج'],['صخرة','سفينة ثانية']],
 ['في «لا كاسا دي بابيل»، قناع مين يلبسون؟','سلفادور دالي',['دالي','قناع دالي'],['الجوكر','فانديتا']]]);
@@ -2230,11 +2231,11 @@ tagPush(FIB,'cars',[
 ['اسم «سوبارو» مأخوذ من وش؟','عنقود الثريا',['الثريا','نجوم الثريا'],['اسم مؤسسها','جبل ياباني']],
 ['أي مجموعة تملك علامة «بنتلي» اليوم؟','فولكس فاجن',['فولكس واجن','فولكس'],['رولز رويس','بي إم دبليو']]]);
 tagPush(FIB,'ball',[
-['كم أقل عدد لاعبين يقدر الفريق يكمل فيه المباراة؟','سبعة',['7','سبع','٧'],['ثمانية','خمسة']],
+['كم أقل عدد لاعبين يقدر الفريق يكمل فيه المباراة؟','7',['سبعة','سبع'],['8','5']],
 ['وش كان اسم كأس العالم الأصلي قبل 1974؟','كأس جول ريميه',['جول ريميه','ريميه'],['كأس فيفا الذهبية','كأس النصر']],
 ['أي دولة وضعت قوانين كرة القدم الحديثة؟','إنجلترا',['انجلترا','بريطانيا','انقلترا'],['البرازيل','إيطاليا']],
 ['كم دقيقة مدة الأشواط الإضافية كاملة؟','30',['ثلاثين','٣٠','نص ساعة'],['20','40']],
-['كم كيلو تقريباً يجري لاعب الوسط في المباراة؟','عشرة',['10','١٠','11','12'],['ثلاثة','عشرين']],
+['كم كيلو تقريباً يجري لاعب الوسط في المباراة؟','10',['عشرة','11','12'],['3','20']],
 ['من حارس السعودية في كأس العالم 1994؟','محمد الدعيع',['الدعيع'],['ياسر المسيليم','محمد العويس']]]);
 
 /* اقشط واخسر */
@@ -2608,7 +2609,7 @@ tagPush(QUIZ,'ksa',[
 
 /* كذّاب */
 addU(FIB,null,[
-['كم مرة تقريباً يدق قلب الإنسان في اليوم؟','100 ألف',['100000','مية ألف','١٠٠ ألف','مئة ألف'],['10 آلاف','مليون']],
+['كم مرة تقريباً يدق قلب الإنسان في اليوم؟','100000',['100 ألف','مية ألف','مئة ألف'],['10000','1000000']],
 ['وش الحيوان الثديي الوحيد اللي يطير طيران حقيقي؟','الخفاش',['خفاش','الوطواط','وطواط'],['السنجاب الطائر','الليمور']],
 ['وش لون الصندوق الأسود في الطيارات فعلياً؟','برتقالي',['البرتقالي'],['أحمر','فضي']],
 ['وش الفاكهة اللي بذورها برا مو داخلها؟','الفراولة',['فراولة','فراوله'],['الكيوي','التين']],
@@ -2632,7 +2633,7 @@ tagPush(FIB,'geo',[
 ]);
 tagPush(FIB,'food',[
 ['أي وحدة تعتبر علمياً من التوت: الموز ولا الفراولة؟','الموز',['موز'],['الفراولة','الاثنين']],
-['العسل ما يخرب. كم عمر أقدم عسل لقوه صالح للأكل تقريباً؟','3000 سنة',['3000','ثلاثة آلاف','٣٠٠٠'],['200 سنة','50 سنة']],
+['العسل ما يخرب. كم سنة عمر أقدم عسل لقوه صالح للأكل تقريباً؟','3000',['3000 سنة','ثلاثة آلاف'],['200','50']],
 ['أي خضار كان لونه الأصلي بنفسجي قبل ما ينتشر بلونه الحالي؟','الجزر',['جزر'],['الطماطم','البطاطس']],
 ['الفول السوداني (الفستق) نباتياً من أي عائلة؟','البقوليات',['بقوليات','بقول'],['المكسرات','الحبوب']],
 ['وش الفاكهة اللي ما تنضج بعد ما تنقطف أبداً؟','العنب',['عنب'],['الموز','الأفوكادو']]
@@ -3026,11 +3027,11 @@ mafia:{t:'المافيا',c:'#1D1510',tc:'#FFF8EA',min:4,s:'المدينة تن�
  $dvote(){const al=H.d.al,t=tally(al,(x,id)=>al.includes(x)&&x!==id),out=t.tops.length===1?t.tops[0]:null;if(out)H.d.al=al.filter(i=>i!==out);H.d.ex={p:out,r:out?X.R[out]:null,v:t.v};if(!this.check())go('dusk')}
 },
 fib:{t:'كذّاب',c:'#2D4FD6',tc:'#fff',min:3,s:'اكتب جواب كذب يقنعهم، ولا تنخدع بكذبهم.',art:ART.fib,
- r:['يطلع سؤال غريب جوابه حقيقي، وكل واحد يكتب جواب كذب مقنع.','تظهر كل الأجوبة مخلوطة مع الحقيقة، وكل واحد يختار اللي يظنه الصح.','تاخذ 200 إذا لقطت الحقيقة، و100 عن كل واحد انخدع بكذبتك.'],
+ r:['يطلع سؤال غريب جوابه حقيقي ومكتوب تحته نوع الجواب، وكل واحد يكتب كذبة مقنعة من نفس النوع.','تظهر كل الأجوبة مخلوطة مع الحقيقة، وكل واحد يختار اللي يظنه الصح.','تاخذ 200 إذا لقطت الحقيقة، و100 عن كل واحد انخدع بكذبتك.'],
  start(){X={qs:pool(FIB,4)};H.d={i:0,n:NR(4)};this.q()},
  q(){H.d.q=X.qs[H.d.i];H.d.o=null;H.d.rv=null;go('write',{need:pids(),ms:90000})},
- $write(){const tr=FIB[H.d.q],ok=[tr[1],...tr[2]],m=new Map();for(const id of pids()){let x=ans(id);if(typeof x!=='string')continue;x=x.trim().slice(0,40);const k=norm(x);if(!k||anyClose(x,ok))continue;if(!m.has(k))m.set(k,{t:x,a:[]});m.get(k).a.push(id)}
-  const o=[...m.values()];for(const dcy of shuffle(tr[3]))if(o.length<3&&!m.has(norm(dcy)))o.push({t:dcy,a:[]});o.push({t:tr[1],a:[],T:1});X.o=shuffle(o);H.d.o=X.o.map(z=>z.t);go('pick',{need:pids(),ms:45000})},
+ $write(){const tr=FIB[H.d.q],ok=[tr[1],...tr[2]],m=new Map(),kd=fibK(tr);for(const id of pids()){let x=ans(id);if(typeof x!=='string')continue;x=fibFix(kd,x.trim().slice(0,40));if(!x)continue;const k=norm(x);if(!k||fibSame(x,ok))continue;if(!m.has(k))m.set(k,{t:x,a:[]});m.get(k).a.push(id)}
+  const o=[...m.values()];for(const dcy of shuffle(tr[3]).sort((a,b)=>(fibK([tr[0],b]).k===kd.k)-(fibK([tr[0],a]).k===kd.k)))if(o.length<3&&!m.has(norm(dcy)))o.push({t:dcy,a:[]});o.push({t:tr[1],a:[],T:1});X.o=shuffle(o);H.d.o=X.o.map(z=>z.t);go('pick',{need:pids(),ms:45000})},
  $pick(){const pk=X.o.map(()=>[]);for(const id of pids()){const x=ans(id);if(Number.isInteger(x)&&X.o[x]&&!X.o[x].a.includes(id))pk[x].push(id)}X.o.forEach((o,i)=>{if(o.T)pk[i].forEach(id=>H.sc[id]+=200);else o.a.forEach(a=>H.sc[a]+=100*pk[i].length)});let best=-1,bn=1;X.o.forEach((o,i)=>{if(!o.T&&o.a.length&&pk[i].length>bn){bn=pk[i].length;best=i}});if(best>=0)X.o[best].a.forEach(a=>H.sc[a]+=100);H.d.rv={a:X.o.map(o=>o.a),pk,t:X.o.findIndex(o=>o.T),best};go('show')},
  next(){if(H.d.i<H.d.n-1){H.d.i++;this.q()}else go('final')}
 },
@@ -3648,6 +3649,21 @@ function dial({t=null,ns=[],live=false,spin=false}={}){const cx=150,cy=150,R=130
 const ends=sp=>`${sp[2]?`<div class="sptp">الموضوع: ${esc(sp[2])}</div>`:''}<div class="ends"><span>${sp[0]}</span><span>${sp[1]}</span></div>`;
 
 /* ---------- واجهات الألعاب ---------- */
+/* كذّاب: نوع الجواب الحقيقي، عشان الكذبات تطلع بنفس شكله وما تنكشف */
+const NOFW=['','كلمة وحدة','كلمتين','3 كلمات','4 كلمات'];
+function fibK(q){const a=String(q[1]).trim(),n=a.split(/\s+/).length;
+ if(/^\d+(\.\d+)?$/.test(a))return /أي سنة|أي عام|متى/.test(q[0])&&a.length===4?{k:'n',y:1,t:'رقم',s:'سنة من 4 أرقام',p:'اكتب سنة تقنعهم'}:{k:'n',t:'رقم',s:'',p:'اكتب رقم يقنعهم'};
+ if(/[A-Za-z]/.test(a)&&!/[\u0621-\u064a]/.test(a))return{k:'e',a,t:'بالإنجليزي',s:n===1&&a.length<3?'رمز من حرف أو حرفين':NOFW[n]||'جملة قصيرة',p:'اكتب كذبتك بالإنجليزي'};
+ return{k:/\d/.test(a)?'d':'a',t:'بالعربي',s:(NOFW[n]||'جملة قصيرة')+(/\d/.test(a)?' وفيها رقم':''),p:'اكتب جواب كذب يقنعهم'}}
+/* يرتّب الكذبة على نوع الجواب، ويرجّع فاضي إذا نوعها غلط */
+function fibFix(k,x){x=dig(x).trim();
+ if(k.k==='n'){const n=oneNum(x);return n==null||n.length>12||(k.y&&n.length!==4)?'':n}
+ if(k.k==='e'){if(/[\u0621-\u064a]/.test(x)||!/[A-Za-z]/.test(x))return '';return /[A-Z]/.test(k.a)?x.split(/\s+/).map(w=>w[0].toUpperCase()+w.slice(1).toLowerCase()).join(' '):x.toLowerCase()}
+ return /[\u0621-\u064a]/.test(x)&&!/[A-Za-z]/.test(x)?x:''}
+/* هل الكذبة هي الحقيقة نفسها (أو إملاء ثاني لها)؟ كلمة بكلمة، عشان «عظمة الذراع» ما تنحسب «عظمة الفخذ» */
+function fibSame(x,L){const ws=t=>dig(t).trim().split(/\s+/).map(norm).filter(Boolean),nr=(a,b)=>a===b||(!/\d/.test(a+b)&&a[0]===b[0]&&lev(a,b)<=(n=>n<=4?0:n<12?1:2)(Math.max(a.length,b.length)));
+ const P0=ws(L[0]);return L.some((v,i)=>{const a=toNum(x),b=toNum(v);if(a!=null||b!=null)return a===b;if(norm(x)===norm(v))return true;const X=ws(x),V=ws(v);if(!X.length||!V.length)return false;if(X.length===1&&V.length===1)return nr(X[0],V[0])||sameRoot(x,v);const inn=(P,Q)=>P.every(p=>Q.some(q=>P.length===Q.length?nr(p,q):p===q));return inn(X,V)||((!i||!V.every(w=>P0.includes(w)))&&inn(V,X))})}
+const fibE=k=>k.k==='n'?(k.y?'اكتب سنة من 4 أرقام، مثل 1990':'الجواب رقم، فاكتب رقم'):k.k==='e'?'الجواب بالإنجليزي، فاكتب بالإنجليزي عشان ما تنكشف':'الجواب بالعربي، فاكتب بالعربي عشان ما تنكشف';
 const VS={
 salfa:{
  pick:()=>`${top()}<h2 class="d h2">نوع السالفة</h2>${isHost?`<div class="cats" data-live="cats">${pickSome(CATS,c=>c.t,18).map(i=>`<button class="cat" style="background:${CATS[i].c}" data-h="g:cat:${i}">${CATS[i].t}</button>`).join('')}</div>${moreCats()}`:`<p class="wait card">المضيف يختار نوع السالفة…</p>`}${hb([['menu','رجوع','k']],'المضيف يختار…')}`,
@@ -3667,7 +3683,7 @@ mafia:{
  over:()=>{const w=S.d.win,R=S.d.roles||{};return `${top()}<h1 class="d win">${w==='m'?'فازت المافيا':'فازت المدينة'}</h1><div class="card">${S.pl.map(p=>`<div class="row">${avS(p[0])}<span>${esc(p[1])}</span><b style="color:${ROLES[R[p[0]]||'c'].c}">${ROLES[R[p[0]]||'c'].t}</b></div>`).join('')}</div>${board(1)}${S.T&&S.T.on?hb([['g:tnext','التالي','r']],'المضيف بيكمل…'):hb([['again','جولة ثانية'],['menu','القائمة','k']])}`}
 },
 fib:{
- write:()=>{const q=FIB[S.d.q];return `${top()}<div class="card q"><small>سؤال ${S.d.i+1} من ${S.d.n}</small><p class="d qt">${q[0]}</p></div>${my()===undefined?`<form data-form="lie"><input id="lie" class="inp" maxlength="40" placeholder="اكتب جواب كذب يقنعهم" autocomplete="off"><p class="err" id="lieerr"></p><button class="btn k w">أرسل كذبتي</button></form>`:answered('كذبتك جاهزة. ننتظر البقية…')}${tmr()}${doneRow()}${skipBar()}`},
+ write:()=>{const q=FIB[S.d.q],k=fibK(q);return `${top()}<div class="card q"><small>سؤال ${S.d.i+1} من ${S.d.n}</small><p class="d qt">${q[0]}</p><p class="akind">نوع الجواب: <b>${k.t}</b>${k.s?` · ${k.s}`:''}</p></div>${my()===undefined?`<form data-form="lie"><input id="lie" class="inp" maxlength="40" ${k.k==='n'?'inputmode="numeric"':k.k==='e'?'dir="ltr" lang="en"':''} placeholder="${k.p}" autocomplete="off"><p class="err" id="lieerr"></p><button class="btn k w">أرسل كذبتي</button></form>`:answered('كذبتك جاهزة. ننتظر البقية…')}${tmr()}${doneRow()}${skipBar()}`},
  pick:()=>{const q=FIB[S.d.q];return `${top()}<div class="card q"><p class="d qt">${q[0]}</p></div><p class="hint">وحدة من هذي هي الحقيقة. وين هي؟</p>${my()===undefined?S.d.o.map((o,i)=>`<button class="opt" data-a="${i}" data-n="1" ${lastLie&&norm(o)===norm(lastLie)?'disabled':''}>${esc(o)}</button>`).join(''):answered()}${tmr()}${doneRow()}${skipBar()}`},
  show:()=>{const rv=S.d.rv,ord=S.d.o.map((_,i)=>i).filter(i=>i!==rv.t).concat(rv.t);return `${top()}<div class="card q"><p class="d qt">${FIB[S.d.q][0]}</p></div>${pic(S.d.o[rv.t],FIB,S.d.q)}${ord.map((i,k)=>`<div class="res ${i===rv.t?'truth':''}" style="animation-delay:${k*.45}s"><p class="d">${esc(S.d.o[i])}</p>${i===rv.t?'<span class="stamp">الحقيقة</span>':`<small>${rv.a[i].length?'كذبة '+rv.a[i].map(x=>esc(nm(x))).join('، '):'كذبة من سمرة'}${rv.best===i?' · <b class="bestlie">🏆 أقوى كذبة +100</b>':''}</small>`}<div class="pk">${rv.pk[i].map(avN).join('')}</div></div>`).join('')}${board(1)}${hb([['g:next',S.d.i<S.d.n-1?'السؤال الجاي':'النتيجة']])}`}
 },
@@ -3866,7 +3882,14 @@ function fzScore(g,v){const G=norm(g),V=norm(v);if(!G||!V)return 99;if(G===V)ret
 /* تسامح عام لكل الأجوبة المكتوبة */
 const fzWords=x=>String(x||'').split(/\s+/).filter(w=>w&&!fzStop.has(norm(w))).map(fzW).filter(w=>w.length>=2);
 const wc=x=>String(x||'').trim().split(/\s+/).filter(Boolean).reduce((n,w)=>n+(/^(ما|لا|يا|وش)[\u0600-\u06FF]{3,}$/.test(w)?2:1),0);
-function close(g,v){if(g==null||v==null)return false;const a=norm(g),b=norm(v);if(!a||!b)return false;if(a===b)return true;{const need=wc(v);if(need>=2&&wc(g)<need)return false}
+/* يحوّل الرقم المكتوب بأي شكل لأرقام: «خمسة» و«٥» → 5، «مية ألف» → 100000. ويرجّع null إذا النص مو رقم */
+const NWD=(()=>{const m={};[['0','صفر'],['1','واحد واحده وحده'],['2','اثنين اثنان اثنتين ثنين ثنتين'],['3','ثلاث ثلاثه'],['4','اربع اربعه'],['5','خمس خمسه'],['6','ست سته'],['7','سبع سبعه'],['8','ثمان ثماني ثمانيه ثمنيه'],['9','تسع تسعه'],['10','عشر عشره'],['11','احدعشر احدعش'],['12','اثناعشر اثنعشر اثنعش'],['13','ثلطعش ثلاثطعش'],['14','اربعطعش'],['15','خمسطعش'],['16','سطعش'],['17','سبعطعش'],['18','ثمنطعش'],['19','تسعطعش'],['20','عشرين عشرون'],['30','ثلاثين ثلاثون'],['40','اربعين اربعون'],['50','خمسين خمسون'],['60','ستين ستون'],['70','سبعين سبعون'],['80','ثمانين ثمانون'],['90','تسعين تسعون'],['100','ميه مئه مائه'],['200','ميتين مئتين مئتان'],['300','ثلاثميه ثلاثمئه ثلاثمائه'],['400','اربعميه اربعمئه اربعمائه'],['500','خمسميه خمسمئه خمسمائه'],['600','ستميه ستمئه ستمائه'],['700','سبعميه سبعمئه سبعمائه'],['800','ثمانميه ثمانمئه ثمانمائه'],['900','تسعميه تسعمئه تسعمائه'],['1000','الف الاف'],['2000','الفين الفان'],['1000000','مليون ملايين'],['2000000','مليونين'],['1000000000','مليار مليارات']].forEach(([n,w])=>w.split(' ').forEach(x=>m[x]=+n));return m})();
+const dig=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+function toNum(s){let t=dig(s==null?'':s).trim().replace(/(\d)[,،٬](?=\d{3}(?!\d))/g,'$1').replace(/٫/g,'.');if(/^\d+(\.\d+)?$/.test(t))return String(+t);t=t.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+ let sum=0,cur=0,any=false;for(let w of t.split(/\s+/)){if(!w||w==='و')continue;let n=/^\d+$/.test(w)?+w:NWD[w];if(n==null&&w[0]==='و')n=NWD[w.slice(1)];if(n==null)return null;any=true;if(n===1000||n===1e6||n===1e9){sum+=(cur||1)*n;cur=0}else if(n===100&&cur>0&&cur<10)cur*=100;else cur+=n}return any?String(sum+cur):null}
+/* رقم معه كلمة: «8 دقائق» → 8 */
+const oneNum=s=>{const n=toNum(s);if(n!=null)return n;const m=dig(s).replace(/(\d)[,،٬](?=\d{3}(?!\d))/g,'$1').match(/\d+(\.\d+)?/g);return m&&m.length===1?String(+m[0]):null};
+function close(g,v){if(g==null||v==null)return false;{const n=toNum(v);if(n!=null){const m=oneNum(g);if(m!=null||/^\d+$/.test(v))return m===n}}const a=norm(g),b=norm(v);if(!a||!b)return false;if(a===b)return true;{const need=wc(v);if(need>=2&&wc(g)<need)return false}
  const vw=fzWords(v),gw=fzWords(g);
  if(vw.length<=2&&gw.length<=3&&fzScore(g,v)<3)return true;
  if(vw.length===1&&gw.length===1&&sameRoot(g,v))return true;
@@ -6727,7 +6750,7 @@ document.addEventListener('click',e=>{
  if(t.hasAttribute('data-peek')){t.classList.toggle('on');snd('tap')}
 });
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.form;
- if(f==='lie'){const v=($('#lie').value||'').trim().slice(0,40),q=FIB[S.d.q],er=$('#lieerr');if(!v){er.textContent='اكتب شي أول';return}if(anyClose(v,[q[1],...q[2]])){er.textContent='هذا الجواب الصحيح (أو قريب منه)! اكتب كذبة بداله';vib(60);return}lastLie=v;answer(v)}
+ if(f==='lie'){const v=($('#lie').value||'').trim().slice(0,40),q=FIB[S.d.q],er=$('#lieerr');if(!v){er.textContent='اكتب شي أول';return}const kd=fibK(q),fx=fibFix(kd,v);if(!fx){er.textContent=fibE(kd);vib(40);return}if(fibSame(fx,[q[1],...q[2]])){er.textContent='هذا الجواب الصحيح (أو قريب منه)! اكتب كذبة بداله';vib(60);return}lastLie=fx;answer(fx)}
  if(f==='clue'){const v=($('#clue').value||'').trim().slice(0,40);if(!v)return toast('اكتب تلميح');answer(v)}
  if(f==='scr'){const st=scrSt(),z=SCR[S.d.q],v=$('#sca').value.trim();if(!v)return;if(anyClose(v,[z[1],...z[2]])){st.ok=1;answer({ok:1,h:st.o.length});confetti(25)}else{st.t--;const tr=$('#sct');if(tr){tr.innerHTML='<i></i>'.repeat(st.t)+'<i class="x"></i>'.repeat(3-st.t);tr.classList.remove('shake');void tr.offsetWidth;tr.classList.add('shake')}$('#sca').value='';$('#scerr').textContent=st.t?'غلط! باقي لك '+st.t:'';vib(80);if(!st.t)answer({ok:0,h:st.o.length})}}
  if(f==='clue1'){const v=$('#c1').value.trim(),s=sec();if(!v)return;if(/\s/.test(v)){$('#c1e').textContent='كلمة وحدة بس!';return}if(s&&codeBad(v,CODEW[s.w])){$('#c1e').textContent='هذي ممنوعة أو قريبة من الكلمة';return}answer(v)}
