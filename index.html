@@ -6273,7 +6273,9 @@ Object.entries(IMC).forEach(([k,cf])=>{ART[k]=skIcon(cf.e,cf.c);const B=IMG[k];
  Object.assign(LBL,{iml:'',img:'',imr:'النتيجة'});
 });
 /* ---------- خمّن المسلسل: المضيف يرفع صورة شخصية من جواله، والكل يخمّن من أي مسلسل أو أنمي ---------- */
-const chrs=()=>window.SB?window.SB.T('char'):[];
+/* شخصيات تمثيل حي لممثلات: ما ننضم صورهن أبد (الشخصيات المرسومة والأنمي فقط للنسائية) */
+const NOREAL=['هيرميون','روز','دينيريس','راشيل','إليفن','حسينوه','طوكيو'];
+const chrs=()=>window.SB?window.SB.T('char').filter(x=>!NOREAL.includes(x[0])):[];
 async function chPic(f){if(!isHost||!H||H.ph!=='chup'||H.g!=='chars')return;
  const u=URL.createObjectURL(f),im=new Image();
  try{await new Promise((res,rej)=>{im.onload=res;im.onerror=rej;im.src=u});const k=Math.min(1,440/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);GAMES.chars.pick(c.toDataURL('image/jpeg',.74))}
