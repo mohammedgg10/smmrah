@@ -1308,6 +1308,10 @@ body[data-tone=dark] .stage .du.on{background:#FFD23F;color:#1D1510}
 .aizm{position:fixed;inset:0;z-index:9998;background:rgba(15,12,10,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:14px}
 .aizb{width:min(96vw,calc(70vh*1.333))}.aizb .ain{min-width:20%;height:14%;font-size:30px}.aizr{display:flex;gap:10px;width:min(96vw,460px)}.aizr .btn{flex:1;margin:0}.aizr .btn.w{flex:0 0 62px;font-family:Lalezar,sans-serif;font-size:24px}.aizm>.btn{width:min(96vw,460px);margin:0}
 body.tv .aiz,body.tv .aiw~.hint,body.tv .aig.done+.hint,body.tv .aig.done~.skres{display:none}body.tv .aiw{--aih:calc(var(--vh,100vh) - 250px)}
+/* أيقونة «السؤال غلط» للمضيف */
+.qrc{position:relative}.qrep{appearance:none;position:absolute;top:4px;left:4px;z-index:6;width:26px;height:26px;padding:4.5px;border:2px solid var(--ink);border-radius:50%;background:#E5432D;display:grid;place-items:center;cursor:pointer;opacity:.92}.qrep svg{width:100%;height:100%;display:block}.qrep::after{content:'';position:absolute;inset:-9px}.qrep:active{transform:scale(.88)}.qrep.on{background:#2B9348}
+.qrep.il{position:relative;top:auto;left:auto;flex:none;margin-inline-start:8px}.qrep.st{top:0;left:0;width:24px;height:24px;padding:4px}.qrep.st.lo{top:30px}.clues.qrc{padding-inline:32px;min-height:28px}.clues>.qrep{top:0;left:0}.card.q.qrc .qt::before{content:'';float:left;width:14px;height:20px}.card.q.qrc>small:first-of-type{max-width:calc(100% - 44px)}.rvls{max-width:100%}.rvls b{flex:0 1 auto;min-width:0}
+.qrl{display:grid;gap:8px;max-height:52vh;overflow-y:auto}.qri{display:flex;gap:10px;align-items:flex-start;border:2.5px solid var(--ink);border-radius:14px;padding:8px 10px;background:#fff}.qri>div{flex:1;min-width:0;display:grid;gap:2px;overflow-wrap:anywhere}.qri small{font-weight:800;opacity:.65}.qri b{line-height:1.45}.qri span{font-size:13.5px;font-weight:600;opacity:.8;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.qri button{appearance:none;flex:none;width:34px;height:34px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);font-size:15px;cursor:pointer;color:var(--ink)}
 /* ---------- أفضل برومبت ---------- */
 .gmst{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:10px 12px;margin-top:4px}.gmst b{font-size:15.5px}.gmst .btn{width:auto;margin:0;min-height:44px;font-size:16px;padding:6px 16px}.gmst.ok{background:#DDF3D8}.gmst .sp{width:20px;height:20px;border-radius:50%;border:3px solid var(--ink);border-top-color:transparent;animation:spin .8s linear infinite}
 .pmin{width:100%}.pmqi{font-size:16px!important;min-height:50px;text-align:center}.pmts{display:grid;gap:8px}.pmts b{font-size:24px}.pmts p{margin:0}
@@ -2930,9 +2934,9 @@ tagPush(SPEC,'ksa',[['جنوبي','شمالي'],['شعبي','فخم']]);
 /* عدم تكرار الأسئلة في نفس الغرفة: نتذكر كل اللي طلع، ونعيد بس إذا خلصت */
 let USED={};
 const bkey=B=>B.length+':'+String(JSON.stringify(B[0])).slice(0,24);
-const usedOf=B=>new Set(USED[bkey(B)]||[]);
+const usedOf=B=>new Set([...(USED[bkey(B)]||[]),...qBadIx(B)]);
 function markUsed(B,ids){const k=bkey(B);USED[k]=[...new Set([...(USED[k]||[]),...ids])]}
-function fresh(B,cands,n){const u=usedOf(B);let un=shuffle(cands.filter(i=>!u.has(i)));if(un.length<n){const k=bkey(B);USED[k]=(USED[k]||[]).filter(i=>!cands.includes(i));un=un.concat(shuffle(cands.filter(i=>!un.includes(i))))}const r=un.slice(0,n);markUsed(B,r);return r}
+function fresh(B,cands,n){const u=usedOf(B);let un=shuffle(cands.filter(i=>!u.has(i)));if(un.length<n){const k=bkey(B);USED[k]=(USED[k]||[]).filter(i=>!cands.includes(i));const bd=new Set(qBadIx(B)),ok=cands.filter(i=>!un.includes(i)&&!bd.has(i));un=un.concat(shuffle(ok));if(un.length<n)un=un.concat(shuffle(cands.filter(i=>!un.includes(i))))}const r=un.slice(0,n);markUsed(B,r);return r}
 const freshOrder=(B,cands)=>{const u=usedOf(B);return shuffle(cands.filter(i=>!u.has(i))).concat(shuffle(cands.filter(i=>u.has(i))))};
 /* ---------- بنك المحتوى الكبير (bank-3.js): يتحمّل لكل لعبة أول ما تنفتح، وبنفس الترتيب على كل الأجهزة ---------- */
 let TVM=0;
@@ -3716,7 +3720,7 @@ Object.assign(DO,{rtap(t){if(!S||RX.r===S.r||!inGame())return;const go=+t.datase
  fbr(t){const f=fbSt();f.on=+t.dataset.i;snd('tap');fbDraw()},
  fbw(t){if(!S||S.ph!=='pick'||S.g!=='fib'||fbDone())return;const f=fbSt(),w=t.dataset.w,i=f.on;if(f.c==null||i==null)return;if(f.w[i]===w)delete f.w[i];else{if(w!=='*')for(const k in f.w)if(f.w[k]===w)delete f.w[k];f.w[i]=w;const n=fbNext(f);if(n!=null)f.on=n}snd('tap');fbSend(f,1);fbDraw()},
  fbok(){if(!S||S.ph!=='pick'||S.g!=='fib'||fbDone())return;const f=fbSt();if(f.c==null)return;snd('tap');force=true;fbSend(f);render()},
-cfg(){const g=S&&S.g?GAMES[S.g]:null;sheet(`<h3 class="d">الإعدادات</h3>${g?`<button class="btn w" data-do="rules">📖 شرح «${esc(g.t)}»</button>`:''}<button class="btn w" data-do="mute">${MUTE?'🔇 الصوت والاهتزاز: مقفلة':'🔊 الصوت والاهتزاز: شغّالة'}</button><button class="btn w" data-do="pics">${PIC_ON?'🖼️ صور الأسئلة: شغّالة':'🚫 صور الأسئلة: مقفلة'}</button>${APP.is()?'':`<button class="btn w" data-do="install">📲 نزّلها كتطبيق</button>`}<p class="hint">رمز الغرفة: <b dir="ltr">${esc(S?S.code:'')}</b></p>`)},
+cfg(){const g=S&&S.g?GAMES[S.g]:null;sheet(`<h3 class="d">الإعدادات</h3>${g?`<button class="btn w" data-do="rules">📖 شرح «${esc(g.t)}»</button>`:''}<button class="btn w" data-do="mute">${MUTE?'🔇 الصوت والاهتزاز: مقفلة':'🔊 الصوت والاهتزاز: شغّالة'}</button><button class="btn w" data-do="pics">${PIC_ON?'🖼️ صور الأسئلة: شغّالة':'🚫 صور الأسئلة: مقفلة'}</button>${QBAD.length&&(isHost||!S)?`<button class="btn w" data-do="qlist">🚩 أسئلة غلط (${QBAD.length})</button>`:''}${APP.is()?'':`<button class="btn w" data-do="install">📲 نزّلها كتطبيق</button>`}<p class="hint">رمز الغرفة: <b dir="ltr">${esc(S?S.code:'')}</b></p>`)},
 install(){APP.install()},
 rules(){const g=S&&S.g?GAMES[S.g]:null;if(!g)return closeSheet();sheet(`<div class="art sm">${g.art}</div><h3 class="d">${esc(g.t)}</h3><ol class="rl-list">${g.r.map(x=>`<li>${x}</li>`).join('')}</ol>`)},
 mute(){MUTE=!MUTE;ls.set('samra.mute',MUTE?'1':'0');DO.cfg();if(!MUTE){snd('tap');vib(20)}},pics(){PIC_ON=!PIC_ON;ls.set('samra.pics',PIC_ON?'1':'0');DO.cfg();render()},
@@ -6774,6 +6778,48 @@ let PMDT=0;document.addEventListener('input',e=>{if(e.target.id!=='pmt')return;c
 document.addEventListener('submit',async e=>{const f=e.target.dataset.form;if(f==='pmw'){const v=pmClean($('#pmt').value);if(v.length<2)return toast('اكتب فكرتك أول');clearTimeout(PMDT);snd('win');force=true;act({t:v});render()}
  if(f==='gmk'){const k=$('#gmk').value.trim(),er=$('#gme'),b=e.target.querySelector('button');if(!/^[\w.\-]{20,}$/.test(k)){er.textContent='الصق المفتاح كامل';return}if(!$('#gma').checked){er.textContent='لازم تأكد العمر أول';return}er.textContent='';b.disabled=true;b.innerHTML='<span>لحظة… نتأكد منه</span>';const sv=$('#gmr').checked,ok=await gmCheck(k);if(ok){ss.set('samra.gmk',k);if(sv)ls.set('samra.gmk',k);closeSheet();snd('win');toast('المفتاح شغال مع '+gmName(GM.L[0]))}else if($('#gme')){$('#gme').textContent=GM.er;b.disabled=false;b.innerHTML='<span>تحقّق من المفتاح</span>'}}});
 
+/* ---------- «السؤال غلط»: أيقونة حمراء صغيرة عند المضيف بس. ضغطة تسجّله، وضغطة ثانية تشيله. القائمة في الإعدادات ---------- */
+let QBAD=(()=>{try{const a=JSON.parse(ls.get('samra.bad')||'[]');return Array.isArray(a)?a.filter(x=>x&&x.k):[]}catch(e){return[]}})(),QBV=1;
+const qSig=it=>JSON.stringify(it).slice(0,160),J3=a=>(a||[]).map(x=>Array.isArray(x)?x[0]:x);
+const qH=(B,it)=>it?[B,B.indexOf(it),it.q,(it.a||[])[0]]:null;
+const QBL=new WeakMap();
+function qBell(it){if(!it||!it.q)return null;let r=QBL.get(it);if(!r){r=[null,-1];for(const B of[QUIZ,FIB]){const i=B.findIndex(x=>x[0]===it.q);if(i>=0){r=[B,i];break}}if(!r[0])for(const D of DUEL){const i=D.p.findIndex(p=>p[0]+'… '+D.q===it.q);if(i>=0){r=[D.p,i];break}}QBL.set(it,r)}return[...r,it.q,(it.a||[])[0]]}
+/* لكل لعبة: [البنك، الرقم، نص السؤال، الجواب، اسم الصورة] */
+const QRI={
+ fib:d=>{const t=FIB[d.q];return t&&[FIB,d.q,t[0],t[1]]},quiz:d=>{const t=QUIZ[d.q];return t&&[QUIZ,d.q,t[0],t[1][0]]},bet:d=>{const t=QUIZ[d.q];return t&&[QUIZ,d.q,t[0],t[1][0]]},
+ coins:d=>{const t=WZ[d.q];return t&&[WZ,d.q,t[0],t[1][0]]},aun:d=>{const t=NUM[d.q];return t&&[NUM,d.q,t[0],t[1]]},price:d=>{const t=PRICE[d.q];return t&&[PRICE,d.q,t[1],t[2]+' ريال']},
+ feud:d=>{const t=FEUD[d.q];return t&&[FEUD,d.q,t[0],J3(t[1]).join('، ')]},top10:d=>{const t=TOP[d.q];return t&&[TOP,d.q,t[0],J3(t[2]).join('، ')]},maj:d=>{const t=MAJ[d.q];return t&&[MAJ,d.q,t[0],J3(t[1]).join(' / ')]},
+ read:d=>{const t=PREF[d.q];return t&&[PREF,d.q,t[0],J3(t[1]).join(' / ')]},who:d=>WHO[d.q]&&[WHO,d.q,'مين فينا '+WHO[d.q]+'؟',''],wave:d=>{const t=SPEC[d.s];return t&&[SPEC,d.s,t[0]+' ↔ '+t[1],'']},
+ near:()=>{const t=NEAR[X.k];return t&&[NEAR,X.k,t[0],t[2]+' '+t[1]]},oddq:()=>{const t=ODQ[X.k];return t&&[ODQ,X.k,t[0]+' / '+t[1],'']},scratch:d=>{const t=SCR[d.q];return t&&[SCR,d.q,t[0]+': '+J3(t[3]).join('، '),t[1]]},
+ hidden:d=>{const t=HID[d.q];return t&&[HID,d.q,t.k+': '+t.c.map(c=>c[0]).join('، '),t.a]},tele:d=>{const B=d.md==='m'?TM:TD,t=B[d.q];return t&&[B,d.q,Array.isArray(t)?t[0]:t,Array.isArray(t)?J3(t[1]).slice(0,30).join('، '):'']},
+ link:d=>{const i=X.q&&X.q[d.i%X.q.length],t=LINK[i];return t&&[LINK,i,J3(t[1]).join('، '),t[0]]},clock:d=>{const D=DUEL[d.c],t=D&&D.p[d.it];return S.ph==='duel'&&t&&[D.p,d.it,t[0]+'… '+D.q,t[1]]},
+ code:d=>{const i=X.w&&X.w[d.i],t=CODEW[i];return t&&[CODEW,i,'الممنوعات: '+J3(t[1]).join('، '),t[0]]},
+ bell:()=>qBell(X.it),hurof:()=>qH(HRQ,X.it),cats6:()=>qH(HRQ,X.it),tri6:()=>qH(HRQ,X.it),
+ bid:d=>{const t=BID[d.c];return t&&[BID,d.c,'عدّد '+t[0],J3(t[1]).join('، ')]},quad:d=>X.G&&[null,-1,'رباعيات: '+d.w.join('، '),X.G.map(g=>g.t+' ('+g.w.join('، ')+')').join(' / ')],
+ seat:d=>d.q&&[null,-1,d.q,''],turn:d=>d.q&&[null,-1,d.q,''],
+ aipic:d=>{const i=X.q&&d.p?AIB.findIndex(t=>d.p.includes(t.k)):-1,t=AIB[i];return t&&[AIB,i,t.n,'',d.p.map(r=>typeof r==='number'?(pxInfo(r)||{}).f:r+' (مولّدة)').join(' | ')]}};
+for(const k of['hang','rev','scram'])QRI[k]=d=>{const i=X.L&&X.L[d.i%X.L.length],t=RVL[i];return t&&[RVL,i,t.c,t.w]};
+for(const k of['flag','zoom','blur'])QRI[k]=d=>{const B=IMG[k],i=k==='flag'?B.findIndex(x=>X.it&&x.c===X.it.c):B.indexOf(X.it),t=B[i];return t&&[B,i,d.ask||(k==='flag'?'العلم':'الصورة'),X.it.n,t.i!=null?String((pxInfo(t.i)||{}).f||t.i):'']};
+/* السؤال اللي على الشاشة الحين */
+const QPX=new Set('intro final bt ail iml hxp hxw tqp tws'.split(' '));
+function qCur(){if(!isHost||TVM||!S||!H||!S.g||QPX.has(S.ph)||!QRI[S.g])return null;try{const r=QRI[S.g](S.d);if(!r)return null;const[B,i,q,a,x]=r;return{k:S.g+'|'+q+'|'+(a==null?'':a),g:S.g,q:String(q),a:a==null?'':String(a),x:x||'',s:B&&B[i]!=null?qSig(B[i]):''}}catch(e){return null}}
+const QFL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 4.5c4-2.4 7 2.2 12 0v9c-5 2.2-8-2.4-12 0" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',QOK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* تنحط على زاوية بطاقة السؤال فوق */
+function qPut(t){const c=qCur();if(!c)return;const st=t.querySelector('.stage'),h=st&&(st.querySelector('.card.q,.duelq')||st.querySelector('.skhead,.clues')||st.querySelector('.reveal')||st);if(!h)return;
+ const on=QBAD.some(x=>x.k===c.k),b=document.createElement('button'),il=h.matches('.skhead');b.className='qrep'+(on?' on':'')+(il?' il':h===st?' st':'');b.dataset.do='qrep';b.setAttribute('aria-label',on?'مسجّل إنه غلط، اضغط عشان تشيله':'السؤال غلط');b.innerHTML=on?QOK:QFL;if(!il)h.classList.add('qrc');if(h===st&&st.querySelector('.tm'))b.classList.add('lo');h.appendChild(b)}
+document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('.qrep'))e.preventDefault()});
+const qSave=()=>{QBV++;ls.set('samra.bad',JSON.stringify(QBAD.slice(-300)))};
+/* السؤال المسجّل ما يطلع مرة ثانية على هالجهاز، ولا نفس نصه في لعبة ثانية */
+const QBC=new WeakMap();
+function qBadIx(B){if(!QBAD.length)return[];const c=QBC.get(B);if(c&&c.v===QBV&&c.n===B.length)return c.L;const G=new Set(QBAD.map(x=>x.s).filter(Boolean)),T=new Set(QBAD.filter(x=>x.q.length>11).map(x=>x.q)),L=[];B.forEach((it,i)=>{if(G.has(qSig(it))||T.size&&T.has(Array.isArray(it)?it[0]:it&&(it.q||it)))L.push(i)});QBC.set(B,{v:QBV,n:B.length,L});return L}
+const picNm=im=>{if(!im)return'';const u=(im.currentSrc||im.src||'').split('?')[0];try{return decodeURIComponent(u.split('/').pop()).replace(/^\d+px-/,'').slice(0,120)}catch(e){return u.slice(-120)}};
+/* وقت اللعب ما نكشف للمضيف الجواب ولا التلميحات */
+const QHD=new Set('oddq scratch hidden code link quad'.split(' ')),qLive=x=>!!S&&S.g===x.g&&!!H&&(H.gn||0)===x.n&&S.ph!=='final';
+Object.assign(DO,{qrep(){const c=qCur();if(!c)return;const i=QBAD.findIndex(x=>x.k===c.k);if(i>=0){QBAD.splice(i,1);toast('شلناه من القائمة')}else{const im=c.x?null:document.querySelector('.stage .pic img');QBAD.push({...c,x:c.x||picNm(im),t:Date.now(),n:H.gn||0});toast('سجّلناه 👍 القائمة في الإعدادات')}qSave();snd('tap');vib(15);force=true;render()},
+ qlist(){sheet(QBAD.length?`<h3 class="d">أسئلة غلط (${QBAD.length})</h3><div class="qrl">${QBAD.slice().reverse().map(x=>`<div class="qri"><div><small>${esc(GAMES[x.g]?GAMES[x.g].t:x.g)}</small>${qLive(x)?`${QHD.has(x.g)?'':`<b>${esc(x.q)}</b>`}<span>التفاصيل تطلع بعد ما تخلص اللعبة</span>`:`<b>${esc(x.q)}</b>${x.a?`<span>الجواب عندنا: ${esc(x.a)}</span>`:''}`}</div><button data-do="qdel" data-k="${esc(x.k)}" aria-label="شيله">✕</button></div>`).join('')}</div><button class="btn r w" data-do="qcopy"><span>انسخ القائمة</span></button>`:'<h3 class="d">أسئلة غلط</h3><p class="hint">القائمة فاضية</p>','رجوع')},
+ qdel(t){QBAD=QBAD.filter(x=>x.k!==t.dataset.k);qSave();DO.qlist();force=true;if(S)render()},
+ qcopy(){const s=`أسئلة غلط في سمرة (${QBAD.length})\n`+QBAD.map((x,i)=>`${i+1}. [${GAMES[x.g]?GAMES[x.g].t:x.g}] ${x.q}${x.a?`\n   الجواب عندنا: ${x.a}`:''}${x.x?`\n   الصورة: ${x.x}`:''}`).join('\n');const no=()=>{const a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let k=false;try{k=document.execCommand('copy')}catch(e){}a.remove();toast(k?'انتسخت القائمة':'ما قدرت أنسخها')};try{navigator.clipboard.writeText(s).then(()=>toast('انتسخت القائمة'),no)}catch(e){no()}}});
+
 function skRank(ids,sc,low){const ok=ids.filter(id=>sc[id]!=null).sort((a,b)=>low?sc[a]-sc[b]:sc[b]-sc[a]);const pts=[300,200,120,80,50],g={};ok.forEach((id,k)=>{const rk=ok.findIndex(o=>sc[o]===sc[id]);g[id]=pts[rk]!=null?pts[rk]:30});return{ok,g}}
 Object.entries(SKG).forEach(([k,cf])=>{GAMES[k]={t:cf.t,c:cf.c,tc:'#fff',min:2,m:cf.m||3,s:cf.s,art:ART[k],r:cf.r,sk:1,
  start(){X={};H.d={i:0,n:NR(3)};this.round()},
@@ -7108,7 +7154,7 @@ let enT,swT,CURSEEN={k:null,s:new Set()};
 function paint(key,html,label){
  html=emHtml(html);try{gamePre()}catch(e){}
  const app=$('#app'),ph=key.split(':').slice(0,2).join(':'),same=key===lastKey,soft=S&&UI.mode==='game'&&SOFT.has(S.ph)&&ph===lastPh;
- const build=h=>{const t=document.createElement('div');t.innerHTML=h;stampRaw(t);try{themeCards(t);splitH(t)}catch(e){}return t};
+ const build=h=>{const t=document.createElement('div');t.innerHTML=h;stampRaw(t);try{themeCards(t);splitH(t)}catch(e){}try{qPut(t)}catch(e){}return t};
  if(pending!=null&&same){pending=html;force=false;return}
  if(pending==null&&app.firstElementChild&&((same&&force)||(!same&&soft))){
   if(!same)shownAt=Date.now();lastKey=key;force=false;MNW=!soft;try{morphKids(app,build(html))}finally{MNW=false}after();return}
