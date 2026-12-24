@@ -1,6 +1,6 @@
 /* سمرة — يشغّل اللعبة كتطبيق ويخليها تفتح بسرعة حتى لو النت ضعيف */
-const V='samra-v39';
-const SHELL=['./','./index.html','./bank-5.js','./pics-1.js','./people-1.js','./aipics-1.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png','./icons/favicon-48.png','./fonts/lalezar-ar.woff2','./fonts/lalezar-la.woff2','./fonts/baloo-ar.woff2','./fonts/baloo-la.woff2','./img/mhead.webp'];
+const V='samra-v40';
+const SHELL=['./','./index.html','./bank-5.js','./pics-2.js','./people-2.js','./aipics-2.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png','./icons/favicon-48.png','./fonts/lalezar-ar.woff2','./fonts/lalezar-la.woff2','./fonts/baloo-ar.woff2','./fonts/baloo-la.woff2','./img/mhead.webp'];
 const LIBS=/^https:\/\/(unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

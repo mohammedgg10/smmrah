@@ -1864,9 +1864,9 @@ body.fit:not(.kb) .stage>.hints,body.fit:not(.kb) .stage>.dist{flex:1 0 auto!imp
 </style>
 
 <script src="bank-5.js"></script>
-<script src="pics-1.js"></script>
-<script src="people-1.js"></script>
-<script src="aipics-1.js"></script>
+<script src="pics-2.js"></script>
+<script src="people-2.js"></script>
+<script src="aipics-2.js"></script>
 <style>
 /* ================= ألعاب الكلمات + لغز اليوم + الشاشة الكبيرة ================= */
 .catsm{display:flex;justify-content:center;margin:2px 0}.catsm .btn{min-height:46px;font-size:17px;padding:6px 22px}
@@ -4115,11 +4115,11 @@ reaction:{
 });
 
 
-/* ---------- محرك الصور الموثّق (pics-1.js) ----------
-   ما فيه أي بحث حي: الصورة ما تطلع إلا إذا كانت مربوطة باسمها في ملف pics-1.js بعد مراجعتها بالعين.
+/* ---------- محرك الصور الموثّق (pics-2.js) ----------
+   ما فيه أي بحث حي: الصورة ما تطلع إلا إذا كانت مربوطة باسمها في ملف pics-2.js بعد مراجعتها بالعين.
    qPic = صورة مرحلة السؤال: تطلع بس للشي المذكور في نص السؤال، وتنمنع إذا كانت تدل على الجواب.
    pic  = صورة الجواب: تطلع بعد كشف الجواب فقط. وإذا ما فيه صورة موثّقة ما يطلع شي.
-   الأشخاص والشخصيات (people-1.js): محفوظ اسم صفحة كل واحد، والصورة تنجاب وقت اللعب من صفحته نفسها. */
+   الأشخاص والشخصيات (people-2.js): محفوظ اسم صفحة كل واحد، والصورة تنجاب وقت اللعب من صفحته نفسها. */
 let PIC_ON=ls.get('samra.pics')!=='0';
 const PX=(()=>{const D=window.PX||{F:'',R:'',G:{},Q:{},A:{},Z:{C:[],zoom:'',blur:''}},P={G:{},R:{},Q:D.Q||{},A:D.A||{}};
  P.F=D.F?D.F.split('\n').map(l=>{const p=l.split('|');return{m:p[0].slice(0,2),f:p[0].slice(3),w:+p[1],h:+p[2],k:p[3]||''}}):[];
@@ -4137,7 +4137,7 @@ function pxUrl(r,want){const e=pxInfo(r);if(!e)return '';if(e.flag)return `https
 const pxPage=r=>{const e=pxInfo(r);return !e?'':e.flag?'https://flagcdn.com':e.pw?(e.s==='al'?'https://anilist.co/character/'+e.t:`https://${e.s}.wikipedia.org/wiki/`+encodeURIComponent(e.t.replace(/ /g,'_'))):'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(e.f.replace(/ /g,'_'))};
 
 /* صور الأشخاص والشخصيات: نجيبها دفعات (50 صفحة بطلب واحد) من صفحاتهم المحددة، ونحفظ روابطها أسبوع عشان ما نكرر الطلب */
-const PXUK='samra.people.v1',PXU=(()=>{try{const o=JSON.parse(ls.get(PXUK)||'{}'),n=Date.now();for(const k in o)if(!o[k]||n-o[k][1]>7*864e5)delete o[k];return o}catch(e){return {}}})(),PXJ={};
+const PXUK='samra.people.v2',PXU=(()=>{try{const o=JSON.parse(ls.get(PXUK)||'{}'),n=Date.now();for(const k in o)if(!o[k]||n-o[k][1]>7*864e5)delete o[k];return o}catch(e){return {}}})(),PXJ={};
 try{localStorage.removeItem('samra.piccache.v2')}catch(e){}
 async function pxJson(u,o){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000);try{const r=await fetch(u,{...(o||{}),signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(tm)}}
 function pxGetW(r){const e=PX.W[+String(r).slice(2)];if(!e)return Promise.resolve('');const key=e.s+'|'+e.t;if(PXU[key])return Promise.resolve(PXU[key][0]);
@@ -6528,7 +6528,7 @@ const IMC={
 };
 const IMD=16000,IMH=7000;
 const imPts=(t,t0)=>{const p=Math.max(0,Math.min(1,(t-t0)/IMD));return Math.round(60+240*(1-p))};
-/* نوسّع لعبة العلم من قاعدة المعلومات: أعلام كل الدول. أما زوم والضبابية فصورها من القائمة الموثّقة في pics-1.js */
+/* نوسّع لعبة العلم من قاعدة المعلومات: أعلام كل الدول. أما زوم والضبابية فصورها من القائمة الموثّقة في pics-2.js */
 IMGX.flag=()=>{const B=IMG.flag;if(B.x)return;B.x=1;const have=new Map(B.map(x=>[x.c,x]));for(const c of window.SB.C){const k=c.id.toLowerCase();if(have.has(k)){const h=have.get(k);h.id=c.id;h.g=c.rg;continue}B.push({c:k,n:c.n,g:c.rg,id:c.id,src:`https://flagcdn.com/w640/${k}.png`})}};
 const FTW=[['td','ro'],['id','mc'],['ie','ci'],['au','nz'],['nl','lu'],['ni','sv','hn'],['sn','ml','gn'],['no','is'],['ve','co','ec'],['ru','si','sk'],['in','ne']],flTwin=(a,b)=>FTW.some(t=>t.includes(a)&&t.includes(b));
 /* سؤال مختلف على نفس العلم: عاصمته أو عملته أو قارته أو جارته */
@@ -6567,7 +6567,7 @@ function imHook(){const el=document.querySelector('.imw[data-t0]');if(!el||el._o
  el.parentNode.querySelectorAll('.imo').forEach(b=>b.addEventListener('click',()=>{if(b.disabled||hnow()<t0)return;el.parentNode.querySelectorAll('.imo').forEach(x=>{x.disabled=true;x.classList.toggle('sel',x===b)});snd('tap');vib(12);answer({c:+b.dataset.imo,t:hnow()})}))}
 
 
-/* ---------- حقيقية ولا ذكاء؟: ثلاث صور حقيقية ووحدة مولّدة (aipics-1.js) ---------- */
+/* ---------- حقيقية ولا ذكاء؟: ثلاث صور حقيقية ووحدة مولّدة (aipics-2.js) ---------- */
 const AIB=(window.AIP||[]).map(t=>({...t,r:t.r.map(l=>{const p=l.split('|');PX.F.push({m:p[0].slice(0,2),f:p[0].slice(3),w:+p[1],h:+p[2],k:''});return PX.F.length-1})})),AIL=['أ','ب','ج','د'],AID=22000,AIH=4000;let AIRUN=false;
 const aiUrl=(r,w=960)=>typeof r==='string'?`img/ai/${r}.webp`:pxUrl(r,w);
 const aiPts=(t,t0)=>Math.round(100+200*(1-Math.max(0,Math.min(1,(t-t0)/AID))));
