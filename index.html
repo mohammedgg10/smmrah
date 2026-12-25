@@ -3394,7 +3394,7 @@ const HA={
  tga(v){if(!H.T||H.T.on)return;texSet(+v?[]:TGK())},
  tn(n){if(H.T&&!H.T.on){H.T.n=Math.max(1,Math.min(20,+n||5));commit()}},
  tstart(){syncPlayers();if(H.pl.length<2)return toast('البطولة تحتاج لاعبين على الأقل');const ids=pids(),ex=(H.T&&H.T.ex)||[];if(!tourOk(ex,ids.length).length)return toast(TGK().every(k=>ex.includes(k))?'اختر لعبة وحدة على الأقل':'الألعاب اللي اخترتها تحتاج لاعبين أكثر');for(const id of ids)H.ev[id]=0;ntReset();H.T={on:1,id:Date.now(),gd:H.T&&H.T.gd===0?0:1,bt:H.T&&H.T.bt===0?0:1,n:(H.T&&H.T.n)||5,k:0,ord:shuffle(ids),hist:[],last:null,ex,q0:H.qc||'all',ac:H.T&&H.T.ac===0?0:1};H.fz=null;if(acOn())acDeal();TOURH.pick()},
- tnext(){if(!H.T||!H.T.on)return;const T=H.T;if(T.cg&&T.cg.length){T.gi=0;H.g=null;return go('Tgot',{ms:9000})}if(T.pm&&!T.pmw)return TOURH.back();if(T.k>=T.n){H.g=null;go('Tend')}else TOURH.acts()},
+ tnext(){if(!H.T||!H.T.on)return;const T=H.T;if(T.cg&&T.cg.length){T.gi=0;H.g=null;return go('Tgot',{ms:9000})}if(T.k>=T.n){if(T.pm)return TOURH.back();H.g=null;go('Tend')}else TOURH.acts()},
  skip(){if(H.ph==='dp')return DP.end();if(H.need||H.end)resolve()},
  qc(k){if(QC.some(q=>q[0]===k)){H.qc=k;commit()}},
  qd(k){H.qd=Math.max(0,Math.min(3,+k||0));commit()}
@@ -6507,7 +6507,7 @@ const pmNew=(pid,p)=>({id:Math.random().toString(36).slice(2,10),pid,p,st:'w',n:
 let PMQ='';const PMB1=50,ONP=[100,60,30];
 ART.prompt=skIcon('🤖','#0F8A6B');
 GAMES.prompt={t:'أفضل برومبت',c:'#0F8A6B',tc:'#fff',min:3,m:0,s:'اكتب فكرتك، والذكاء يسوّيها لعبة تتنافسون فيها… والأفضل يفوز.',art:ART.prompt,
- r:['يطلع طلب، مثل «أفضل لعبة سباق». كل واحد يكتب برومبت يوصف فيه فكرته.','الذكاء الاصطناعي ينفّذ كل برومبت: لعبة تنلعب، موقع، رسمة متحركة، أو نص. وفي البطولة نلعب لعبة ثانية لين يخلص.','الألعاب تسجّل سكوركم: صاحب أعلى سكور في كل لعبة ياخذ 50. وألعاب الأونلاين تلعبونها كلكم مع بعض، والأول 100 والثاني 60 والثالث 30.','تجربون النتايج بدون أسماء، وكل واحد يصوّت للأفضل (غير حقه). كل صوت 100، واللي صوّت للفايز ياخذ 50.'],
+ r:['يطلع طلب، مثل «أفضل لعبة سباق». كل واحد يكتب برومبت يوصف فيه فكرته.','الذكاء الاصطناعي ينفّذ كل برومبت: لعبة تنلعب، موقع، رسمة متحركة، أو نص. وفي البطولة نكمل الألعاب، وأول ما تجهز النتايج نرجع لها بين لعبة ولعبة.','الألعاب تسجّل سكوركم: صاحب أعلى سكور في كل لعبة ياخذ 50. وألعاب الأونلاين تلعبونها كلكم مع بعض، والأول 100 والثاني 60 والثالث 30.','تجربون النتايج بدون أسماء، وكل واحد يصوّت للأفضل (غير حقه). كل صوت 100، واللي صوّت للفايز ياخذ 50.'],
  start(){if(!gmReady()){toast('«أفضل برومبت» تحتاج مفتاح جيمناي من المضيف');if(H.T&&H.T.on)return go('final');return HA.menu()}
   const T=H.T&&H.T.on;pmStop();X={};PMB={r:[]};H.d={i:0,w:0,n:T?1:2,bg:T&&!H.T.fixed&&H.T.k+1<H.T.n?1:0};this.ask()},
  ask(){const d=H.d,k=H.pk||'game',T=H.T&&H.T.on?H.T:null,ty=k==='mix'?(d.w===0?'game':['site','art','text','online'][rnd(4)]):k==='game'?(!PMQ&&(T?(T.fixed?T.k%2:rnd(2)):d.w)?'online':'game'):PMC[k]?k:'game',q=PMQ||PMC[ty][fresh(PMC[ty],PMC[ty].map((_,i)=>i),1)[0]];PMQ='';d.q=q;d.ty=ty;d.gs=null;d.L=null;d.res=null;d.sc=null;d.oi=null;d.or=null;H.sec={};PMB.r.push({ty,q,L:[]});go('pmw',{need:pids(),ms:120000})},
@@ -6538,7 +6538,9 @@ GAMES.prompt={t:'أفضل برومبت',c:'#0F8A6B',tc:'#fff',min:3,m:0,s:'اك�
   d.res={b,L:L.map((x,i)=>[x.id,x.pid,x.p,c[i]]),v,w,f:r.L.filter(x=>x.st==='er').map(x=>[x.pid,x.p,x.er])};go('pmr')},
  nx(){const d=H.d;if(d.i<d.n-1){d.i++;this.wait()}else go('final')},
  next(){this.nx()}};
-/* البطولة: نكتب البرومبتات، نلعب لعبة ثانية والذكاء يشتغل، ثم نرجع للنتايج */
+/* البطولة: نكتب البرومبتات، نكمل البطولة والذكاء يشتغل، وبين كل لعبة ولعبة نشوف: إذا جهزت كلها نرجع للنتايج.
+   وإذا خلصت الجولات وهي ما جهزت، ننتظرها في pmg قبل التتويج */
+function pmReady(){if(!PMB)pmLoad();const r=PMB&&PMB.r[0];if(!r||!r.L.length)return true;if(r.L.every(pmFin))return true;if(gmReady())for(const x of r.L)if(!pmFin(x)&&!PMRUN.has(x.id))pmRun(r,x);return false}
 Object.assign(TOURH,{
  defer(){const T=H.T;if(T.cur&&T.cur.length){const nx=T.k+1;if(nx<=T.n-2)T.cd[nx]=(T.cd[nx]||[]).concat(T.cur.map(u=>u.c));else{T.cg=T.cur.map(u=>{const w=allp().sort((a,b)=>(H.ev[a]||0)-(H.ev[b]||0))[0];(T.hd[w]=T.hd[w]||[]).push(u.c);return{c:u.c,q:u.q,w,fb:1}});T.gi=0}}T.cur=null;T.pmw=1;T.pm={n:T.hist.length,k:T.k,p:T.p};T.hist.push({g:'prompt',p:T.p,w:[]});T.k++;T.g=null;H.g=null;H.d={q:H.d.q};H.sec={};go('Tpm',{ms:8000})},
  $Tpm(){const T=H.T;if(T.cg&&T.cg.length){T.gi=0;return go('Tgot',{ms:9000})}this.acts()},
@@ -6552,8 +6554,8 @@ const pmHead=(sm)=>{const d=S.d;return `<div class="card q pmq${sm?' qmini':''}"
 const pmTip={game:'اكتب: وش اللاعب يسوي؟ وش يخسّره؟ وكيف ياخذ نقاط؟',online:'اكتب: على وش تتنافسون؟ كيف تاخذون نقاط؟ وش يصير إذا تواجهتوا؟',site:'اكتب: وش فكرة الموقع؟ وش شكله؟ وش فيه يتفاعل؟',art:'اكتب: وش نشوف؟ وش يتحرك؟ وش الألوان؟',text:'اكتب: عن مين؟ وش يصير؟ وبأي أسلوب؟'};
 function pmIntro(){if(!isHost&&S.T)return '';const h=isHost&&!S.T,st=!gmIn()?'<p class="hint">هاللعبة تشتغل من موقع سمرة بس</p>':GM.bz?'<div class="gmst"><span class="sp"></span><b>نتأكد من المفتاح…</b></div>':gmReady()?`<div class="gmst ok"><b>✅ جاهز: ${esc(gmName(GM.L[0]))}</b><button class="btn" data-do="gmopen">غيّر المفتاح</button></div>`:`<div class="gmst"><b>${GM.er?'⚠️ '+esc(GM.er):'🔑 تحتاج مفتاح جيمناي المجاني'}</b><button class="btn r" data-do="gmopen">أضف المفتاح</button></div>`;
  return `<div class="srw pmin"><b class="d">وش يسوي الذكاء؟</b><div class="qcs" data-live="pk">${Object.entries(PMT).map(([k,[t,e]])=>`<button class="qc ${(S.pk||'game')===k?'on':''}" ${isHost?`data-h="pk:${k}"`:'disabled'}>${e} ${t}</button>`).join('')}</div>${h?`<input id="pmq" class="inp pmqi" maxlength="70" placeholder="أو اكتب طلب من عندك (اختياري)" autocomplete="off">`:''}<div data-live="gm">${isHost?st:''}</div><p class="hint">لا تكتبون معلومات شخصية، لأن قوقل تشوف الطلبات المجانية. واللعبة لعمر 18 وفوق.</p></div>`}
-const pmTset=()=>{const ex=(S.T&&S.T.ex)||[];if(!isHost||ex.includes('prompt')||!gmIn())return '';return `<div class="card center pmts" data-live="gm"><b class="d">🤖 أفضل برومبت</b>${gmReady()?`<p>✅ جاهزة مع ${esc(gmName(GM.L[0]))}. إذا أحد اختارها، نلعب لعبة ثانية والذكاء يشتغل، ثم نرجع للنتايج.</p>`:GM.bz?'<p>نتأكد من المفتاح…</p>':`<p>${GM.er?'⚠️ '+esc(GM.er):'تحتاج مفتاح جيمناي المجاني عشان تطلع في البطولة'}</p><button class="btn k" data-do="gmopen">أضف المفتاح</button>`}</div>`};
-TV.Tpm=()=>`${top()}<div class="reveal pmgo"><span class="pmbot">${i3('robot')}</span><h2 class="d">برومبتاتكم عند الذكاء!</h2><p>«${esc(S.d.q||'')}»</p><p>نلعب لعبة ثانية لين يخلص، وبعدها نرجع نجرّب النتايج ونصوّت.</p></div>${tmr()}${hb([['skip','اللعبة الجاية','r']],'نكمل بعد لحظات…')}`;
+const pmTset=()=>{const ex=(S.T&&S.T.ex)||[];if(!isHost||ex.includes('prompt')||!gmIn())return '';return `<div class="card center pmts" data-live="gm"><b class="d">🤖 أفضل برومبت</b>${gmReady()?`<p>✅ جاهزة مع ${esc(gmName(GM.L[0]))}. إذا أحد اختارها، نكمل الألعاب والذكاء يشتغل، ونرجع للنتايج أول ما تجهز.</p>`:GM.bz?'<p>نتأكد من المفتاح…</p>':`<p>${GM.er?'⚠️ '+esc(GM.er):'تحتاج مفتاح جيمناي المجاني عشان تطلع في البطولة'}</p><button class="btn k" data-do="gmopen">أضف المفتاح</button>`}</div>`};
+TV.Tpm=()=>`${top()}<div class="reveal pmgo"><span class="pmbot">${i3('robot')}</span><h2 class="d">برومبتاتكم عند الذكاء!</h2><p>«${esc(S.d.q||'')}»</p><p>نكمل البطولة والذكاء يشتغل. أول ما تجهز كلها نرجع لها بين لعبة ولعبة، ونجرّبها ونصوّت.</p></div>${tmr()}${hb([['skip','اللعبة الجاية','r']],'نكمل بعد لحظات…')}`;
 VS.prompt={
  pmw:()=>{const d=S.d,x=my(),sent=x&&!x.df;return `${top()}${pmHead()}${sent?answered(d.w<d.n-1?'الذكاء بدأ في فكرتك. ننتظر البقية ثم نكتب الثانية…':'الذكاء بدأ في فكرتك. ننتظر البقية…'):`<form data-form="pmw" class="pmf"><textarea id="pmt" class="inp pmta" maxlength="${PMX}" rows="4" placeholder="${pmTip[d.ty]}">${esc(x&&x.t||'')}</textarea><div class="pmct"><small id="pmn">${(x&&x.t||'').length} من ${PMX}</small></div><button class="btn r w">أرسلها للذكاء 🚀</button></form>`}${tmr()}${doneRow()}${skipBar()}`},
  pmg:()=>{const d=S.d,g=d.gs||{},er=Object.values(g).some(x=>x[0]==='er');return `${top()}${pmHead(1)}<div class="reveal pmgo"><span class="pmbot">${i3('robot')}</span><h2 class="d">الذكاء يشتغل…</h2></div><div class="card pml" data-live="pmg">${Object.entries(g).map(([id,[s,n,e]])=>`<div class="row pm-${s}">${avS(id)}<span>${esc(nm(id))}<small>${s==='er'?esc(e||PMS.er[0]):PMS[s][0]}${(s==='g'||s==='f')&&n?` · ${n} حرف`:''}</small></span><b>${PMS[s][1]}</b></div>`).join('')}</div>${tmr()}<div data-live="pmb">${hb([...(er?[['g:retry','أعد اللي ما ضبط','r']]:[]),['skip','كمّل باللي جاهز','k']],'ننتظر الذكاء…')}</div>`},
@@ -7722,7 +7724,7 @@ Object.assign(TOURH,{
  $Tcon(){betGo()},
  $Tgold(){this.acts0()}});
 TOURH.acts0=TOURH.acts;
-TOURH.acts=function(){const T=H.T;if(goldOn(T)&&!T.gsn){T.gsn=1;H.g=null;H.d={};H.sec={};X={};return go('Tgold',{ms:9000})}this.acts0()};
+TOURH.acts=function(){const T=H.T;if(T.pm&&pmReady())return this.back();if(goldOn(T)&&!T.gsn){T.gsn=1;H.g=null;H.d={};H.sec={};X={};return go('Tgold',{ms:9000})}this.acts0()};
 /* الرهانات سرية: تنحفظ مشفّرة، وكل لاعب يشوف رهانه هو بس لين تتوزع نقاط الجولة */
 const btAll=T=>{if(!T||!T.bets)return[];if(Array.isArray(T.bets))return T.bets;try{return dec(T.bets,'rihan')||[]}catch(e){return[]}};
 function betEnd(w){const T=H.T,B=btAll(T);T.bets=null;T.btr=null;if(!B.length)return;const R=B.map(b=>{const ok=w.includes(b.on),d=!w.length?0:ok?b.p:b.f?0:-Math.min(b.v,H.ev[b.by]||0);return{...b,ok:ok?1:0,d}});for(const b of R){H.ev[b.by]=Math.max(0,(H.ev[b.by]||0)+b.d);if(b.d>0){stx(b.by,'bw',b.d);stx(b.by,'bn')}else if(b.d<0)stx(b.by,'bl',-b.d)}T.btr=R}
