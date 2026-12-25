@@ -5300,9 +5300,9 @@ function cupHook(){const el=document.querySelector('.cupw[data-seed]');if(!el||e
   if(t<P.pre){stT.textContent='انتبه وين الكورة…';const l=t<300?t/300:t<P.pre-500?1:Math.max(0,(P.pre-t)/500);for(let k=0;k<n;k++)set(k,k,0,k===bc?l:0);ball.style.setProperty('--x',bc);ball.classList.add('on');raf=requestAnimationFrame(loop);return}
   ball.classList.remove('on');
   const u=t-P.pre,per=P.sp+60,i=Math.floor(u/per);
-  if(i<P.sw.length){stT.textContent='تلخبطت!';const pr=Math.min(1,(u-i*per)/P.sp),e=pr<.5?2*pr*pr:1-Math.pow(-2*pr+2,2)/2,p0=st[i],[a,b,dir]=P.sw[i];
+  if(i<P.sw.length){stT.textContent='تلخبطت!';const pr=Math.min(1,(u-i*per)/P.sp),e=pr<.5?2*pr*pr:1-Math.pow(-2*pr+2,2)/2,p0=st[i],[a,b,dir]=P.sw[i],ca=p0.indexOf(a),cb=p0.indexOf(b); /* a وb أماكن على الطاولة، وca وcb الكاستين اللي فيها الحين */
    if(i!==lastSw){lastSw=i;vib(4)}
-   for(let k=0;k<n;k++){const s=p0[k];if(k===a||k===b){const to=k===a?p0[b]:p0[a];set(k,s+(to-s)*e,Math.sin(Math.PI*e)*(k===a?dir:-dir),0)}else set(k,s,0,0)}raf=requestAnimationFrame(loop);return}
+   for(let k=0;k<n;k++){const s=p0[k];if(k===ca||k===cb){const to=k===ca?b:a;set(k,s+(to-s)*e,Math.sin(Math.PI*e)*(k===ca?dir:-dir),0)}else set(k,s,0,0)}raf=requestAnimationFrame(loop);return}
   const fin=st[st.length-1];for(let k=0;k<n;k++)set(k,fin[k],0,0);
   if(!open){open=true;stT.textContent=ansd?'ننتظر البقية…':'وين الكورة؟ اضغط الرقم';el.classList.add('ask');if(!ansd)nums.forEach(b=>b.disabled=false);snd('swoosh')}
  };raf=requestAnimationFrame(loop);
