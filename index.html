@@ -6575,17 +6575,17 @@ const acBack=(r=2,cls='')=>{ACDEF();const R=ACR[r];return `<svg viewBox="-10 -10
 /* شروط الكرت: a تحتاج أسئلة يجاوبها الكل، m للفرق. x: ids اللاعبين، pl الترتيب، sc النقاط، tr تتبّع اللعبة */
 const ACALL=new Set('quiz coins flag zoom blur oddq count cups aipic mem scratch maj'.split(' ')),ACANS=new Set([...ACALL,'aun','near','price','bet']),
  ACQ={
- p1:{t:()=>'اللي يفوز بالمركز الأول',f:x=>x.ids.filter(i=>x.pl(i)===1&&x.sc(i)>0),w:2},
- p2:{t:()=>'اللي يطلع الثاني، مو الأول',f:x=>x.ids.filter(i=>x.pl(i)===2),w:4},
- last:{t:()=>'اللي يطلع الأخير',f:x=>{const m=Math.max(...x.ids.map(x.pl));return m>1?x.ids.filter(i=>x.pl(i)===m):[]},w:3},
- all:{t:()=>'اللي ياخذ نقاط في كل الأسئلة',a:1,f:x=>x.ids.filter(i=>(x.tr.g[i]||0)>=Math.max(1,x.tr.n,x.N)),w:7},
- none:{t:()=>'اللي ما يجاوب ولا سؤال',a:2,f:x=>x.ids.filter(i=>x.tr.q[i]&&!x.tr.a[i]),w:7},
- first:{t:()=>'أول واحد ياخذ نقاط في اللعبة',f:x=>x.ids.filter(i=>(x.tr.f||[]).includes(i)),w:3},
- big:{t:()=>'اللي يجيب أكبر نقاط دفعة وحدة',f:x=>{const m=Math.max(0,...x.ids.map(i=>x.tr.m[i]||0));return m>0?x.ids.filter(i=>x.tr.m[i]===m):[]},w:2},
- zero:{t:()=>'اللي يخلص اللعبة بدون ولا نقطة',f:x=>x.ids.filter(i=>x.sc(i)<=0),w:2},
- hunt:{t:n=>`اللي يغلب متصدر البطولة: ${n}`,f:x=>x.ids.includes(x.L)?x.ids.filter(i=>x.pl(i)<x.pl(x.L)):[],w:4},
- tw:{t:()=>'واحد من الفريق الفايز',m:1,f:x=>x.tm&&x.tm[0]!==x.tm[1]?x.tA.concat(x.tB).filter(i=>(x.tA.includes(i)?0:1)===(x.tm[0]>x.tm[1]?0:1)):ACQ.p1.f(x),w:1},
- tl:{t:()=>'واحد من الفريق الخسران',m:1,f:x=>x.tm&&x.tm[0]!==x.tm[1]?x.tA.concat(x.tB).filter(i=>(x.tA.includes(i)?0:1)===(x.tm[0]>x.tm[1]?1:0)):ACQ.last.f(x),w:1}};
+ p1:{t:()=>'المركز الأول',f:x=>x.ids.filter(i=>x.pl(i)===1&&x.sc(i)>0),w:2},
+ p2:{t:()=>'المركز الثاني',f:x=>x.ids.filter(i=>x.pl(i)===2),w:4},
+ last:{t:()=>'المركز الأخير',f:x=>{const m=Math.max(...x.ids.map(x.pl));return m>1?x.ids.filter(i=>x.pl(i)===m):[]},w:3},
+ all:{t:()=>'نقاط في كل الأسئلة',a:1,f:x=>x.ids.filter(i=>(x.tr.g[i]||0)>=Math.max(1,x.tr.n,x.N)),w:7},
+ none:{t:()=>'ولا إجابة طول اللعبة',a:2,f:x=>x.ids.filter(i=>x.tr.q[i]&&!x.tr.a[i]),w:7},
+ first:{t:()=>'أول نقاط في اللعبة',f:x=>x.ids.filter(i=>(x.tr.f||[]).includes(i)),w:3},
+ big:{t:()=>'أكبر نقاط دفعة وحدة',f:x=>{const m=Math.max(0,...x.ids.map(i=>x.tr.m[i]||0));return m>0?x.ids.filter(i=>x.tr.m[i]===m):[]},w:2},
+ zero:{t:()=>'صفر نقاط آخر اللعبة',f:x=>x.ids.filter(i=>x.sc(i)<=0),w:2},
+ hunt:{t:n=>`التفوق على متصدر البطولة: ${n}`,f:x=>x.ids.includes(x.L)?x.ids.filter(i=>x.pl(i)<x.pl(x.L)):[],w:4},
+ tw:{t:()=>'لاعب من الفريق الفايز',m:1,f:x=>x.tm&&x.tm[0]!==x.tm[1]?x.tA.concat(x.tB).filter(i=>(x.tA.includes(i)?0:1)===(x.tm[0]>x.tm[1]?0:1)):ACQ.p1.f(x),w:1},
+ tl:{t:()=>'لاعب من الفريق الخسران',m:1,f:x=>x.tm&&x.tm[0]!==x.tm[1]?x.tA.concat(x.tB).filter(i=>(x.tA.includes(i)?0:1)===(x.tm[0]>x.tm[1]?1:0)):ACQ.last.f(x),w:1}};
 const acPickW=(L,w)=>{let t=L.reduce((s,k)=>s+w(k),0)*Math.random();for(const k of L)if((t-=w(k))<=0)return k;return L[0]};
 const acOn=()=>H.T&&H.T.on&&!H.T.fixed&&H.T.ac!==0;
 /* ثلاث كروت مختلفة، كل واحد في جولة. آخر جولة ما فيها كرت لأنه ما يمدي ينلعب */
@@ -6631,7 +6631,7 @@ const acChips=id=>{const L=acHand(id);return L.length?`<span class="acch">${L.ma
 const acTurn=(k,cls='')=>`<div class="acturn r${ACD[k].r} ${cls}">${ACD[k].r>1?`<i class="acray"></i>`:''}<div class="acb">${acBack(ACD[k].r)}</div><div class="acf">${acCard(k)}</div></div>`;
 let UAC={r:-1,c:null,t:null};const uac=()=>{if(UAC.r!==S.r)UAC={r:S.r,c:null,t:null};return UAC};
 Object.assign(TV,{
- Tcon:()=>{const L=S.T.cur||[];return `${top()}${tmr()}<div class="acstage n${L.length}">${L.map(u=>`<div class="accol">${acTurn(u.c)}<div class="card accq"><small>${u.q.s?'الشرط سري':'ياخذ الكرت'}</small><b class="d">${u.q.s?'ينكشف بعد اللعبة':acQt(u.q)}</b></div></div>`).join('')}</div>${hb([['skip','فهمنا، يلا','r']],'اقروا الشرط زين…')}`},
+ Tcon:()=>{const L=S.T.cur||[];return `${top()}${tmr()}<div class="acstage n${L.length}">${L.map(u=>`<div class="accol">${acTurn(u.c)}<div class="card accq"><small>${u.q.s?'الشرط سري':'شرط الكرت'}</small><b class="d">${u.q.s?'ينكشف بعد اللعبة':acQt(u.q)}</b></div></div>`).join('')}</div>${hb([['skip','فهمنا، يلا','r']],'اقروا الشرط زين…')}`},
  Tact:()=>{const T=S.T,A=S.pl.map(p=>p[0]),me=ME.pid,mine=S.need.includes(me)&&!TVM,x=my(),u=uac(),last=T.k>=T.n-1,sm=n=>`<div class="card aclt"><small>الجولة الجاية ${T.k+1} من ${T.n}</small><b class="d">${n}</b>${last?'<span>آخر فرصة! الكرت اللي ما ينلعب الحين يضيع</span>':''}</div>`;
   if(!mine||x)return `${top()}${tmr()}${sm(x?(x.c?`لعبت «${ACD[x.c].t}»`:'خليت كرتك معك'):'وقت الكروت!')}<div class="acwt">${S.need.map(id=>`<div class="card acwh ${S.done.includes(id)?'ok':''}">${avS(id)}<b>${esc(nm(id))}</b><small>${S.done.includes(id)?'قرر!':'يفكّر…'}</small><span class="acch big">${acHand(id).map(k=>acMini(k)).join('')}</span></div>`).join('')}</div>${skipBar()||hb([],'اللي عنده كرت يقرر الحين…')}`;
   const L=acHand(me),c=u.c&&L.includes(u.c)?u.c:L.filter(k=>!ACD[k].p).length===1?L.find(k=>!ACD[k].p):null,C=c&&ACD[c],no=c==='freeze'&&A.length<3,tg=C&&C.g&&!no;
@@ -6639,7 +6639,7 @@ Object.assign(TV,{
  Tcast:()=>{const T=S.T,e=T.cq[T.ci],C=ACD[e.c],o=e.ref?e.t:e.by,to=e.ref?e.by:e.t;return `${top()}<div class="accast r${C.r} k${C.k} ${e.ref?'ref':''}" data-c="${e.c}"><i class="acray"></i><div class="acslam">${acCard(e.c)}</div>${e.ref?`<div class="acmir">${acCard('mirror')}</div>`:''}</div><div class="accw">${avBig(o)}${to?`<span class="acar">${BI('play')}</span>${avBig(to)}`:''}</div><h2 class="d h2 center acsay"><span>${e.ref?`${acBy(e.t)} لعبها على ${acBy(e.by)}، والمراية ردّتها عليه!`:ACS[e.c](e)}</span></h2>${hb([['skip',T.ci<T.cq.length-1?'الكرت الثاني':'كمّل','r']],'شوفوا وش بيصير…')}`},
  Tgot:()=>{const T=S.T,e=T.cg[T.gi],me=e.w===ME.pid;return `${top()}${tmr()}<div class="acstage n1 ${e.w?'':'acno'}">${acTurn(e.c,'fast')}</div>${e.w?`<div class="accw">${avBig(e.w)}</div><h2 class="d h2 center"><span>${me?'الكرت صار عندك!':`الكرت راح لـ ${acBy(e.w)}`}</span></h2>`:'<h2 class="d h2 center">محد جاب الشرط!</h2>'}<div class="card accq"><small>${e.q.s?'انكشف الشرط السري':'الشرط كان'}</small><b class="d">${acQt(e.q)}</b>${e.fb?'<span>محد جابه، فراح للأخير في البطولة</span>':!e.w?'<span>الكرت ينتقل لجولة ثانية بشرط جديد</span>':e.n>1?`<span>جابه ${e.n===2?'لاعبين':e.n+' لاعبين'}، فراح للأقل نقاط في البطولة</span>`:''}</div>${hb([['skip','كمّل','r']],me?'تقدر تلعبه قبل أي جولة':'المضيف بيكمل…')}`}
 });
-const acStrip=(L,q)=>L.length?`<div class="acstrip" data-live="acst">${L.map(u=>{const c=q?u.c:u;return `<div>${acMini(c)}<p><b class="d">كرت «${ACD[c].t}»</b><span>${q?(u.q.s?'الشرط سري، ينكشف بعد اللعبة':'ياخذه '+acQt(u.q)):'في هالجولة! الشرط ينكشف بعد اختيار اللعبة'}</span></p></div>`}).join('')}</div>`:'';
+const acStrip=(L,q)=>L.length?`<div class="acstrip" data-live="acst">${L.map(u=>{const c=q?u.c:u;return `<div>${acMini(c)}<p><b class="d">كرت «${ACD[c].t}»</b><span>${q?(u.q.s?'الشرط سري، ينكشف بعد اللعبة':'الشرط: '+acQt(u.q)):'في هالجولة! الشرط ينكشف بعد اختيار اللعبة'}</span></p></div>`}).join('')}</div>`:'';
 const acFxRows=()=>{const F=((S.T||{}).fxr||[]).filter(f=>ACF[f.c]);return F.length?`<div class="card acfr"><h3 class="tt">وش سوّت الكروت؟</h3>${F.map(f=>`<div>${acMini(f.c)}<p>${ACF[f.c](f)}</p></div>`).join('')}</div>`:''};
 const acSet=()=>{const T=S.T||{},on=T.ac!==0;return `<div class="card center acset ${on?'':'off'}" data-live="acs"><div class="acfan">${['flip','freeze','bomb'].map(k=>acCard(k,'still')).join('')}</div><b class="d">أكشن كاردز</b><p>3 كروت نادرة مخبّية في الجولات. كل كرت له شرط ينكشف قبل اللعبة، واللي يجيبه يلعبه على الباقين متى ما بغى.</p><div class="acbt"><button class="btn w" data-do="acgal"><span>شوف الكروت</span></button>${isHost?`<button class="btn ${on?'k':'r'}" data-h="ac:${on?0:1}"><span>${on?'العبوا بدونها':'شغّلها'}</span></button>`:''}</div></div>`};
 HA.ac=v=>{if(!H.T||H.T.on)return;H.T.ac=+v?1:0;ls.set('samra.ac',String(H.T.ac));commit()};
