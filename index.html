@@ -7719,8 +7719,8 @@ const btRank=(ev,ids,id)=>ids.filter(j=>(ev[j]||0)>(ev[id]||0)).length;
 /* المتصدر ربحه قد الرهان، والأخير الضعف، واللي بينهم مرة ونص */
 const btMul=(ev,ids,id)=>{const r=btRank(ev,ids,id);return r===0?1:ids.every(j=>(ev[j]||0)>=(ev[id]||0))?2:1.5};
 const btWin=(v,m)=>Math.round(v*m/10)*10;
-/* حدك نص نقاطك (أو 100 إذا نقاطك قليلة)، وفي الذهبية كل نقاطك. واللي ما عنده 50 رهانه مجاني */
-const btStk=(p,gd)=>{const d=x=>Math.floor(x/10)*10;if(p<50)return{f:1,L:[[50,'50 مجانية']]};const mx=gd?d(p):Math.max(d(p/2),Math.min(d(p),100)),L=[50,100,200,300].filter(x=>x<=mx&&x!==mx).slice(0,3).map(x=>[x,String(x)]);L.push([mx,gd&&mx>100?'كلها':String(mx)]);return{f:0,L}};
+/* حدك نص نقاطك (أو 100 إذا نقاطك قليلة)، وفي الذهبية كل نقاطك، وأعلى شي 500. واللي ما عنده 50 رهانه مجاني */
+const btStk=(p,gd)=>{const d=x=>Math.floor(x/10)*10;if(p<50)return{f:1,L:[[50,'50 مجانية']]};const mx=Math.min(500,gd?d(p):Math.max(d(p/2),Math.min(d(p),100))),L=[50,100,200,300].filter(x=>x<=mx&&x!==mx).slice(0,3).map(x=>[x,String(x)]);L.push([mx,gd&&mx>100&&mx===d(p)?'كلها':String(mx)]);return{f:0,L}};
 const btIds=T=>T.bi||[];
 function betGo(){const T=H.T;T.bets=null;if(!T.fixed&&T.bt!==0&&T.k>0&&T.g!=='prompt'&&!T.bk){const on=id=>id===ME.pid||P[id],L=allp().filter(on),C=pids();if(L.length>1&&C.length>1){T.bi=C;return go('Tbet',{need:L,ms:25000})}}go('intro',{ms:45000,need:pids()})}
 Object.assign(TOURH,{
