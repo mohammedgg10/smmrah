@@ -3388,7 +3388,7 @@ const HA={
  sragain(){const T=H.T;if(!T||!T.fixed)return;const g=T.fixed,n=T.n;H.T=null;H.g=g;H.sr=n;X={};H.d={};H.sec={};go('intro')},
  sr(n){if(!H.T){H.sr=Math.max(1,Math.min(10,+n||1));commit()}},
  again(){if(H.g==='prompt'&&!gmReady())return gmSheet();if(H.g){X={};H.d={};H.sec={};gsReset();resolvedR=-1;GAMES[H.g].start()}},
- menu(){if(H.g&&!(H.T&&H.T.on)&&!H.d.eg&&H.ph!=='intro'&&Object.values(H.sc).some(v=>v))toast('اللعبة ما كملت، فما انحسبت نقاطها');pmStop();PMB=null;ls.set('samra.pm','');qcBack();if(H.T&&H.T.on)ntReset();H.aw=null;H.g=null;H.d={};H.sec={};X={};H.T=null;H.fz=null;H.sr=1;go('menu')},
+ menu(){if(H.g&&!(H.T&&H.T.on)&&!H.d.eg&&H.ph!=='intro'&&vsPts()){H.d.dm={no:1};evAward();toast('وقفت اللعبة بدري، وانحسبت نقاطها')}pmStop();PMB=null;ls.set('samra.pm','');qcBack();if(H.T&&H.T.on)ntReset();H.aw=null;H.g=null;H.d={};H.sec={};X={};H.T=null;H.fz=null;H.sr=1;go('menu')},
  tour(){syncPlayers();if(H.pl.length<2)return toast('البطولة تحتاج لاعبين على الأقل');qcBack();H.g=null;H.d={};H.sec={};X={};H.aw=null;H.T={n:(H.T&&H.T.n)||5,ex:(H.T&&H.T.ex)||texGet(),ac:ls.get('samra.ac')==='0'?0:1,gd:ls.get('samra.gd')==='0'?0:1,bt:ls.get('samra.bt')==='0'?0:1};H.fz=null;go('Tset')},
  tg(k){if(!H.T||H.T.on||!GAMES[k])return;const ex=H.T.ex||[];texSet(ex.includes(k)?ex.filter(x=>x!==k):ex.concat(k))},
  tgs(m){if(!H.T||H.T.on)return;const ex=H.T.ex||[],L=TGK().filter(k=>(GAMES[k].m||0)===+m),all=L.every(k=>!ex.includes(k));texSet(all?ex.concat(L):ex.filter(k=>!L.includes(k)))},
@@ -7865,13 +7865,15 @@ const vsN=n=>Math.floor(n/2)+1;
 const vsOn=s=>!!s&&!!s.g&&!TVM&&s.pl.length>1&&s.ph!=='final'&&s.ph!=='Tdq'&&s.ph!=='Tdr'&&!(s.d&&s.d.eg)&&!(s.T&&s.T.bk);
 const vsMine=()=>!!S&&VSK===S.vk;
 const vsChip=()=>vsOn(S)&&pl(ME.pid)?`<span class="vskw" data-live="vsk"><button class="chip ic vsk${vsMine()?' on':''}" data-do="vsk" aria-label="صوّت لتخطي اللعبة">${BI('skip')}${S.vs?`<em>${S.vs}/${vsN(S.pl.length)}</em>`:''}</button></span>`:'';
-/* المضيف يعدّ الأصوات. إذا صوّت أكثر من النص تنتهي اللعبة بدون نقاط */
+/* فيه نقاط انجمعت في اللعبة الحالية؟ */
+function vsPts(){try{return Object.values(evCalc().g).some(v=>v>0)}catch(e){return false}}
+/* المضيف يعدّ الأصوات. إذا صوّت أكثر من النص تنتهي اللعبة: اللي انجمع ينحسب على الترتيب الحالي وترجع الرهانات، وإذا ما انجمع شي تتبدل اللعبة */
 function vsTick(){if(SUB||!H||!vsOn(H))return false;const A=allp(),n=A.filter(id=>(id===ME.pid?VSK:P[id]&&P[id].sk)===H.vk).length;if(n>=vsN(A.length)){vsSkip();return true}if((H.vs||0)!==n){H.vs=n;commit()}return false}
-function vsSkip(){const T=H.T,g=H.g;H.vs=0;H.vo=H.vk;H.vk=(H.vk||0)+1;if(!T||!T.on||T.fixed)return HA.menu();if(g==='prompt'){pmStop();PMB=null;ls.set('samra.pm','')}
+function vsSkip(){const T=H.T,g=H.g;H.vs=0;H.vo=H.vk;H.vk=(H.vk||0)+1;if(vsPts()){if(g==='prompt'){pmStop();PMB=null;ls.set('samra.pm','')}H.d.dm={no:1};if(T&&T.on){T.bets=null;T.bi=null}resolvedR=-1;return go('final')}if(!T||!T.on||T.fixed)return HA.menu();if(g==='prompt'){pmStop();PMB=null;ls.set('samra.pm','')}
  if(T.cur&&T.cur.length)(T.cd=T.cd||{})[T.k]=T.cur.map(u=>u.c);T.cur=null;T.tr=null;T.vx=null;T.bets=null;T.bi=null;T.rp=T.p;T.last=g;T.g=null;H.fz=null;resolvedR=-1;TOURH.pick()}
 let VSO=null;
-function vsSee(s){if(!s)return;const o=s.vo==null?-1:s.vo,k=s.nid;if(VSO&&VSO[0]===k&&VSO[1]!==o&&o>=0){const e=document.querySelector('#sheet .vssh');if(e)closeSheet();toast(s.T&&s.T.on?'الأغلبية صوّتوا، نختار لعبة ثانية':'الأغلبية صوّتوا وتخطّينا اللعبة')}VSO=[k,o]}
-Object.assign(DO,{vsk(){if(!vsOn(S))return;const n=vsN(S.pl.length),v=S.vs||0,m=vsMine(),T=S.T&&S.T.on&&!S.T.fixed;snd('tap');sheet(`<div class="vssh"><h3 class="d">تخطي «${esc(G().t)}»</h3><p>${T?`إذا صوّت ${n} من ${S.pl.length} تنلغي هاللعبة بدون نقاط، ${S.T.p===ME.pid?'وتختار':`و${esc(nm(S.T.p))} يختار`} لعبة ثانية لنفس الجولة.`:`إذا صوّت ${n} من ${S.pl.length} تنتهي هاللعبة بدون نقاط وترجعون للقائمة.`}</p><p class="hint">${v?`الأصوات الحين: ${v} من ${n}. `:''}ما أحد يشوف مين صوّت.</p><button class="btn ${m?'w':'r'} w" data-do="vsgo" data-k="${S.vk}"><span>${m?'اسحب صوتي':'صوّت للتخطي'}</span></button></div>`,'رجوع')},
+function vsSee(s){if(!s)return;const o=s.vo==null?-1:s.vo,k=s.nid;if(VSO&&VSO[0]===k&&VSO[1]!==o&&o>=0){const e=document.querySelector('#sheet .vssh');if(e)closeSheet();toast(s.ph==='Tres'||s.ph==='final'?'الأغلبية صوّتوا، ونقاطكم انحسبت':s.T&&s.T.on?'الأغلبية صوّتوا، نختار لعبة ثانية':'الأغلبية صوّتوا وتخطّينا اللعبة')}VSO=[k,o]}
+Object.assign(DO,{vsk(){if(!vsOn(S))return;const n=vsN(S.pl.length),v=S.vs||0,m=vsMine(),T=S.T&&S.T.on&&!S.T.fixed,pt=Object.values(S.sc||{}).some(x=>x>0);snd('tap');sheet(`<div class="vssh"><h3 class="d">تخطي «${esc(G().t)}»</h3><p>${pt?`إذا صوّت ${n} من ${S.pl.length} تنتهي اللعبة الحين، وتنحسب نقاطكم على ترتيبكم الحالي${S.T&&S.T.on?' وتكملون البطولة':''}.`:T?`إذا صوّت ${n} من ${S.pl.length} تنلغي هاللعبة، ${S.T.p===ME.pid?'وتختار':`و${esc(nm(S.T.p))} يختار`} لعبة ثانية لنفس الجولة.`:`إذا صوّت ${n} من ${S.pl.length} تنتهي هاللعبة وترجعون للقائمة.`}</p><p class="hint">${v?`الأصوات الحين: ${v} من ${n}. `:''}ما أحد يشوف مين صوّت.</p><button class="btn ${m?'w':'r'} w" data-do="vsgo" data-k="${S.vk}"><span>${m?'اسحب صوتي':'صوّت للتخطي'}</span></button></div>`,'رجوع')},
  vsgo(t){closeSheet();if(!vsOn(S)||+t.dataset.k!==S.vk)return;VSK=vsMine()?null:S.vk;vib(10);if(isHost)tick();else if(net)net.send(myA);const b=document.querySelector('.vsk');if(b)b.classList.toggle('on',vsMine())}});
 
 /* ---------- جاكارو: كور وكروت على لوحة وحدة ----------
